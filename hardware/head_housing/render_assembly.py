@@ -15,11 +15,11 @@ def cad_to_mesh(shape):
 def eye_mesh(x):
     shape = (
         cq.Workplane('XY')
-        .center(x, -8.0)
-        .rect(56, 56)
+        .center(x, -9.0)
+        .rect(68, 68)
         .extrude(0.8)
         .edges('|Z')
-        .fillet(21)
+        .fillet(26)
         .translate((0, 0, 7.55))
     )
     return cad_to_mesh(shape)
@@ -28,11 +28,11 @@ def eye_mesh(x):
 def brow_mesh():
     shape = (
         cq.Workplane('XY')
-        .center(0, 38.5)
-        .rect(68.0, 5.0)
+        .center(0, 36.5)
+        .rect(68.0, 10.0)
         .extrude(0.35)
         .edges('|Z')
-        .fillet(2.0)
+        .fillet(4.8)
         .translate((0, 0, 7.55))
     )
     return cad_to_mesh(shape)
@@ -60,7 +60,7 @@ def add_scene(plotter, include_internal_reference=True):
         # Reference-only display backlight/black background, placed just behind the bezel window.
         glass = pv.Cube(center=(0, 0, 9.0), x_length=189.32, y_length=120.24, z_length=0.7)
         plotter.add_mesh(glass, color='#020207', smooth_shading=False, ambient=0.5)
-        for x in (-31.0, 31.0):
+        for x in (-36.0, 36.0):
             plotter.add_mesh(eye_mesh(x), color='#55eaff', smooth_shading=False, ambient=0.9, diffuse=0.35)
         plotter.add_mesh(brow_mesh(), color='#8befff', smooth_shading=False, ambient=0.8)
 

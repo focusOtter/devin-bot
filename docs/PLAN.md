@@ -57,7 +57,7 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 ### Hardware (`hardware`)
 
-- 3D-printed housing matching the reference: faceted blue face plate with 38 mm corner cuts, a constant-distance 5.5 mm cavity inset, recessed
+- 3D-printed housing matching the reference: faceted blue face plate with 38 mm corner cuts, a constant-distance 5.5 mm cavity inset, recessed 10 mm
   contour, horizontal black eye pill, separate status pill above it, and corner caps.
 - Blue glow PLA for the front shell and rear cover; black PLA for the aperture,
   retention frame, and cosmetic caps.
@@ -72,12 +72,12 @@ published dimensions are approximate.
 
 - Touch Display 2 official dimensions used in landscape: 189.32 × 120.24 × 14.92 mm
   outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
-- Reference-matching faceplate: a stepped blue recessed contour, horizontal
-  black eye pill 172 × 78 mm (R32, centered 8 mm below screen/shell center),
-  and separate status pill 78 × 8 mm centered 38.5 mm above screen/shell
+- Reference-matching faceplate: a stepped blue 10 mm visual recessed contour (9 mm sunken band plus a 1 mm supported lip), horizontal
+  black eye pill 154 × 75 mm (R30, centered 9 mm below screen/shell center),
+  and separate status pill 74 × 12 mm centered 36.5 mm above screen/shell
   center. The shell and screen centers are coincident; the active screen is
-  154.56 × 86.94 mm, so the eye pill fills/clips against the active screen edges
-  as in `?housing=0`; the status slot spans y = +34.5 to +42.5 mm, fully inside the active-area top at +43.47 mm with 0.97 mm clearance. Poke input is
+  154.56 × 86.94 mm, so the eye pill is about the reference 2:1 proportion and nearly fills the
+  active screen width; the status slot spans y = +30.5 to +42.5 mm, fully inside the active-area top at +43.47 mm with 0.97 mm clearance. Poke input is
   hit-tested inside the rounded eye opening by the kiosk app.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
   the test coupon and Michael's actual display before committing to the full print.

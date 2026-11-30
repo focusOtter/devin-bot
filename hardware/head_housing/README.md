@@ -48,8 +48,8 @@ Slicer estimates from the supplied plates:
 | Plate | Time | Filament |
 |---|---:|---:|
 | 00-test-fit-coupon-black | 35 min | 24.1 g |
-| 01-front-shell-blue | 5 hr 2 min | 237.8 g |
-| 02-blackout-bezel-black | 47 min | 29.5 g |
+| 01-front-shell-blue | 5 hr 3 min | 240.4 g |
+| 02-blackout-bezel-black | 50 min | 32.9 g |
 | 03-retention-frame-black | 1 hr 6 min | 37.4 g |
 | 04-rear-cover-blue | 1 hr 44 min | 78.8 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
@@ -98,8 +98,9 @@ Slicer estimates from the supplied plates:
   supplied M2.5 screw length/thread engagement, and micro-USB boot fit.
 - Final DSI/GPIO cable loop shapes and a 30-minute thermal soak.
 - Shell center and active-screen center are coincident. The eye opening is
-  172 × 78 mm centered 8 mm below center; the status opening is 78 × 8 mm
-  centered 38.5 mm above center. This matches `?housing=0`: the eye visor fills
-  nearly all active pixels and the status slot is a touchscreen-backed strip at
-  the top edge. Keep poke/status content inside those openings.
+  154 × 75 mm centered 9 mm below center; the status opening is 74 × 12 mm
+  centered 36.5 mm above center. This matches `?housing=0`: the eye visor fills
+  nearly all active pixels and the status slot is fully touchscreen-backed near
+  the top edge. With the kiosk app's 92% width and 1 mm vertical inset, the lit
+  status pill is about 68 × 10 mm. Keep poke/status content inside those openings.
   The dimensioned render includes the active-screen overlay for the app team.

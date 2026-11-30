@@ -43,21 +43,21 @@ display_clearance = 0.6
 # area and the merged web faceplate geometry, not from the larger shell outline.
 # The eye pill matches the 53.1 × 26.55 unit visor; the status pill sits at
 # 21.9% of the stage height, 24.43 mm above display center.
-eye_aperture_width = 172.0
-eye_aperture_height = 78.0
-eye_aperture_radius = 32.0
-eye_aperture_y = -8.0
-status_aperture_width = 78.0
-status_aperture_height = 8.0
-status_aperture_radius = 3.5
-status_aperture_y = 38.5
+eye_aperture_width = 154.0
+eye_aperture_height = 75.0
+eye_aperture_radius = 30.0
+eye_aperture_y = -9.0
+status_aperture_width = 74.0
+status_aperture_height = 12.0
+status_aperture_radius = 5.5
+status_aperture_y = 36.5
 face_recess_depth = 1.3
-eye_recess_width = 194.0
-eye_recess_height = 100.0
+eye_recess_width = 174.0
+eye_recess_height = 95.0
 eye_recess_radius = 40.0
-status_recess_width = 100.0
-status_recess_height = 30.0
-status_recess_radius = 13.0
+status_recess_width = 94.0
+status_recess_height = 32.0
+status_recess_radius = 15.5
 bezel_width = 192.0
 bezel_height = 136.0
 bezel_thickness = 2.4
@@ -185,8 +185,10 @@ def front_shell():
     # Shallow stepped recess in the blue faceplate, then separate through
     # openings for the horizontal eye pill and the status pill above it.
     def recessed_ring(width, height, radius, y):
+        # Leave a 1 mm flush lip at the aperture edge so the shallow band has a
+        # supported inner edge when the shell prints face-down.
         outer = rounded_prism(width, height, radius, face_recess_depth + 0.1, z=-0.1, y=y)
-        inner = rounded_prism(width - 8, height - 8, radius - 4, face_recess_depth + 0.4, z=-0.2, y=y)
+        inner = rounded_prism(width - 18, height - 18, radius - 9, face_recess_depth + 0.4, z=-0.2, y=y)
         return outer.cut(inner)
 
     eye_recess = recessed_ring(eye_recess_width, eye_recess_height, eye_recess_radius, eye_aperture_y)
