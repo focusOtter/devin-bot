@@ -78,6 +78,12 @@ published dimensions are approximate.
   mounting pitch in landscape, then verify both against Michael's physical unit
   before the full print because Raspberry Pi marks these dimensions
   reference-only.
+- Final shell openings are measured from the center of the 154.56 × 86.94 mm
+  active screen in landscape: eye pill window 154 × 75 mm with R30 corners,
+  centered 9 mm below screen center; status window 74 × 12 mm, centered 36.5 mm
+  above screen center. The eye opening is the physical poke boundary; no touch
+  phase requires an area covered by the shell, but the web hit test must accept
+  the whole exposed eye pill including its edges and corners.
 - Current v1 CAD uses a clear display window of 164.56 × 96.94 mm, leaving the
   full landscape active area reachable with nominal tolerance margin, and a
   display nominal outline clearance of 0.6 mm. Physical fit must be checked
@@ -173,10 +179,12 @@ published dimensions are approximate.
   Because Pi 3 is the minimum kiosk platform, prefer CSS transforms/compositing
   over heavy blur/filter effects or WebGL.
 - **web → hardware**: eye shape, spacing, and the top bar must match the
-  housing's openings so the printed face aligns with what's on screen; the web
-  app should expose eye size/offset config if alignment needs tuning. Until the
-  aperture is fixed, keep essential eye pixels inside the documented active
-  area rather than relying on edge-to-edge glass.
+  housing's final openings listed above so the printed face aligns with what's
+  on screen. In `housing=0` the eye-pill hit test and rendered clip must use
+  the same 154 × 75 mm R30 opening centered 9 mm below screen center; the
+  74 × 12 mm status window is display-only and never accepts pokes. Keep
+  essential eye pixels inside the exposed opening rather than relying on glass
+  hidden by the shell.
 - **firmware → hardware**: housing must fit the Pi 3 + display stack and leave
   the touchscreen fully exposed and flush to the face plate; preserve gentle
   DSI/GPIO cable service loops, rear/bottom power-cable strain relief, rear
