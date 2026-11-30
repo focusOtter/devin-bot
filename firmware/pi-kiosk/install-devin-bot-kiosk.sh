@@ -108,12 +108,17 @@ else
 fi
 
 autostart="$labwc_dir/autostart"
-if [[ -f "$autostart" ]] && ! grep -Fq "start-devin-bot-kiosk.sh" "$autostart"; then
+launcher_line="$install_dir/start-devin-bot-kiosk.sh &"
+if [[ -f "$autostart" ]]; then
   backup="$autostart.backup-$(date +%Y%m%d%H%M%S)"
   cp "$autostart" "$backup"
   echo "Backed up existing labwc autostart to $backup"
+  grep -vF "start-devin-bot-kiosk.sh" "$autostart" > "$autostart.tmp" || true
+else
+  : > "$autostart.tmp"
 fi
-printf '%s\n' "$install_dir/start-devin-bot-kiosk.sh &" > "$autostart"
+printf '%s\n' "$launcher_line" >> "$autostart.tmp"
+mv "$autostart.tmp" "$autostart"
 
 cat <<EOF
 
