@@ -15,7 +15,7 @@ ax.set_facecolor("#f8fafc")
 fig.patch.set_facecolor("#f8fafc")
 
 # Front shell outline.
-w, h, cut = 236, 164, 44
+w, h, cut = 236, 164, 38
 pts = [
     (-w / 2 + cut, h / 2), (w / 2 - cut, h / 2), (w / 2, h / 2 - cut),
     (w / 2, -h / 2 + cut), (w / 2 - cut, -h / 2), (-w / 2 + cut, -h / 2),
@@ -37,15 +37,15 @@ def rr(width, height, radius, cy, color, fill):
         lw=0 if fill else 3,
     )
 
-ax.add_patch(rr(112, 69, 28, -2.65, "#0b7490", False))
-ax.add_patch(rr(104, 61, 24, -2.65, "#0b7490", False))
-ax.add_patch(rr(66, 28, 12, 24.43, "#0b7490", False))
-ax.add_patch(rr(58, 20, 8, 24.43, "#0b7490", False))
-ax.add_patch(rr(86, 43, 16, -2.65, "#050508", True))
-ax.add_patch(rr(42, 8, 3.8, 24.43, "#050508", True))
-ax.text(0, -2.65, "eye pill opening\n86 × 43 mm · R16\ncenter 2.65 mm below screen center", ha="center", va="center", color="#a7f3ff", fontsize=8, weight="bold")
-ax.text(0, 24.43, "42 × 8\n+24.43 mm", ha="center", va="center", color="#a7f3ff", fontsize=6, weight="bold")
-ax.text(0, 91, "Landscape shell envelope 236 × 164 mm · 44 mm corner cuts", ha="center", fontsize=10)
+ax.add_patch(rr(174, 94, 36, -8.0, "#0b7490", False))
+ax.add_patch(rr(166, 86, 32, -8.0, "#0b7490", False))
+ax.add_patch(rr(78, 24, 10, 36.0, "#0b7490", False))
+ax.add_patch(rr(70, 16, 6, 36.0, "#0b7490", False))
+ax.add_patch(rr(150, 70, 30, -8.0, "#050508", True))
+ax.add_patch(rr(54, 10, 4.8, 36.0, "#050508", True))
+ax.text(0, -2.65, "eye pill opening\n150 × 70 mm · R30\ncenter 8 mm below screen center", ha="center", va="center", color="#a7f3ff", fontsize=8, weight="bold")
+ax.text(0, 24.43, "54 × 10\n+36 mm", ha="center", va="center", color="#a7f3ff", fontsize=6, weight="bold")
+ax.text(0, 91, "Landscape shell envelope 236 × 164 mm · 38 mm corner cuts", ha="center", fontsize=10)
 ax.text(0, -91, "4 mm wide × 1.3 mm deep recessed contour", ha="center", fontsize=9, color="#0f5470")
 for x in (-68, 68):
     for y in (-66, 66):

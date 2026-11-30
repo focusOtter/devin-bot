@@ -37,27 +37,27 @@ housing_height = 164.0
 housing_depth = 60.0
 housing_wall = 5.5
 front_thickness = 5.0
-corner_cut = 44.0
+corner_cut = 38.0
 display_clearance = 0.6
 # Faceplate openings are scaled from the active 154.56 × 86.94 mm display
 # area and the merged web faceplate geometry, not from the larger shell outline.
 # The eye pill matches the 53.1 × 26.55 unit visor; the status pill sits at
 # 21.9% of the stage height, 24.43 mm above display center.
-eye_aperture_width = 86.0
-eye_aperture_height = 43.0
-eye_aperture_radius = 16.0
-eye_aperture_y = -2.65
-status_aperture_width = 42.0
-status_aperture_height = 8.0
-status_aperture_radius = 3.8
-status_aperture_y = 24.43
+eye_aperture_width = 150.0
+eye_aperture_height = 70.0
+eye_aperture_radius = 30.0
+eye_aperture_y = -8.0
+status_aperture_width = 54.0
+status_aperture_height = 10.0
+status_aperture_radius = 4.8
+status_aperture_y = 36.0
 face_recess_depth = 1.3
-eye_recess_width = 112.0
-eye_recess_height = 69.0
-eye_recess_radius = 28.0
-status_recess_width = 66.0
-status_recess_height = 28.0
-status_recess_radius = 12.0
+eye_recess_width = 174.0
+eye_recess_height = 94.0
+eye_recess_radius = 36.0
+status_recess_width = 78.0
+status_recess_height = 24.0
+status_recess_radius = 10.0
 bezel_width = 192.0
 bezel_height = 136.0
 bezel_thickness = 2.4
@@ -106,6 +106,35 @@ def faceted_points(width, height, cut):
     ]
 
 
+def inset_points(points, distance):
+    # The polygon is convex and clockwise. Offset each edge inward, then
+    # intersect neighboring offset lines so diagonal corner walls keep the
+    # requested thickness instead of breaking through the shell.
+    lines = []
+    for i, p1 in enumerate(points):
+        p2 = points[(i + 1) % len(points)]
+        dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+        length = (dx * dx + dy * dy) ** 0.5
+        nx, ny = dy / length, -dx / length
+        lines.append((p1[0] + nx * distance, p1[1] + ny * distance, dx, dy))
+
+    result = []
+    for i, line in enumerate(lines):
+        x1, y1, dx1, dy1 = lines[i - 1]
+        x2, y2, dx2, dy2 = line
+        det = dx1 * dy2 - dy1 * dx2
+        if abs(det) < 1e-9:
+            result.append((x2, y2))
+            continue
+        t = ((x2 - x1) * dy2 - (y2 - y1) * dx2) / det
+        result.append((x1 + t * dx1, y1 + t * dy1))
+    return result
+
+
+def prism_from_points(points, depth, z=0.0):
+    return cq.Workplane("XY").polyline(points).close().extrude(depth).translate((0, 0, z))
+
+
 def faceted_prism(width, height, cut, depth, z=0.0):
     return (
         cq.Workplane("XY")
@@ -146,11 +175,8 @@ def cut_each(base, features):
 
 def front_shell():
     outer = faceted_prism(housing_width, housing_height, corner_cut, housing_depth)
-    inner_cut = corner_cut * 0.72
-    inner = faceted_prism(
-        housing_width - 2 * housing_wall,
-        housing_height - 2 * housing_wall,
-        inner_cut,
+    inner = prism_from_points(
+        inset_points(faceted_points(housing_width, housing_height, corner_cut), housing_wall),
         housing_depth - front_thickness,
         z=front_thickness,
     )
