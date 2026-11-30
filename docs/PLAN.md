@@ -74,7 +74,7 @@ published dimensions are approximate.
   outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
 - Reference-matching faceplate: a stepped blue 10 mm visual recessed contour (9 mm sunken band plus a 1 mm supported lip), horizontal
   black eye pill 154 × 75 mm (R30, centered 9 mm below screen/shell center),
-  and separate status pill 74 × 12 mm centered 36.5 mm above screen/shell
+  and touchscreen-backed status pill opening 74 × 12 mm centered 36.5 mm above screen/shell
   center. The shell and screen centers are coincident; the active screen is
   154.56 × 86.94 mm, so the eye pill is about the reference 2:1 proportion and nearly fills the
   active screen width; the status slot spans y = +30.5 to +42.5 mm, fully inside the active-area top at +43.47 mm with 0.97 mm clearance. Poke input is hit-tested inside the rounded
