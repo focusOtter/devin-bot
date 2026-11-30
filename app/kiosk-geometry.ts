@@ -1,8 +1,8 @@
 export const calibration = {
   screen: { width: 154.56, height: 86.94, centerX: 0, centerY: 0 },
   pixels: { width: 1280, height: 720 },
-  eyeAperture: { width: 154, height: 75, radius: 30, centerX: 0, centerY: -9 },
-  statusAperture: { width: 74, height: 12, radius: 5.5, centerX: 0, centerY: 36.5 },
+  eyeAperture: { width: 172, height: 82, radius: 34, centerX: 0, centerY: -6 },
+  statusAperture: { width: 78, height: 10, radius: 4.8, centerX: 0, centerY: 45 },
   eyeSize: 68,
   eyeGap: 4,
   statusInset: 1,

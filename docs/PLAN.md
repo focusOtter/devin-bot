@@ -77,8 +77,9 @@ published dimensions are approximate.
   and separate status pill 74 × 12 mm centered 36.5 mm above screen/shell
   center. The shell and screen centers are coincident; the active screen is
   154.56 × 86.94 mm, so the eye pill is about the reference 2:1 proportion and nearly fills the
-  active screen width; the status slot spans y = +30.5 to +42.5 mm, fully inside the active-area top at +43.47 mm with 0.97 mm clearance. Poke input is
-  hit-tested inside the rounded eye opening by the kiosk app.
+  active screen width; the status slot spans y = +30.5 to +42.5 mm, fully inside the active-area top at +43.47 mm with 0.97 mm clearance. Poke input is hit-tested inside the rounded
+  eye opening by the kiosk app; the behavioral touch contract lives in
+  `docs/TOUCH.md`.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
   the test coupon and Michael's actual display before committing to the full print.
 - Display rear enclosure mounting pattern used after landscape rotation: 140 × 70.71 mm,
@@ -136,13 +137,10 @@ published dimensions are approximate.
 ### QA (`qa`)
 
 - Touch/poke interaction testing on the actual Pi 3 display, not just desktop.
-- Hardware acceptance must reproduce the eyes app's touch phases exactly:
-  primary-finger poke on touch down inside the eye pill only in `housing=0`
-  kiosk mode; no extra poke from additional fingers, long-press menus, or held
-  key repeats; 185 ms touched-eye squash; five sub-5-second pokes step curious →
-  happy → suspicious → amber annoyed → red shaking upset; a gap over 5 seconds
-  restarts at curious; upset holds 4.5 seconds then drops to annoyed; 8 seconds
-  idle returns to neutral cyan; eyes blink except while upset.
+- Hardware acceptance must reproduce `docs/TOUCH.md` exactly. The shell's
+  touch constraint is the exposed eye pill in `housing=0` kiosk mode: taps on
+  the eyes and center gap count; the status bar and screen edges outside the
+  pill are not touch targets.
 - Cold-boot-to-app time and recovery after power loss.
 
 ### Content (`content`)
