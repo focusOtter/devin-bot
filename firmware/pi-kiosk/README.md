@@ -154,7 +154,7 @@ The Pi is not responsible for inventing expression behavior; it must faithfully 
 | Phase | Hardware verification |
 |---|---|
 | Poke input | One finger touching down inside either eye pill changes the expression immediately, before finger release. |
-| Hit area | Touches across the whole exposed eye pill register, including near its edges/corners. The printed shell's final eye opening is 154 × 75 mm with R30 corners, centered 9 mm below screen center. Touches on the 74 × 12 mm status window or elsewhere outside the eye opening do nothing. |
+| Hit area | Touches across the whole on-screen part of the exposed eye pill register, including near its reachable edges/corners. The printed shell's final eye opening is 154 × 75 mm with R30 corners, centered 9 mm below screen center; its lowest ~3 mm lies beyond the active screen and cannot generate browser input. Touches on the 74 × 12 mm status window or elsewhere outside the eye opening do nothing. |
 | Single poke | A second simultaneous finger does not create extra pokes. A long press does not open a menu or create a different action. |
 | Press feedback | The touched eye visibly squashes for about 185 ms on every accepted poke. |
 | Escalation | Five pokes less than 5 s apart step through curious → happy → suspicious → amber annoyed → red shaking upset, one step per poke. |

@@ -82,8 +82,10 @@ published dimensions are approximate.
   active screen in landscape: eye pill window 154 × 75 mm with R30 corners,
   centered 9 mm below screen center; status window 74 × 12 mm, centered 36.5 mm
   above screen center. The eye opening is the physical poke boundary; no touch
-  phase requires an area covered by the shell, but the web hit test must accept
-  the whole exposed eye pill including its edges and corners.
+  phase requires an area covered by the shell. Its lower edge extends about
+  3 mm beyond the active screen, so the web hit test must accept the whole
+  on-screen part of the exposed eye pill including its reachable edges and
+  corners; the off-screen strip cannot generate browser input.
 - Current v1 CAD uses a clear display window of 164.56 × 96.94 mm, leaving the
   full landscape active area reachable with nominal tolerance margin, and a
   display nominal outline clearance of 0.6 mm. Physical fit must be checked
@@ -181,8 +183,9 @@ published dimensions are approximate.
 - **web → hardware**: eye shape, spacing, and the top bar must match the
   housing's final openings listed above so the printed face aligns with what's
   on screen. In `housing=0` the eye-pill hit test and rendered clip must use
-  the same 154 × 75 mm R30 opening centered 9 mm below screen center; the
-  74 × 12 mm status window is display-only and never accepts pokes. Keep
+  the same 154 × 75 mm R30 opening centered 9 mm below screen center, clipped
+  to the active screen; the 74 × 12 mm status window is display-only and never
+  accepts pokes. Keep
   essential eye pixels inside the exposed opening rather than relying on glass
   hidden by the shell.
 - **firmware → hardware**: housing must fit the Pi 3 + display stack and leave
