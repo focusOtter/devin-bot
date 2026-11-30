@@ -56,7 +56,7 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
 
 - Touch Display 2 official dimensions used in landscape: 189.32 × 120.24 × 14.92 mm
   outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
-- Clear display window: 158.56 × 90.94 mm, leaving the full landscape active area
+- Clear display window: 164.56 × 96.94 mm, leaving the full landscape active area
   reachable with nominal tolerance margin.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
   the test coupon and Michael's actual display before committing to the full print.

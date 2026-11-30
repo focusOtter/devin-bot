@@ -45,8 +45,8 @@ front_aperture_radius = 24.0
 bezel_width = 192.0
 bezel_height = 136.0
 bezel_thickness = 2.4
-bezel_window_width = active_width + 4.0
-bezel_window_height = active_height + 4.0
+bezel_window_width = active_width + 10.0
+bezel_window_height = active_height + 10.0
 bezel_window_radius = 14.0
 frame_width = 186.0
 frame_height = 140.0
@@ -302,7 +302,7 @@ def screw_cap():
 
 def test_fit_coupon():
     """Small coupon for validating aperture radius, M2.5 display slots, and M3 insert fit."""
-    part = rounded_prism(166, 62, 6, 5)
+    part = rounded_prism(176, 66, 6, 5)
     # Window-edge sample using the same corner radius as the bezel clear window.
     part = part.cut(rounded_prism(bezel_window_width, 30, bezel_window_radius, 5.4, z=-0.2, y=13))
     # Two slotted display-mount holes at the documented X pitch.
