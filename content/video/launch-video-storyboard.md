@@ -27,7 +27,7 @@ Confirmed approval frame from Michael:
 
 ## Before you hit record
 
-- Do not schedule the final shoot yet. The head is still being designed, nothing has printed, and nothing is wired. The launch video needs the assembled physical bot, not only the browser prototype.
+- Do not schedule the final shoot yet. The housing design is done in PR #11, but nothing has printed and nothing is wired. The launch video needs the assembled physical bot, not only the browser prototype.
 - Treat boot-to-face as unverified until Michael's bench test. The kiosk setup is written in PR #6 but has not run on the real Pi yet. Once verified, confirm Chromium kiosk has no browser chrome and no screen blanking. The cursor is not deliberately hidden, but it should not appear in a touch-only setup unless a mouse is plugged in and moved.
 - Confirm the Pi Touch Display 2 is running at its native 720x1280 portrait resolution. Do not rotate the panel; touch maps as is in the normal upright mounting.
 - Use a dark room with controlled ambient light so the blue, amber, and red glow read on camera.
@@ -164,7 +164,7 @@ Touch is the whole interface.
 
 **1:55-2:55**
 
-[Use real build footage only: printing, fit checks, wiring, mounting the display, mounting the Pi, closing the shell, powering it on. No print, misprint, fit-check, or wiring footage exists yet because the head is still being designed and nothing is wired. Capture those moments when the build starts. Choose the order after seeing what footage exists. Do not stage steps that did not happen.]
+[Use real build footage only: printing, fit checks, wiring, mounting the display, mounting the Pi, closing the shell, powering it on. No print, misprint, fit-check, or wiring footage exists yet because nothing has printed or been wired. Capture those moments when the build starts. Choose the order after seeing what footage exists. Do not stage steps that did not happen.]
 
 The hardware is what makes the face feel physical.
 
@@ -174,21 +174,21 @@ The Touch Display 2 mounts in portrait.
 
 The Raspberry Pi 3 sits behind it.
 
-The face plate frames the exposed touchscreen.
+The faceted front shell and rear cover print in blue glow PLA.
+
+A recessed black bezel frames the full touchscreen.
+
+The inner retention frame and screw caps print in black PLA.
 
 The eyes are drawn on the screen.
 
 There are no separate eye openings.
 
-The shell uses blue glow PLA and black PLA together.
-
-[That is the current design direction. Which parts get which color is not settled. Before recording, revise the line to name the actual color split.]
-
 [Show exterior details, then interior details. If wires or alignment are messy, keep them honest but frame them cleanly.]
 
 The important part is alignment.
 
-The face plate has to frame the screen without covering the touch area.
+The bezel has to frame the screen without covering the touch area.
 
 The touchscreen also has to stay exposed so a poke still reaches the app.
 
@@ -300,15 +300,16 @@ Existing asset:
 | There is no microphone or speaker in this iteration | Verified by Electronics | Electronics correction |
 | Nothing is wired yet, so there is no hardware rough edge yet | Verified by Electronics | Electronics correction |
 | The first kiosk-installer draft could wipe other startup entries if run twice; review caught and fixed it before the PR | Verified by Electronics | Electronics correction, PR #6 |
-| The head is still being designed and nothing has printed yet | Verified by 3D Print | 3D Print correction |
-| Blue glow PLA and black PLA are planned together; the part color split is unsettled | Verified by 3D Print | 3D Print correction |
-| The face plate frames the exposed touchscreen; the eyes are drawn on the screen and there are no separate eye openings | Verified by 3D Print | 3D Print correction |
+| The housing design is done, with renders in PR #11, and nothing has printed yet | Verified by 3D Print | 3D Print correction, PR #11 |
+| The faceted front shell and rear cover print in blue glow PLA | Verified by 3D Print | 3D Print correction, PR #11 |
+| The recessed touchscreen bezel, inner retention frame, and screw caps print in black PLA | Verified by 3D Print | 3D Print correction, PR #11 |
+| The black bezel frames the exposed touchscreen; the eyes are drawn on the screen and there are no separate eye openings | Verified by 3D Print | 3D Print correction |
 | The Touch Display 2 mounts in portrait with the Pi 3 behind it | Verified by 3D Print and Electronics | Hardware corrections |
-| Michael's motivation, the final shell color split, and any future hardware rough edge | Not verified yet | Confirm with Michael or the finished build before recording |
+| Michael's motivation, the final printed result, and any future hardware rough edge | Not verified yet | Confirm with Michael or the finished build before recording |
 
 ## Lines to adjust after the physical build
 
-- Once the color split is settled, revise "The shell uses blue glow PLA and black PLA together." to name the actual parts and colors.
+- Confirm the printed parts match the confirmed color split before recording: blue glow front shell and rear cover; black bezel, retention frame, and screw caps.
 - If the kiosk uses a production URL instead of the preview URL, say "the deployed app" rather than naming the preview.
 - If boot-to-eyes works on the final device, consider adding one line in the build scene: "When it powers on, it boots straight into the face." Record it only after Michael's real-Pi bench test verifies it.
 - If any expression timing changes before launch, update every number in the storyboard and captions before recording.
