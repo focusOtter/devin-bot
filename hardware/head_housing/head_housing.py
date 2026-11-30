@@ -37,32 +37,33 @@ housing_height = 164.0
 housing_depth = 60.0
 housing_wall = 5.5
 front_thickness = 5.0
-corner_cut = 32.0
+corner_cut = 44.0
 display_clearance = 0.6
-# Faceplate openings follow the merged landscape web faceplate: a compact
-# horizontal eye pill with a separate status pill above it. The shallow recess
-# is the stepped blue ring visible in Michael's reference.
-eye_aperture_width = 172.0
-eye_aperture_height = 82.0
-eye_aperture_radius = 34.0
-eye_aperture_y = -6.0
-status_aperture_width = 78.0
-status_aperture_height = 10.0
-status_aperture_radius = 4.8
-status_aperture_y = 45.0
+# Faceplate openings are scaled from the active 154.56 × 86.94 mm display
+# area and the merged web faceplate geometry, not from the larger shell outline.
+# The eye pill matches the 53.1 × 26.55 unit visor; the status pill sits at
+# 21.9% of the stage height, 24.43 mm above display center.
+eye_aperture_width = 86.0
+eye_aperture_height = 43.0
+eye_aperture_radius = 16.0
+eye_aperture_y = -2.65
+status_aperture_width = 42.0
+status_aperture_height = 8.0
+status_aperture_radius = 3.8
+status_aperture_y = 24.43
 face_recess_depth = 1.3
-eye_recess_width = 194.0
-eye_recess_height = 104.0
-eye_recess_radius = 42.0
-status_recess_width = 100.0
-status_recess_height = 34.0
-status_recess_radius = 15.0
+eye_recess_width = 112.0
+eye_recess_height = 69.0
+eye_recess_radius = 28.0
+status_recess_width = 66.0
+status_recess_height = 28.0
+status_recess_radius = 12.0
 bezel_width = 192.0
 bezel_height = 136.0
 bezel_thickness = 2.4
 bezel_window_width = eye_aperture_width + 1.0
 bezel_window_height = eye_aperture_height + 1.0
-bezel_window_radius = 34.5
+bezel_window_radius = eye_aperture_radius + 0.5
 frame_width = 186.0
 frame_height = 140.0
 frame_thickness = 5.0

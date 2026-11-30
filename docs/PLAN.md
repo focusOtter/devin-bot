@@ -46,8 +46,8 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 ### Hardware (`hardware`)
 
-- 3D-printed housing matching the reference: faceted blue face plate, recessed
-  black landscape eye aperture, decorative brow-bar shape, and corner caps.
+- 3D-printed housing matching the reference: faceted blue face plate with 44 mm corner cuts, recessed
+  contour, horizontal black eye pill, separate status pill above it, and corner caps.
 - Blue glow PLA for the front shell and rear cover; black PLA for the aperture,
   retention frame, and cosmetic caps.
 - Interior mounting for the Pi 3 and display; access for power cable.
@@ -56,11 +56,12 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
 
 - Touch Display 2 official dimensions used in landscape: 189.32 × 120.24 × 14.92 mm
   outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
-- Reference-matching faceplate: a stepped blue recess, horizontal black eye
-  pill 172 × 82 mm (R34, centered 6 mm below shell center), and separate status
-  pill 78 × 10 mm centered 45 mm above shell center. This keeps the central
-  poke/eye area fully unobstructed; the outer display corners are visually
-  masked, so the web app must keep interactive content inside the eye pill.
+- Reference-matching faceplate: a stepped blue recessed contour, horizontal
+  black eye pill 86 × 43 mm (R16, centered 2.65 mm below screen/shell center),
+  and separate status pill 42 × 8 mm centered 24.43 mm above screen/shell
+  center. The shell and screen centers are coincident; the active screen is
+  154.56 × 86.94 mm, so both openings sit fully over illuminated pixels. Keep
+  poke targets and eye/status content inside those exposed openings.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
   the test coupon and Michael's actual display before committing to the full print.
 - Display rear enclosure mounting pattern used after landscape rotation: 140 × 70.71 mm,

@@ -1,4 +1,4 @@
-"""Generate the dimensioned fit-constraints overview render."""
+"""Generate the dimensioned fit-constraints and screen-alignment overview."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -15,7 +15,7 @@ ax.set_facecolor("#f8fafc")
 fig.patch.set_facecolor("#f8fafc")
 
 # Front shell outline.
-w, h, cut = 236, 164, 32
+w, h, cut = 236, 164, 44
 pts = [
     (-w / 2 + cut, h / 2), (w / 2 - cut, h / 2), (w / 2, h / 2 - cut),
     (w / 2, -h / 2 + cut), (w / 2 - cut, -h / 2), (-w / 2 + cut, -h / 2),
@@ -23,15 +23,30 @@ pts = [
 ]
 ax.fill([p[0] for p in pts], [p[1] for p in pts], color="#1f9fd8", alpha=0.92)
 
+# Active screen area, centered in the shell. This is the coordinate frame the
+# eyes app should use: shell center = screen center = (0, 0), +Y upward.
+ax.add_patch(Rectangle((-77.28, -43.47), 154.56, 86.94, fill=False, ec="#f8fafc", lw=2, linestyle="--"))
+ax.text(0, -39.5, "active screen 154.56 × 86.94 mm", ha="center", color="#f8fafc", fontsize=8, weight="bold")
+
 # Recess rings and through openings.
-ax.add_patch(FancyBboxPatch((-97, -58), 194, 104, boxstyle="round,pad=0,rounding_size=42", fill=False, ec="#0b7490", lw=3))
-ax.add_patch(FancyBboxPatch((-50, 28), 100, 34, boxstyle="round,pad=0,rounding_size=15", fill=False, ec="#0b7490", lw=3))
-ax.add_patch(FancyBboxPatch((-86, -47), 172, 82, boxstyle="round,pad=0,rounding_size=34", fc="#050508"))
-ax.add_patch(FancyBboxPatch((-39, 40), 78, 10, boxstyle="round,pad=0,rounding_size=4.8", fc="#050508"))
-ax.text(0, -6, "eye pill opening\n172 × 82 mm · R34", ha="center", va="center", color="#a7f3ff", fontsize=10, weight="bold")
-ax.text(0, 45, "78 × 10", ha="center", va="center", color="#a7f3ff", fontsize=8, weight="bold")
-ax.text(0, 89, "Landscape shell envelope 236 × 164 mm", ha="center", fontsize=10)
-ax.text(0, -91, "4 mm wide × 1.3 mm deep recessed contour rings", ha="center", fontsize=9, color="#0f5470")
+def rr(width, height, radius, cy, color, fill):
+    return FancyBboxPatch(
+        (-width / 2, cy - height / 2), width, height,
+        boxstyle=f"round,pad=0,rounding_size={radius}",
+        fc=color if fill else "none", ec="none" if fill else color,
+        lw=0 if fill else 3,
+    )
+
+ax.add_patch(rr(112, 69, 28, -2.65, "#0b7490", False))
+ax.add_patch(rr(104, 61, 24, -2.65, "#0b7490", False))
+ax.add_patch(rr(66, 28, 12, 24.43, "#0b7490", False))
+ax.add_patch(rr(58, 20, 8, 24.43, "#0b7490", False))
+ax.add_patch(rr(86, 43, 16, -2.65, "#050508", True))
+ax.add_patch(rr(42, 8, 3.8, 24.43, "#050508", True))
+ax.text(0, -2.65, "eye pill opening\n86 × 43 mm · R16\ncenter 2.65 mm below screen center", ha="center", va="center", color="#a7f3ff", fontsize=8, weight="bold")
+ax.text(0, 24.43, "42 × 8\n+24.43 mm", ha="center", va="center", color="#a7f3ff", fontsize=6, weight="bold")
+ax.text(0, 91, "Landscape shell envelope 236 × 164 mm · 44 mm corner cuts", ha="center", fontsize=10)
+ax.text(0, -91, "4 mm wide × 1.3 mm deep recessed contour", ha="center", fontsize=9, color="#0f5470")
 for x in (-68, 68):
     for y in (-66, 66):
         ax.add_patch(plt.Circle((x, y), 4.5, fc="#050508"))

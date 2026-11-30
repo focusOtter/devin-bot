@@ -3,7 +3,7 @@
 Parametric CadQuery housing for a Raspberry Pi Touch Display 2 (7-inch landscape)
 with a Raspberry Pi 3 mounted behind it. The design follows Michael's blue-bot
 reference as a wide landscape object: faceted blue shell, stepped recessed
-ring, horizontal black eye pill, separate status pill above it, and four
+contour, horizontal black eye pill, separate status pill above it, and four
 cosmetic corner caps.
 
 ## Files
@@ -48,10 +48,10 @@ Slicer estimates from the supplied plates:
 | Plate | Time | Filament |
 |---|---:|---:|
 | 00-test-fit-coupon-black | 35 min | 24.1 g |
-| 01-front-shell-blue | 4 hr 54 min | 227.0 g |
-| 02-blackout-bezel-black | 46 min | 28.1 g |
+| 01-front-shell-blue | 4 hr 30 min | 216.4 g |
+| 02-blackout-bezel-black | 1 hr 7 min | 51.0 g |
 | 03-retention-frame-black | 1 hr 41 min | 60.2 g |
-| 04-rear-cover-blue | 1 hr 48 min | 82.1 g |
+| 04-rear-cover-blue | 1 hr 45 min | 79.6 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
 
 ## Assembly order
@@ -97,5 +97,7 @@ Slicer estimates from the supplied plates:
 - Exact Pi variant (3B or 3B+), physical enclosure pitch/standoff positions,
   supplied M2.5 screw length/thread engagement, and micro-USB boot fit.
 - Final DSI/GPIO cable loop shapes and a 30-minute thermal soak.
-- The eye pill intentionally masks outer display corners for the reference
-  look; keep all poke targets and eye content inside the exposed central pill.
+- Shell center and active-screen center are coincident. The eye opening is
+  86 × 43 mm centered 2.65 mm below center; the status opening is 42 × 8 mm
+  centered 24.43 mm above center. Keep poke/status content inside those openings.
+  The dimensioned render includes the active-screen overlay for the app team.

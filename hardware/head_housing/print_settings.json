@@ -64,16 +64,18 @@
   "orientation_note": "Landscape housing matching Michael reference: horizontal eye pill, separate status pill above, recessed contour rings, Touch Display 2 with Pi 3 in normal rear-view landscape orientation.",
   "faceplate_openings": {
     "eye_pill_mm": [
-      172.0,
-      82.0
+      86.0,
+      43.0
     ],
-    "eye_pill_radius_mm": 34.0,
-    "eye_pill_center_y_mm": -6.0,
+    "eye_pill_radius_mm": 16.0,
+    "eye_pill_center_y_mm": -2.65,
     "status_pill_mm": [
-      78.0,
-      10.0
+      42.0,
+      8.0
     ],
-    "status_pill_center_y_mm": 45.0,
-    "recessed_contour_ring": "4 mm wide x 1.3 mm deep"
+    "status_pill_center_y_mm": 24.43,
+    "recessed_contour_ring": "4 mm wide x 1.3 mm deep",
+    "active_screen_mm": [154.56, 86.94],
+    "screen_coordinate_note": "shell center coincides with active-screen center; positive Y upward"
   }
 }

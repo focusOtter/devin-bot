@@ -1,38 +1,38 @@
 {
     "error_string": "Success.",
     "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 107.21875,
+    "peak_rss_mb": 102.45703125,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
         {
             "feature_type_times": {
-                "Bottom surface": 372.5919494628906,
-                "Bridge": 444.95599365234375,
+                "Bottom surface": 556.435546875,
+                "Bridge": 921.415771484375,
                 "Brim": 132.96517944335938,
-                "Custom": 361.1409606933594,
+                "Custom": 361.1659240722656,
                 "Flush": 29.0,
-                "Gap infill": 1.5944393873214722,
-                "Inner wall": 154.83743286132813,
-                "Internal solid infill": 735.94970703125,
-                "Outer wall": 101.1548080444336,
-                "Sparse infill": 112.4537582397461,
-                "Top surface": 242.9019012451172,
-                "Travel": 80.30806732177734,
-                "Undefined": 64.74530792236328
+                "Gap infill": 3.704538345336914,
+                "Inner wall": 111.43932342529297,
+                "Internal solid infill": 1232.5172119140625,
+                "Outer wall": 79.11151123046875,
+                "Sparse infill": 182.35279846191406,
+                "Top surface": 356.7762451171875,
+                "Travel": 67.63033294677734,
+                "Undefined": 52.0426139831543
             },
             "filament_change_times": 0,
             "filaments": [
                 {
                     "filament_id": "GFA00",
                     "id": 1,
-                    "main_used_g": 28.082746505737305,
-                    "total_used_g": 28.082746505737305
+                    "main_used_g": 50.98952865600586,
+                    "total_used_g": 50.98952865600586
                 }
             ],
             "id": 1,
             "layer_filament_change": 0,
-            "main_predication": 2350.74755859375,
+            "main_predication": 3615.362060546875,
             "obj_cached_cnt": 0,
             "objects": [
                 {
@@ -51,44 +51,44 @@
             ],
             "times": {
                 "conflict_check_time": 0,
-                "detect_overhangs_time": 2,
-                "export_gcode_time": 114,
+                "detect_overhangs_time": 7,
+                "export_gcode_time": 206,
                 "flush_plan_time": 0,
-                "generate_support_material_time": 19,
-                "infill_generate_time": 139,
-                "infill_time": 188,
+                "generate_support_material_time": 63,
+                "infill_generate_time": 273,
+                "infill_time": 419,
                 "ironing_time": 0,
-                "make_perimeters_time": 103,
+                "make_perimeters_time": 143,
                 "multifilament_segment_2d_time": 0,
-                "other_slice_time": 6,
-                "prepare_infill_time": 49,
+                "other_slice_time": 5,
+                "prepare_infill_time": 146,
                 "region_split_time": 0,
-                "skirt_brim_time": 18,
-                "slice_layers_time": 32,
-                "sliced_time": 472,
-                "sliced_time_with_cache": 132,
+                "skirt_brim_time": 43,
+                "slice_layers_time": 26,
+                "sliced_time": 942,
+                "sliced_time_with_cache": 249,
                 "support_detect_time": 0,
                 "support_interface_time": 0,
                 "support_normal_generate_time": 0,
                 "support_toolpath_time": 0,
                 "support_tree_generate_time": 0,
-                "toolpath_time": 17,
-                "wall_time": 71,
-                "wipe_tower_time": 4
+                "toolpath_time": 49,
+                "wall_time": 117,
+                "wipe_tower_time": 6
             },
-            "total_predication": 2754.295166015625,
+            "total_predication": 4018.90966796875,
             "triangle_count": 2180,
             "warning_message": ""
         }
     ],
     "sparse_infill_density": 20.0,
     "times": {
-        "export_3mf_time": 54,
+        "export_3mf_time": 43,
         "export_slicedata_time": 0,
-        "export_time": 55,
-        "import_time": 13,
+        "export_time": 45,
+        "import_time": 11,
         "load_slicedata_time": 0,
-        "prepare_time": 32
+        "prepare_time": 31
     },
     "wall_loops": 3
 }
