@@ -83,7 +83,11 @@ published dimensions are approximate.
   edge, USB/Ethernet toward the right, DSI toward the left, and micro-USB/HDMI
   along the bottom. The Pi hole rectangle is not centered along the board's
   85 mm length, so CAD must not center the board outline on the hole-pattern
-  center.
+  center. Official STEP nominal geometry shows the four Pi standoffs projecting
+  8.5 mm from the rear frame with 5 mm diameter end pads and M2.5 screw
+  interfaces; Raspberry Pi does not publish screw length or thread depth, so
+  use only the supplied screws and measure Michael's physical unit before
+  considering any substitute.
 - Keep enough internal depth for the display/Pi stack plus gentle bends in the
   15-way DSI ribbon and the supplied GPIO power cable. Do not fold, pinch,
   crease, twist, or sharply strain the DSI ribbon. Use a single broad U-loop
