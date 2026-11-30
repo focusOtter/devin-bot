@@ -2,8 +2,8 @@
 set -e
 part="$1"; filament="$2"; outname="$3"
 if [ "$filament" = blue ]; then filament_file=filament-blue-glow-pla.json; else filament_file=filament-black-pla.json; fi
-work="/tmp/bambu-slices/$outname"
-rm -rf "$work"; mkdir -p "$work"
+work="$(mktemp -d /tmp/bambu-slices-$outname.XXXXXX)"
+trap 'rm -rf "$work"' EXIT
 xvfb-run -a /home/ubuntu/tools/BambuStudio.AppImage \
   --datadir "/tmp/bambu-data-$outname" \
   --debug 1 --arrange 1 --orient 0 --ensure-on-bed \
