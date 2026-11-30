@@ -1,0 +1,350 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #02070d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #02070d;
+  overscroll-behavior: none;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+}
+
+.stage {
+  --dot-core: #f2ffff;
+  --dot-mid: #65f3ff;
+  --dot-edge: #08a8f2;
+  --aura-alpha: 0.46;
+  --aura-soft: rgba(17, 185, 242, 0.4);
+  --status-core: #f4ffff;
+  --status-glow: rgba(63, 224, 255, 0.78);
+
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 116, 160, 0.16), transparent 44%),
+    radial-gradient(circle at 50% 110%, rgba(0, 48, 82, 0.35), transparent 58%),
+    #02070d;
+  isolation: isolate;
+  touch-action: manipulation;
+}
+
+.stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 18%),
+    radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.48) 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.stage[data-expression="annoyed"] {
+  --dot-core: #fff7d8;
+  --dot-mid: #ffd050;
+  --dot-edge: #ff851f;
+  --aura-soft: rgba(255, 151, 31, 0.38);
+  --status-core: #fff2bd;
+  --status-glow: rgba(255, 154, 39, 0.72);
+}
+
+.stage[data-expression="upset"] {
+  --dot-core: #fff1e8;
+  --dot-mid: #ff4e42;
+  --dot-edge: #d70824;
+  --aura-alpha: 0.62;
+  --aura-soft: rgba(255, 42, 51, 0.44);
+  --status-core: #ffe3dc;
+  --status-glow: rgba(255, 38, 45, 0.8);
+}
+
+.status-wrap {
+  position: absolute;
+  top: max(5vh, 24px);
+  left: 50%;
+  width: clamp(132px, 24vw, 300px);
+  height: clamp(18px, 4.4vh, 34px);
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(16, 89, 112, 0.22);
+  box-shadow:
+    inset 0 0 18px rgba(32, 197, 255, 0.18),
+    0 0 22px rgba(26, 190, 255, 0.14);
+}
+
+.status-light {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--status-core), var(--dot-mid));
+  box-shadow:
+    0 0 14px var(--status-glow),
+    0 0 36px var(--status-glow),
+    inset 0 -4px 9px rgba(0, 98, 150, 0.32);
+  opacity: 0.94;
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 7vw, 104px);
+  width: min(92vw, 1080px);
+  margin-top: clamp(12px, 4vh, 42px);
+}
+
+.eye {
+  position: relative;
+  display: grid;
+  width: clamp(150px, 30vw, 390px);
+  max-width: 44vw;
+  aspect-ratio: 1;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 30%;
+  background: transparent;
+  color: var(--dot-mid);
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.eye:focus-visible::after {
+  position: absolute;
+  inset: 8%;
+  border: 2px solid rgba(224, 252, 255, 0.78);
+  border-radius: 30%;
+  content: "";
+  filter: drop-shadow(0 0 8px rgba(83, 231, 255, 0.72));
+}
+
+.eye-aura {
+  position: absolute;
+  inset: 3% 1%;
+  z-index: -1;
+  border-radius: 31%;
+  background: radial-gradient(
+    ellipse at center,
+    currentcolor 0%,
+    var(--aura-soft) 52%,
+    transparent 74%
+  );
+  filter: blur(18px);
+  opacity: var(--aura-alpha);
+  transform: scale(1.04);
+  transition: opacity 180ms ease;
+  animation: aura-breathe 5.5s ease-in-out infinite;
+}
+
+.eye-matrix {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  transition: transform 180ms ease;
+  will-change: transform;
+}
+
+.dot-core {
+  stop-color: var(--dot-core);
+}
+
+.dot-mid {
+  stop-color: var(--dot-mid);
+}
+
+.dot-edge {
+  stop-color: var(--dot-edge);
+}
+
+.dot {
+  opacity: 0.035;
+  transition: opacity 150ms ease;
+}
+
+.dot.is-lit {
+  opacity: 0.98;
+}
+
+.eye.is-poked .eye-matrix {
+  transform: translateY(5px) scale(0.91, 0.84);
+}
+
+.stage.is-blinking .eye-matrix {
+  scale: 1 0.08;
+  transition-duration: 58ms;
+}
+
+.stage[data-expression="curious"] .eye-left .eye-matrix {
+  transform: translateY(-5%) rotate(-2deg) scale(1.02, 1.07);
+}
+
+.stage[data-expression="curious"] .eye-right .eye-matrix {
+  transform: translateY(9%) rotate(2deg) scale(0.98, 0.77);
+}
+
+.stage[data-expression="happy"] .eye-matrix {
+  transform: translateY(3%) scale(1.03, 0.92);
+}
+
+.stage[data-expression="suspicious"] .eye-left .eye-matrix {
+  transform: rotate(3deg) scale(1, 0.84);
+}
+
+.stage[data-expression="suspicious"] .eye-right .eye-matrix {
+  transform: rotate(-3deg) scale(1, 0.84);
+}
+
+.stage[data-expression="annoyed"] .eye-left .eye-matrix {
+  transform: rotate(2deg) scale(0.98, 0.9);
+}
+
+.stage[data-expression="annoyed"] .eye-right .eye-matrix {
+  transform: rotate(-2deg) scale(0.98, 0.9);
+}
+
+.stage[data-expression="upset"] .face {
+  animation: upset-shake 270ms linear infinite;
+}
+
+.stage[data-expression="upset"] .eye-left .eye-matrix {
+  transform: rotate(4deg) scale(1.03, 0.86);
+}
+
+.stage[data-expression="upset"] .eye-right .eye-matrix {
+  transform: rotate(-4deg) scale(1.03, 0.86);
+}
+
+.hint {
+  position: absolute;
+  bottom: max(3.5vh, 16px);
+  margin: 0;
+  color: rgba(192, 242, 255, 0.58);
+  font-size: clamp(0.7rem, 1.9vh, 0.95rem);
+  font-weight: 650;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: hint-fade 5s ease 3s forwards;
+  pointer-events: none;
+}
+
+@keyframes aura-breathe {
+  0%,
+  100% {
+    opacity: calc(var(--aura-alpha) * 0.78);
+    transform: scale(1.01);
+  }
+
+  50% {
+    opacity: var(--aura-alpha);
+    transform: scale(1.07);
+  }
+}
+
+@keyframes upset-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes hint-fade {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (orientation: portrait) {
+  .status-wrap {
+    top: max(6vh, 32px);
+    width: clamp(140px, 30vw, 250px);
+  }
+
+  .face {
+    gap: clamp(18px, 4vw, 44px);
+    width: 100vw;
+    margin-top: 0;
+  }
+
+  .eye {
+    width: min(41vw, 34vh);
+    max-width: none;
+  }
+
+  .hint {
+    bottom: 8vh;
+  }
+}
+
+@media (max-width: 620px) {
+  .face {
+    gap: clamp(16px, 4vw, 32px);
+    width: 98vw;
+  }
+
+  .eye {
+    width: 42vw;
+  }
+}
+
+@media (max-height: 420px) {
+  .status-wrap {
+    top: 4vh;
+  }
+
+  .face {
+    margin-top: 7vh;
+  }
+
+  .eye {
+    width: min(30vw, 34vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
