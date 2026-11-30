@@ -8,7 +8,7 @@ usage() {
 Usage: ./install-devin-bot-kiosk.sh [--url https://eyes-app.example] [--test] [--skip-apt]
 
 Options:
-  --url URL   Save the eyes web-app URL and use it at boot (http:// or https://).
+  --url URL   Save the eyes web-app URL and use it at boot (https://, or localhost http for testing).
   --test      Use the bundled local portrait/touch test pattern instead of a saved URL.
   --skip-apt  Skip package installation; only rewrite local kiosk configuration.
   -h, --help  Show this help.
@@ -51,9 +51,15 @@ if [[ $EUID -eq 0 ]]; then
   exit 1
 fi
 
-if [[ -n "$url" && ! "$url" =~ ^https?:// ]]; then
-  echo "ERROR: eyes app URL must start with http:// or https://" >&2
-  exit 2
+if [[ -n "$url" ]]; then
+  if [[ "$url" =~ ^https:// ]]; then
+    :
+  elif [[ "$url" =~ ^http://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?(/|$) ]]; then
+    :
+  else
+    echo "ERROR: eyes app URL must use https://, except localhost/127.0.0.1/[::1] for local testing" >&2
+    exit 2
+  fi
 fi
 
 if [[ $use_test -eq 1 && -n "$url" ]]; then
