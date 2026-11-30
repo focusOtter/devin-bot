@@ -57,9 +57,10 @@ Do not improvise a different GPIO pinout. Raspberry Pi warns that incorrect conn
 ## 4. Mount the Pi on the display
 
 1. Align the Pi's four mounting holes with the four standoffs on the back of the Touch Display 2.
-2. Use four supplied M2.5 screws.
-3. Tighten until secure, stopping as soon as the board is held firmly. Do not cross-thread or overtighten.
-4. The Pi should be supported only by its mounting holes/standoffs, never by connector shells or solder joints.
+2. For the final horizontal head, choose the mounting rotation that leaves the Pi in this orientation when the display is landscape and viewed from the rear: GPIO along the upper edge, USB/Ethernet at the right, DSI at the left, and micro-USB/HDMI along the bottom.
+3. Use four supplied M2.5 screws. Do not substitute longer screws; Raspberry Pi does not publish the standoff thread depth, and screws that are too long can damage the display.
+4. Tighten until secure, stopping as soon as the board is held firmly. Do not cross-thread or overtighten.
+5. The Pi should be supported only by its mounting holes/standoffs, never by connector shells or solder joints.
 
 ## 5. Power input and strain relief
 
