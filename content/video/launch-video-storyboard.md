@@ -1,14 +1,16 @@
 # Blue Devin bot launch video storyboard
 
-Working approval frame for Michael:
+Confirmed approval frame from Michael:
 
-- Format: horizontal YouTube, 16:9.
-- Target length: 3:30-4:00.
-- Angle: show the finished bot first, then explain the touch reaction system and the build.
-- Tone: playful, hands-on, honest about the build.
+- Length: 3:30-4:00, confirmed.
+- Format: horizontal YouTube, 16:9, confirmed.
+- Opening: the eyes escalating to red, confirmed.
+- Angle: show the finished bot first, then explain the touch reaction system and the build, confirmed.
+- Tone: playful, hands-on, honest about the build, confirmed.
+- Production timing: record once the housing is done.
 - Goal: introduce the physical blue Devin bot and end with a comment prompt for the next expression.
 - Voice: Michael on camera and Michael voiceover. No HeyGen. ElevenLabs only for a pickup line if Michael cannot re-record it, with the platform AI label if used.
-- Publishing: nothing is posted, scheduled, or published until Michael approves the final cut.
+- Publishing: nothing is posted, scheduled, or published.
 
 ## At a glance
 
