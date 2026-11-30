@@ -34,15 +34,26 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
   neutral after no input for a while.
 - Full-screen, kiosk-friendly: no chrome, dark background, touch-first
   (pointer events, no hover-only interactions).
-- Deployed on Vercel for fast iteration and testing before hardware work.
+- Deployed on Vercel for fast iteration and testing before hardware work;
+  current production eyes URL for the physical kiosk:
+  https://devin-bot-one.vercel.app/?housing=0 (`housing=0` hides the
+  web-drawn housing because the printed shell supplies the exterior).
 
 ### Firmware / on-device (`firmware`)
 
-- Raspberry Pi 3 setup: OS image, kiosk-mode browser (full-screen Chromium or
-  equivalent) loading the deployed web app.
-- Boot-to-eyes: device powers on straight into the full-screen app.
-- Display settings for the official Pi touch display (resolution, rotation,
-  touch input mapping).
+- Raspberry Pi 3 setup: current Raspberry Pi OS (64-bit) with desktop, desktop
+  autologin, screen blanking disabled, and labwc autostart launching Chromium
+  in kiosk mode. Implementation lives in `firmware/pi-kiosk/`.
+- Boot-to-eyes: device powers on without keyboard/mouse into the full-screen
+  app; the kiosk can boot into a local black/cyan display/touch test pattern
+  before Michael switches it to the production eyes URL.
+- Display settings for the official Pi touch display: the panel is native
+  720 × 1280 portrait, but the bot head mounts it horizontally. Rotate the
+  desktop output to a 1280 × 720 landscape viewport with `wlr-randr` inside
+  the labwc session (default transform 90, configurable to 270 if the final
+  assembly is upside down) so touch mapping follows automatically.
+- The eyes app URL is configurable in `~/.config/devin-bot-kiosk/eyes-url` via
+  `firmware/pi-kiosk/install-devin-bot-kiosk.sh --url ...`.
 
 ### Hardware (`hardware`)
 
@@ -52,7 +63,13 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
   retention frame, and cosmetic caps.
 - Interior mounting for the Pi 3 and display; access for power cable.
 
-Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
+#### Housing fit and electronics-owned mechanical constraints
+
+<<<<<<< HEAD
+These constraints coordinate with the 3D-print housing and use Raspberry Pi's
+Touch Display 2 documentation as the electrical authority. Final CAD uses the
+official STEP model plus measurements of Michael's physical unit because
+published dimensions are approximate.
 
 - Touch Display 2 official dimensions used in landscape: 189.32 × 120.24 × 14.92 mm
   outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
@@ -60,10 +77,10 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
   black eye pill 172 × 82 mm (R34, centered 6 mm below screen/shell center),
   and separate status pill 78 × 10 mm centered 45 mm above screen/shell
   center. The shell and screen centers are coincident; the active screen is
-  154.56 × 86.94 mm, so the eye pill fills/clips against the active screen edges as in `?housing=0`;
-  the status slot is intentionally centered 1.53 mm above the active-area top,
-  leaving its lower strip touchscreen-backed. Poke input is hit-tested inside the
-  rounded eye opening by the kiosk app.
+  154.56 × 86.94 mm, so the eye pill fills/clips against the active screen edges
+  as in `?housing=0`; the status slot is intentionally centered 1.53 mm above
+  the active-area top, leaving its lower strip touchscreen-backed. Poke input is
+  hit-tested inside the rounded eye opening by the kiosk app.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
   the test coupon and Michael's actual display before committing to the full print.
 - Display rear enclosure mounting pattern used after landscape rotation: 140 × 70.71 mm,
@@ -74,31 +91,43 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
   the 8.5 mm Pi standoffs. The retention frame starts 13.86 mm behind the
   exterior shell face (5 mm front + 2.4 mm bezel + 6.46 mm display offset).
 - Pi mounting pattern on the display rear used after landscape rotation: 58 × 49 mm,
-  using the display kit's supplied M2.5 screws; no separate shell Pi mount.
-  Pi orientation is normal landscape viewed from the rear: GPIO along the top,
-  USB/Ethernet right, DSI left, micro-USB/HDMI bottom. The Pi board is 85 × 56 mm
-  with up to 16 mm component height.
+  using the display kit's supplied M2.5 screws; no separate shell Pi mount and no
+  support by connectors or solder joints. Pi orientation is normal landscape
+  viewed from the rear: GPIO along the top, USB/Ethernet right, DSI left,
+  micro-USB/HDMI bottom. The Pi board is 85 × 56 mm with up to 16 mm component
+  height.
 - Official-STEP rotation used in the CAD places Pi standoff centers at
   x = -37.79/+20.21 mm and y = ±24.5 mm relative to display center; because the
   Pi holes are offset along the board length, the board outline center is about
-  1.21 mm right of display center. Verify on Michael's physical unit.
+  1.21 mm right of display center. Verify on Michael's physical unit. Raspberry
+  Pi does not publish screw length or thread depth, so use only the supplied
+  screws and measure Michael's physical unit before considering any substitute.
 - Pi standoffs project 8.5 mm and have 5 mm diameter end pads. Nominal Pi board
   front plane is 22.32 mm behind the exterior shell face, leaving 3.46 mm clear
   behind the retention frame. With 16 mm maximum components, the tallest-component
   plane is 38.32 mm and the rear-cover inner face is 56.8 mm, leaving about
   18.5 mm service-loop/air clearance (satisfying the no-compression requirement).
-- Cable requirement from Electronics: DSI FFC inside bend radius at least 10 mm;
-  GPIO power cable bend radius at least 20 mm; reserve 12–15 mm rearward
-  service-loop clearance behind the Pi tallest-component plane and never let the
-  rear cover compress either cable. HDMI is unused.
+- Cable requirement from Electronics: do not fold, pinch, crease, twist, or
+  sharply strain the DSI ribbon. Use a single broad U-loop with inside bend
+  radius at least 10 mm for the DSI ribbon and at least 20 mm for the GPIO power
+  cable, with no tension at connectors. Reserve 12–15 mm of rearward service-loop
+  clearance behind the Pi tallest-component plane and never let the rear cover
+  compress either cable. Keep both cables clear of screw bosses, shell seams,
+  and vents. HDMI is unused.
 - Power requirement from Electronics: Michael's straight micro-USB supply is
-  baseline. Reserve about 25 mm of straight plug/boot projection from the Pi
-  bottom edge plus gentle bend room; the 20 × 12 mm rear notch passes and
-  strain-relieves the cable, not the whole plug. Use a right-angle plug only if
-  Michael's physical fit test fails.
+  baseline, a quality 5 V / 2.5 A-class supply feeding the Pi. Reserve about
+  25 mm of straight plug/boot projection from the Pi bottom edge plus gentle
+  bend room; the 20 × 12 mm rear notch passes and strain-relieves the cable,
+  not the whole plug. Use a right-angle plug only if Michael's physical fit test
+  fails. Keep the GPIO power cable path clear between Pi header pins 2 (5 V)
+  and 6 (ground) and display `J1`; no other power wiring is allowed.
 - Passive cooling only: optional heatsink with up to 8 mm local SoC clearance,
-  lower/rear intake and upper/rear exhaust. Current rear banks are ten
-  20 × 3 mm slots each (about 600 mm² nominal per bank before tolerance).
+  lower/rear intake and upper/rear exhaust, starting around 500–800 mm² open
+  area per bank without exposing conductive PCB areas to fingers. Current rear
+  banks are ten 20 × 3 mm slots each (about 600 mm² nominal per bank before
+  tolerance). Decide heatsink use only after the 30-minute kiosk thermal soak.
+- Rear service access must allow microSD removal/imaging and cable service;
+  USB/Ethernet and HDMI do not need exterior openings.
 - Rear fastening positions are x = ±80 mm, y = ±61 mm so the retention columns
   and rear-cover screw seats clear the constant-distance diagonal cavity walls.
   Cosmetic front caps use the reference positions x = ±62 mm, y = ±67 mm.
@@ -109,7 +138,13 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
 ### QA (`qa`)
 
 - Touch/poke interaction testing on the actual Pi 3 display, not just desktop.
-- Expression escalation timing and reset behavior.
+- Hardware acceptance must reproduce the eyes app's touch phases exactly:
+  primary-finger poke on touch down inside the eye pill only in `housing=0`
+  kiosk mode; no extra poke from additional fingers, long-press menus, or held
+  key repeats; 185 ms touched-eye squash; five sub-5-second pokes step curious →
+  happy → suspicious → amber annoyed → red shaking upset; a gap over 5 seconds
+  restarts at curious; upset holds 4.5 seconds then drops to annoyed; 8 seconds
+  idle returns to neutral cyan; eyes blink except while upset.
 - Cold-boot-to-app time and recovery after power loss.
 
 ### Content (`content`)
@@ -130,14 +165,22 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
 
 ## Interfaces between parts
 
-- **web → firmware**: the Pi kiosk only needs a URL and full-screen touch
-  input; the web app must work with touch events and at the display's native
-  resolution with no scrolling or zooming.
+- **web → firmware**: the Pi kiosk only needs an HTTPS URL and full-screen
+  touch input; the production kiosk URL must include `?housing=0`, and the web
+  app must work with pointer/touch events at the rotated 1280 × 720 landscape
+  viewport with no scrolling or zooming. In that kiosk mode only touches inside
+  the eye pill count; touches on the status slot or elsewhere do nothing.
+  Because Pi 3 is the minimum kiosk platform, prefer CSS transforms/compositing
+  over heavy blur/filter effects or WebGL.
 - **web → hardware**: eye shape, spacing, and the top bar must match the
   housing's openings so the printed face aligns with what's on screen; the web
-  app should expose eye size/offset config if alignment needs tuning.
+  app should expose eye size/offset config if alignment needs tuning. Until the
+  aperture is fixed, keep essential eye pixels inside the documented active
+  area rather than relying on edge-to-edge glass.
 - **firmware → hardware**: housing must fit the Pi 3 + display stack and leave
-  the touchscreen fully exposed and flush to the face plate. Electronics owns
+  the touchscreen fully exposed and flush to the face plate; preserve gentle
+  DSI/GPIO cable service loops, rear/bottom power-cable strain relief, rear
+  service access, and passive intake/exhaust vents listed above. Electronics owns
   confirmation of cable routing, exact Pi orientation, micro-USB plug geometry,
   heatsink use, and thermal validation against the openings listed above.
 
@@ -152,4 +195,8 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
 - Vercel first, Pi second: iterate on expressions in the browser before
   touching hardware.
 - Web app on the Pi (not a native/pygame build): one codebase, kiosk browser.
+- Raspberry Pi OS with desktop + labwc autostart, rather than a custom Lite /
+  cage image: Raspberry Pi documents this kiosk path, Pi 3 meets its minimum,
+  and desktop rotation keeps landscape/inverted touch mapping automatic for
+  Michael's physical setup.
 - Blue glow PLA first choice, black PLA fallback.
