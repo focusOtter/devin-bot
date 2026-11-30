@@ -183,17 +183,33 @@ def front_shell():
     part = outer.cut(inner)
 
     # Shallow stepped recess in the blue faceplate, then separate through
-    # openings for the horizontal eye pill and the status pill above it.
-    def recessed_ring(width, height, radius, y):
-        # Leave a 1 mm flush lip at the aperture edge so the shallow band has a
-        # supported inner edge when the shell prints face-down.
-        outer = rounded_prism(width, height, radius, face_recess_depth + 0.1, z=-0.1, y=y)
-        inner = rounded_prism(width - 18, height - 18, radius - 9, face_recess_depth + 0.4, z=-0.2, y=y)
-        return outer.cut(inner)
+    # openings for the horizontal eye pill and the status pill above it. Build
+    # the recess as one outer contour minus the union of both apertures expanded
+    # by 1 mm. Treating the two openings independently lets their bands cut into
+    # the narrow divider between them; the combined inner contour instead keeps
+    # that divider at full face height so it is bed-supported when printed face-down.
+    def aperture_lip(width, height, radius, y):
+        return rounded_prism(width + 2, height + 2, radius + 1, face_recess_depth + 0.4, z=-0.2, y=y)
 
-    eye_recess = recessed_ring(eye_recess_width, eye_recess_height, eye_recess_radius, eye_aperture_y)
-    status_recess = recessed_ring(status_recess_width, status_recess_height, status_recess_radius, status_aperture_y)
-    part = part.cut(eye_recess.union(status_recess))
+    recess_outer = rounded_prism(
+        eye_recess_width,
+        eye_recess_height,
+        eye_recess_radius,
+        face_recess_depth + 0.1,
+        z=-0.1,
+        y=eye_aperture_y,
+    ).union(rounded_prism(
+        status_recess_width,
+        status_recess_height,
+        status_recess_radius,
+        face_recess_depth + 0.1,
+        z=-0.1,
+        y=status_aperture_y,
+    ))
+    recess_inner = aperture_lip(eye_aperture_width, eye_aperture_height, eye_aperture_radius, eye_aperture_y).union(
+        aperture_lip(status_aperture_width, status_aperture_height, status_aperture_radius, status_aperture_y)
+    )
+    part = part.cut(recess_outer.cut(recess_inner))
 
     eye_opening = rounded_prism(
         eye_aperture_width,
