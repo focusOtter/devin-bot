@@ -68,23 +68,40 @@ the official STEP model plus measurements of Michael's physical unit because
 published dimensions are approximate.
 
 - Display: official Raspberry Pi Touch Display 2, 7-inch portrait; native
-  output is 720 × 1280 px. Approximate documented dimensions are 120 × 189.5 mm
-  outer, 87 × 154.5 mm active area, and 15 mm depth.
+  output is 720 × 1280 px. Approximate documented dimensions are 120.24 ×
+  189.32 mm outer, 86.94 × 154.56 mm active area, and 14.92 mm depth. Use a
+  nominal 70.71 × 140 mm rear-enclosure mounting pitch and a 49 × 58 mm Pi
+  mounting pitch, then verify both against Michael's physical unit before the
+  full print because Raspberry Pi marks these dimensions reference-only.
 - The Pi 3 mounts directly to the four display rear standoffs with the supplied
-  M2.5 screws. Do not support the Pi by its connectors or solder joints.
+  M2.5 screws. Do not support the Pi by its connectors or solder joints. The Pi
+  rotates 90° so its long axis is vertical; use the orientation with its GPIO
+  edge toward display `J1`, USB/Ethernet toward the display top, micro-USB inlet
+  on the opposite side edge, and DSI edge toward the display bottom. The Pi hole
+  rectangle is not centered along the board's 85 mm length, so CAD must not
+  center the board outline on the hole-pattern center.
 - Keep enough internal depth for the display/Pi stack plus gentle bends in the
-  15-way DSI ribbon and the supplied GPIO power cable. Do not fold, pinch, or
-  sharply strain the DSI ribbon.
+  15-way DSI ribbon and the supplied GPIO power cable. Do not fold, pinch,
+  crease, twist, or sharply strain the DSI ribbon. Use a single broad U-loop
+  with at least a 10 mm inside bend radius for the DSI ribbon and at least a
+  20 mm bend radius for the GPIO power cable, with no tension at connectors.
 - Only external power leaves the housing: a quality 5 V / 2.5 A-class
-  micro-USB supply feeding the Pi. Provide a rear or bottom cable opening sized
-  for the selected plug, plus internal strain relief so pull force never reaches
-  the Pi connector.
+  micro-USB supply feeding the Pi. Because the mounted Pi's power inlet is
+  side-facing, the housing cable opening only needs to pass and strain-relieve
+  the cable, not the whole plug. Reserve about 25 mm of straight plug/boot
+  projection inside the shell plus room for a gentle bend to the exit; use a
+  right-angle plug only if Michael's physical fit test shows his cable boot is
+  too stiff or long.
 - Keep the GPIO power cable path clear between the Pi header top-right pins
   (red 5 V at pin 2 and black ground at pin 6) and display `J1`; no other
   power wiring is allowed.
 - Passive cooling only in this iteration. Provide lower/rear intake and
   upper/rear exhaust slots, starting around 500–800 mm² open area per bank,
-  without exposing conductive PCB areas to fingers.
+  without exposing conductive PCB areas to fingers. Keep the nominal 60 mm shell
+  depth until Michael measures the assembled stack, reserve the Pi's documented
+  16 mm maximum component height plus up to 8 mm local SoC clearance for a
+  possible low-profile heatsink, and decide heatsink use only after the
+  30-minute kiosk thermal soak.
 - Rear service access must allow microSD removal/imaging and cable service;
   USB/Ethernet do not need exterior openings.
 
