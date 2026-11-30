@@ -46,7 +46,7 @@ Slicer estimates from the supplied plates:
 | 00-test-fit-coupon-black | 23 min | 11.4 g |
 | 01-front-shell-blue | 4 hr 43 min | 232.4 g |
 | 02-blackout-bezel-black | 33 min | 16.3 g |
-| 03-retention-frame-black | 1 hr 32 min | 49.5 g |
+| 03-retention-frame-black | 1 hr 29 min | 52.1 g |
 | 04-rear-cover-blue | 1 hr 47 min | 81.0 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
 

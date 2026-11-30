@@ -218,17 +218,20 @@ def retention_frame():
     for sy in (-1, 1):
         add(rounded_prism(frame_width - 18, 8, 3, frame_thickness, x=0, y=sy * (frame_height / 2 - 5)))
 
-    # Columns reach the rear ends of the front-shell insert bosses. M3x35 screws
-    # pass through the rear cover and these columns, then thread into the inserts,
-    # positively clamping the display/frame stack to the shell.
+    # Columns reach the rear ends of the front-shell insert bosses. Their bores
+    # slip over those bosses, while M3x35 screws pass through the rear cover and
+    # column bores before threading into the inserts. This positively clamps the
+    # display/frame stack to the shell without the printed solids intersecting.
     column_height = housing_depth - cover_thickness - assembly_frame_z
+    column_outer_diameter = 15.0
+    column_bore_diameter = boss_diameter + 0.8
     column_positions = [(sx * 68.0, sy * 88.0) for sx in (-1, 1) for sy in (-1, 1)]
     for x, y in column_positions:
-        add(cylinder(boss_diameter, column_height, x=x, y=y))
+        add(cylinder(column_outer_diameter, column_height, x=x, y=y))
 
-    # Clearance holes through the structural columns.
+    # Boss clearance bores through the structural columns.
     for x, y in column_positions:
-        part = part.cut(cylinder(screw_clearance_diameter, column_height + 0.4, x=x, y=y, z=-0.2))
+        part = part.cut(cylinder(column_bore_diameter, column_height + 0.4, x=x, y=y, z=-0.2))
 
     # Slotted M2.5 clearance holes absorb the approximate/tolerance nature of
     # the product-brief mounting dimensions.
