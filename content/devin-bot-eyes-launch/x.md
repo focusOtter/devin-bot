@@ -32,7 +32,7 @@ A state machine tracks pokes inside a five-second window. Stop touching it and t
 
 ## Post 3/4
 
-The hardware is simple: a Raspberry Pi 3, the official 7-inch touchscreen, and a 3D printed head.
+The hardware is simple: a Raspberry Pi 3, the Raspberry Pi Touch Display 2, and a 3D printed head.
 
 There is no microphone in version one. There is no sound. Touch is the whole interface.
 
