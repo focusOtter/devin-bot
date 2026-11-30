@@ -65,7 +65,6 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 #### Housing fit and electronics-owned mechanical constraints
 
-<<<<<<< HEAD
 These constraints coordinate with the 3D-print housing and use Raspberry Pi's
 Touch Display 2 documentation as the electrical authority. Final CAD uses the
 official STEP model plus measurements of Michael's physical unit because
