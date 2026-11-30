@@ -46,7 +46,7 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 ### Hardware (`hardware`)
 
-- 3D-printed housing matching the reference: faceted blue face plate with 38 mm corner cuts, recessed
+- 3D-printed housing matching the reference: faceted blue face plate with 38 mm corner cuts, a constant-distance 5.5 mm cavity inset, recessed
   contour, horizontal black eye pill, separate status pill above it, and corner caps.
 - Blue glow PLA for the front shell and rear cover; black PLA for the aperture,
   retention frame, and cosmetic caps.
@@ -57,12 +57,13 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
 - Touch Display 2 official dimensions used in landscape: 189.32 × 120.24 × 14.92 mm
   outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
 - Reference-matching faceplate: a stepped blue recessed contour, horizontal
-  black eye pill 150 × 70 mm (R30, centered 8 mm below screen/shell center),
-  and separate status pill 54 × 10 mm centered 36 mm above screen/shell
+  black eye pill 172 × 82 mm (R34, centered 6 mm below screen/shell center),
+  and separate status pill 78 × 10 mm centered 45 mm above screen/shell
   center. The shell and screen centers are coincident; the active screen is
-  154.56 × 86.94 mm, so both openings sit over illuminated pixels and the eye
-  pill dominates the face as in the reference. Keep poke targets and eye/status
-  content inside those exposed openings.
+  154.56 × 86.94 mm, so the eye pill fills/clips against the active screen edges as in `?housing=0`;
+  the status slot is intentionally centered 1.53 mm above the active-area top,
+  leaving its lower strip touchscreen-backed. Poke input is hit-tested inside the
+  rounded eye opening by the kiosk app.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
   the test coupon and Michael's actual display before committing to the full print.
 - Display rear enclosure mounting pattern used after landscape rotation: 140 × 70.71 mm,
@@ -98,6 +99,9 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
 - Passive cooling only: optional heatsink with up to 8 mm local SoC clearance,
   lower/rear intake and upper/rear exhaust. Current rear banks are ten
   20 × 3 mm slots each (about 600 mm² nominal per bank before tolerance).
+- Rear fastening positions are x = ±80 mm, y = ±61 mm so the retention columns
+  and rear-cover screw seats clear the constant-distance diagonal cavity walls.
+  Cosmetic front caps use the reference positions x = ±62 mm, y = ±67 mm.
 - Still physically confirm before full print: Pi 3B vs 3B+ identity, enclosure
   pitch and standoff positions on the actual unit, supplied M2.5 screw length,
   micro-USB boot fit, final cable loop shape, and thermal soak result.

@@ -15,11 +15,11 @@ def cad_to_mesh(shape):
 def eye_mesh(x):
     shape = (
         cq.Workplane('XY')
-        .center(x, -8.0)
-        .rect(52, 52)
+        .center(x, -6.0)
+        .rect(58, 58)
         .extrude(0.8)
         .edges('|Z')
-        .fillet(19)
+        .fillet(22)
         .translate((0, 0, 7.55))
     )
     return cad_to_mesh(shape)
@@ -28,8 +28,8 @@ def eye_mesh(x):
 def brow_mesh():
     shape = (
         cq.Workplane('XY')
-        .center(0, 36.0)
-        .rect(44.0, 7.0)
+        .center(0, 45.0)
+        .rect(68.0, 6.0)
         .extrude(0.35)
         .edges('|Z')
         .fillet(2.4)
@@ -50,8 +50,8 @@ def add_scene(plotter, include_internal_reference=True):
         plotter.add_mesh(mesh, color=color, smooth_shading=False, ambient=0.32, diffuse=0.72, specular=0.18, specular_power=30)
 
     cap = pv.Cylinder(center=(0, 0, 0.75), direction=(0, 0, 1), radius=4.35, height=1.5, resolution=48)
-    for x in (-68, 68):
-        for y in (-66, 66):
+    for x in (-62, 62):
+        for y in (-67, 67):
             c = cap.copy()
             c.translate((x, y, 0.05), inplace=True)
             plotter.add_mesh(c, color='#050508', smooth_shading=False)
@@ -60,7 +60,7 @@ def add_scene(plotter, include_internal_reference=True):
         # Reference-only display backlight/black background, placed just behind the bezel window.
         glass = pv.Cube(center=(0, 0, 9.0), x_length=189.32, y_length=120.24, z_length=0.7)
         plotter.add_mesh(glass, color='#020207', smooth_shading=False, ambient=0.5)
-        for x in (-28.0, 28.0):
+        for x in (-31.0, 31.0):
             plotter.add_mesh(eye_mesh(x), color='#55eaff', smooth_shading=False, ambient=0.9, diffuse=0.35)
         plotter.add_mesh(brow_mesh(), color='#8befff', smooth_shading=False, ambient=0.8)
 

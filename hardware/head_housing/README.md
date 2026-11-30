@@ -48,10 +48,10 @@ Slicer estimates from the supplied plates:
 | Plate | Time | Filament |
 |---|---:|---:|
 | 00-test-fit-coupon-black | 35 min | 24.1 g |
-| 01-front-shell-blue | 4 hr 56 min | 239.4 g |
-| 02-blackout-bezel-black | 53 min | 36.3 g |
-| 03-retention-frame-black | 1 hr 41 min | 60.2 g |
-| 04-rear-cover-blue | 1 hr 47 min | 81.0 g |
+| 01-front-shell-blue | 5 hr 1 min | 236.0 g |
+| 02-blackout-bezel-black | 47 min | 27.6 g |
+| 03-retention-frame-black | 1 hr 11 min | 39.2 g |
+| 04-rear-cover-blue | 1 hr 44 min | 78.8 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
 
 ## Assembly order
@@ -98,6 +98,8 @@ Slicer estimates from the supplied plates:
   supplied M2.5 screw length/thread engagement, and micro-USB boot fit.
 - Final DSI/GPIO cable loop shapes and a 30-minute thermal soak.
 - Shell center and active-screen center are coincident. The eye opening is
-  150 × 70 mm centered 8 mm below center; the status opening is 54 × 10 mm
-  centered 36 mm above center. Keep poke/status content inside those openings.
+  172 × 82 mm centered 6 mm below center; the status opening is 78 × 10 mm
+  centered 45 mm above center. This matches `?housing=0`: the eye visor fills
+  nearly all active pixels and the status slot is a touchscreen-backed strip at
+  the top edge. Keep poke/status content inside those openings.
   The dimensioned render includes the active-screen overlay for the app team.

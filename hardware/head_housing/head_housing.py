@@ -43,21 +43,21 @@ display_clearance = 0.6
 # area and the merged web faceplate geometry, not from the larger shell outline.
 # The eye pill matches the 53.1 × 26.55 unit visor; the status pill sits at
 # 21.9% of the stage height, 24.43 mm above display center.
-eye_aperture_width = 150.0
-eye_aperture_height = 70.0
-eye_aperture_radius = 30.0
-eye_aperture_y = -8.0
-status_aperture_width = 54.0
+eye_aperture_width = 172.0
+eye_aperture_height = 82.0
+eye_aperture_radius = 34.0
+eye_aperture_y = -6.0
+status_aperture_width = 78.0
 status_aperture_height = 10.0
 status_aperture_radius = 4.8
-status_aperture_y = 36.0
+status_aperture_y = 45.0
 face_recess_depth = 1.3
-eye_recess_width = 174.0
-eye_recess_height = 94.0
-eye_recess_radius = 36.0
-status_recess_width = 78.0
-status_recess_height = 24.0
-status_recess_radius = 10.0
+eye_recess_width = 194.0
+eye_recess_height = 104.0
+eye_recess_radius = 42.0
+status_recess_width = 100.0
+status_recess_height = 34.0
+status_recess_radius = 15.0
 bezel_width = 192.0
 bezel_height = 136.0
 bezel_thickness = 2.4
@@ -85,10 +85,10 @@ insert_hole_diameter = 4.2
 insert_hole_depth = 9.0
 screw_clearance_diameter = 3.4
 boss_diameter = 10.0
-boss_x = 86.0
-boss_y = 67.0
-front_cap_x = 68.0
-front_cap_y = 66.0
+boss_x = 80.0
+boss_y = 61.0
+front_cap_x = 62.0
+front_cap_y = 67.0
 vent_slot_width = 20.0
 vent_slot_height = 3.0
 power_slot_width = 20.0
@@ -289,18 +289,19 @@ def retention_frame():
     for sy in (-1, 1):
         add(rounded_prism(frame_width - 16, 8, 3, frame_thickness, x=0, y=sy * enclosure_mount_pitch_y / 2))
 
-    # Perimeter rails tie the inner lattice to the four structural corner columns.
+    # Short L-shaped connectors tie the inner lattice to the corner columns
+    # without rectangular perimeter rails that would hit the shell's diagonal walls.
     for sx in (-1, 1):
-        add(rounded_prism(8, frame_height - 16, 3, frame_thickness, x=sx * (frame_width / 2 - 5), y=0))
-    for sy in (-1, 1):
-        add(rounded_prism(frame_width - 18, 8, 3, frame_thickness, x=0, y=sy * (frame_height / 2 - 5)))
+        for sy in (-1, 1):
+            add(rounded_prism(20, 8, 3, frame_thickness, x=sx * 75, y=sy * boss_y))
+            add(rounded_prism(8, 20, 3, frame_thickness, x=sx * boss_x, y=sy * 53))
 
     # Columns reach the rear ends of the front-shell insert bosses. Their bores
     # slip over those bosses, while M3x10 screws pass through the rear cover and
     # column bores before threading into the inserts. This positively clamps the
     # display/frame stack to the shell without the printed solids intersecting.
     column_height = housing_depth - cover_thickness - assembly_frame_z
-    column_outer_diameter = 16.0
+    column_outer_diameter = 15.0
     column_bore_diameter = boss_diameter + 1.0
     column_positions = [(sx * boss_x, sy * boss_y) for sx in (-1, 1) for sy in (-1, 1)]
     for x, y in column_positions:
@@ -320,8 +321,12 @@ def retention_frame():
     return part
 
 def rear_cover():
-    cut = corner_cut * 0.72
-    part = faceted_prism(cover_width, cover_height, cut, cover_thickness)
+    # The cover follows a constant-distance inset of the shell outline so its
+    # chamfered corners clear the diagonal shell walls by 0.6 mm.
+    part = prism_from_points(
+        inset_points(faceted_points(housing_width, housing_height, corner_cut), housing_wall + 0.6),
+        cover_thickness,
+    )
 
     # Rear-accessible M3 clearance holes aligned to the front-shell insert bosses.
     for sx in (-1, 1):
