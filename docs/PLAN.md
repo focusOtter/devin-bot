@@ -126,7 +126,7 @@ published dimensions are approximate.
   tolerance). Decide heatsink use only after the 30-minute kiosk thermal soak.
 - Rear service access must allow microSD removal/imaging and cable service;
   USB/Ethernet and HDMI do not need exterior openings.
-- Rear fastening positions are x = ±80 mm, y = ±61 mm so the retention columns
+- Rear fastening positions are x = ±70 mm, y = ±67 mm so the retention columns
   and rear-cover screw seats clear the constant-distance diagonal cavity walls.
   Cosmetic front caps use the reference positions x = ±62 mm, y = ±67 mm.
 - Still physically confirm before full print: Pi 3B vs 3B+ identity, enclosure

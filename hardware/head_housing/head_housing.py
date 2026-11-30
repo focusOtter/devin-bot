@@ -85,8 +85,8 @@ insert_hole_diameter = 4.2
 insert_hole_depth = 9.0
 screw_clearance_diameter = 3.4
 boss_diameter = 10.0
-boss_x = 80.0
-boss_y = 61.0
+boss_x = 70.0
+boss_y = 67.0
 front_cap_x = 62.0
 front_cap_y = 67.0
 vent_slot_width = 20.0
@@ -289,12 +289,8 @@ def retention_frame():
     for sy in (-1, 1):
         add(rounded_prism(frame_width - 16, 8, 3, frame_thickness, x=0, y=sy * enclosure_mount_pitch_y / 2))
 
-    # Short L-shaped connectors tie the inner lattice to the corner columns
-    # without rectangular perimeter rails that would hit the shell's diagonal walls.
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            add(rounded_prism(20, 8, 3, frame_thickness, x=sx * 75, y=sy * boss_y))
-            add(rounded_prism(8, 20, 3, frame_thickness, x=sx * boss_x, y=sy * 53))
+    # The columns sit directly over the ends of the inner vertical rails, so the
+    # lattice is continuous without perimeter rails that would hit the diagonal walls.
 
     # Columns reach the rear ends of the front-shell insert bosses. Their bores
     # slip over those bosses, while M3x10 screws pass through the rear cover and
