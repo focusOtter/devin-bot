@@ -15,11 +15,11 @@ def cad_to_mesh(shape):
 def eye_mesh(x):
     shape = (
         cq.Workplane('XY')
-        .center(x, -6.0)
-        .rect(58, 58)
+        .center(x, -8.0)
+        .rect(56, 56)
         .extrude(0.8)
         .edges('|Z')
-        .fillet(22)
+        .fillet(21)
         .translate((0, 0, 7.55))
     )
     return cad_to_mesh(shape)
@@ -28,11 +28,11 @@ def eye_mesh(x):
 def brow_mesh():
     shape = (
         cq.Workplane('XY')
-        .center(0, 45.0)
-        .rect(68.0, 6.0)
+        .center(0, 38.5)
+        .rect(68.0, 5.0)
         .extrude(0.35)
         .edges('|Z')
-        .fillet(2.4)
+        .fillet(2.0)
         .translate((0, 0, 7.55))
     )
     return cad_to_mesh(shape)

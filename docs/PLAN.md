@@ -73,12 +73,11 @@ published dimensions are approximate.
 - Touch Display 2 official dimensions used in landscape: 189.32 × 120.24 × 14.92 mm
   outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
 - Reference-matching faceplate: a stepped blue recessed contour, horizontal
-  black eye pill 172 × 82 mm (R34, centered 6 mm below screen/shell center),
-  and separate status pill 78 × 10 mm centered 45 mm above screen/shell
+  black eye pill 172 × 78 mm (R32, centered 8 mm below screen/shell center),
+  and separate status pill 78 × 8 mm centered 38.5 mm above screen/shell
   center. The shell and screen centers are coincident; the active screen is
   154.56 × 86.94 mm, so the eye pill fills/clips against the active screen edges
-  as in `?housing=0`; the status slot is intentionally centered 1.53 mm above
-  the active-area top, leaving its lower strip touchscreen-backed. Poke input is
+  as in `?housing=0`; the status slot spans y = +34.5 to +42.5 mm, fully inside the active-area top at +43.47 mm with 0.97 mm clearance. Poke input is
   hit-tested inside the rounded eye opening by the kiosk app.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
   the test coupon and Michael's actual display before committing to the full print.
