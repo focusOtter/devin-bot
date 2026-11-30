@@ -27,15 +27,17 @@ touch testing before moving to the Pi.
 
 ### Raspberry Pi kiosk
 
-Set the Pi Touch Display 2 to portrait (720×1280) and verify that the touch
+Set the Pi Touch Display 2 to landscape (1280×720) and verify that the touch
 mapping follows the rotation in Raspberry Pi OS. From the desktop session run
 Chromium with the preview or stable deployment URL:
 
 ```sh
-chromium --kiosk 'https://YOUR-DEVIN-BOT-URL'
+chromium --kiosk 'https://YOUR-DEVIN-BOT-URL/?housing=0'
 ```
 
 Use `chromium-browser` if that is the binary name on the installed OS. Disable
 display blanking if the face should stay on, and use a URL that does not require
-Vercel sign-in for an unattended kiosk. For housing alignment, tune `--eye-size`,
-`--eye-gap`, `--face-x`, and `--face-y` in `app/globals.css`.
+Vercel sign-in for an unattended kiosk. The default URL shows the rendered cyan
+faceplate; `?housing=0` shows only the visor, eyes, and status light on black for
+the physical housing. For alignment, tune `--eye-size`, `--eye-gap`, `--face-x`,
+and `--face-y` in `app/globals.css`.
