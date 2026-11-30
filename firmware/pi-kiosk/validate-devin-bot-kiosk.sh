@@ -78,15 +78,22 @@ else
 fi
 
 rotation_file="$HOME/.config/devin-bot-kiosk/display-transform"
-expected_transform="90"
+configured_transform=""
 if [[ -s "$rotation_file" ]]; then
-  expected_transform="$(tr -d '[:space:]' < "$rotation_file")"
+  configured_transform="$(tr -d '[:space:]' < "$rotation_file")"
 fi
 if command -v wlr-randr >/dev/null 2>&1; then
-  if wlr-randr 2>/dev/null | awk '/^DSI-1/{found=1} found && /Transform:/{print; exit}' | grep -Eq "(^| )${expected_transform}([^0-9]|$)"; then
-    pass "DSI-1 is rotated to landscape transform $expected_transform"
+  current_transform="$(wlr-randr 2>/dev/null | awk '
+    $1 == "DSI-1" { in_dsi=1; next }
+    /^[^[:space:]]/ { in_dsi=0 }
+    in_dsi && $1 == "Transform:" { print $2; exit }
+  ')"
+  if [[ -n "$configured_transform" && "$current_transform" == "$configured_transform" ]]; then
+    pass "DSI-1 is rotated to configured landscape transform $configured_transform"
+  elif [[ -z "$configured_transform" && "$current_transform" =~ ^(90|270)$ ]]; then
+    pass "DSI-1 is rotated to landscape transform $current_transform"
   else
-    warn "could not confirm DSI-1 landscape transform $expected_transform with wlr-randr"
+    warn "could not confirm DSI-1 landscape rotation with wlr-randr (current: ${current_transform:-unknown})"
   fi
 else
   warn "wlr-randr is not installed; cannot confirm landscape rotation"
