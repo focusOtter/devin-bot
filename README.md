@@ -53,7 +53,7 @@ limits pokes to the exposed eye opening.
 
 #### Printed-faceplate calibration
 
-[`app/kiosk-geometry.ts`](app/kiosk-geometry.ts) uses the 7-inch active area from
+[`app/kiosk-geometry.ts`](app/kiosk-geometry.ts) owns the kiosk calibration and uses the 7-inch active area from
 [housing PR #14](https://github.com/focusOtter/devin-bot/pull/14): 154.56 × 86.94 mm
 at 1280 × 720 pixels, or 0.12075 mm per pixel (8.282 px/mm) on both axes. With
 CAD X right and Y up, the revised CAD measures both openings from the active
@@ -61,12 +61,15 @@ screen center. The app maps those coordinates as `x = 640 + X × 8.282` and
 `y = 360 - Y × 8.282`, with no shell-to-screen offset. Smaller windows scale
 the same 16:9 layout uniformly.
 
-| Opening | CAD size and center | Projected bounds at native resolution |
+| Opening or light | Size and center | Projected bounds at 1280 × 720, before screen clipping |
 | --- | --- | --- |
-| Eye pill | 150 × 70 mm, R30, 8 mm below center | x 18.9…1261.1, y 136.4…716.1, radius 248.4 px |
-| Status slot | 54 × 10 mm, R4.8, 36 mm above center | x 416.4…863.6, y 20.5…103.3, radius 39.8 px |
+| Eye pill | 154 × 75 mm, R30, 9 mm below center | x 2.3…1277.7, y 124.0…745.1, radius 248.4 px |
+| Status window | 74 × 12 mm, R5.5, 36.5 mm above center | x 333.6…946.4, y 8.0…107.4, radius 45.5 px |
+| Lit status pill | 68 × 10 mm, centered in the status window | x 358.4…921.6, y 16.3…99.1, radius 41.4 px |
 
-Both openings sit entirely over active pixels. The light fills the rounded
-status slot, which does not respond to pokes. The two 59 mm eyes with a 4 mm
-gap span 122 mm (81% of the pill width); the full rounded eye pill accepts
-pokes. Check the aperture and touch alignment on the assembled unit.
+The status window sits entirely over active pixels, with a 3 mm horizontal
+and 1 mm vertical margin per side around the light. Neither the window nor
+the light responds to pokes. The eye opening extends 3.03 mm (25.1 px) below
+the active area: only its on-screen portion can display the visor or receive
+pokes. The two 61 mm eyes and 4 mm gap span 126 mm (82% of the pill width)
+and fit on screen. Check the aperture and touch alignment on the assembled unit.

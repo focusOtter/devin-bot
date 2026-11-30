@@ -1,9 +1,10 @@
 export const calibration = {
   screen: { width: 154.56, height: 86.94 },
   pixels: { width: 1280, height: 720 },
-  eyeAperture: { width: 150, height: 70, radius: 30, centerX: 0, centerY: -8 },
-  statusAperture: { width: 54, height: 10, radius: 4.8, centerX: 0, centerY: 36 },
-  eyeSize: 59,
+  eyeAperture: { width: 154, height: 75, radius: 30, centerX: 0, centerY: -9 },
+  statusAperture: { width: 74, height: 12, radius: 5.5, centerX: 0, centerY: 36.5 },
+  statusLight: { width: 68, height: 10 },
+  eyeSize: 61,
   eyeGap: 4,
 };
 
@@ -24,7 +25,7 @@ export function projectAperture(aperture: typeof calibration.eyeAperture) {
 export const eyeOpening = projectAperture(calibration.eyeAperture);
 export const statusOpening = projectAperture(calibration.statusAperture);
 
-const { screen, pixels, eyeSize, eyeGap } = calibration;
+const { screen, pixels, statusAperture, statusLight, eyeSize, eyeGap } = calibration;
 
 export function isKioskPoke(clientX: number, clientY: number, stage: Pick<DOMRect, "left" | "top" | "width" | "height">) {
   const x = (clientX - stage.left) * pixels.width / stage.width;
@@ -56,4 +57,6 @@ export const kioskGeometryStyle: Record<`--${string}`, string> = {
   ...apertureStyle("slot", statusOpening),
   "--eye-size": `calc(${xMm(eyeSize)} * var(--unit))`,
   "--eye-gap": `calc(${xMm(eyeGap)} * var(--unit))`,
+  "--status-width": percent(statusLight.width, statusAperture.width),
+  "--status-height": percent(statusLight.height, statusAperture.height),
 };

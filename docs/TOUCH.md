@@ -53,6 +53,8 @@ shaking, and eye transitions, but still shows each expression. Source:
 [globals.css](../app/globals.css).
 
 The reference is the [live face](https://devin-bot-one.vercel.app/). The revised
-kiosk calibration changes the opening bounds and lights the whole status slot;
-it does not change the expression sequence, timings, or which kinds of input
-count as a poke.
+kiosk geometry in [`kiosk-geometry.ts`](../app/kiosk-geometry.ts) projects the
+rounded eye opening onto the active display and centers the 68 × 10 mm lit
+pill inside the separate 74 × 12 mm status window. Only the on-screen part
+of the eye opening accepts pokes. The expression sequence, timings, and
+input rules are unchanged.
