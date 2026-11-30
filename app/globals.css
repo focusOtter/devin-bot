@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --unit: min(1vw, 1.7778vh);
-  --eye-size: calc(18.1 * var(--unit));
+  --eye-size: calc(19.2 * var(--unit));
   --eye-gap: calc(1.55 * var(--unit));
   --face-x: 0px;
   --face-y: 0px;
@@ -60,6 +60,10 @@ body {
   transform: translate(var(--face-x), var(--face-y));
 }
 
+.status-slot {
+  display: contents;
+}
+
 .status-bar {
   position: absolute;
   top: 21.9%;
@@ -101,6 +105,58 @@ body {
   background: radial-gradient(ellipse at 50% -42%, #f2f7f5db, #c4cfce73 51%, transparent 74%);
   pointer-events: none;
   content: "";
+}
+
+.kiosk {
+  pointer-events: none;
+}
+
+.kiosk:focus-visible {
+  outline: none;
+}
+
+.kiosk .stage {
+  overflow: hidden;
+}
+
+.kiosk .face {
+  transform: none;
+}
+
+.kiosk .visor {
+  top: var(--visor-top);
+  left: var(--visor-left);
+  width: var(--visor-width);
+  height: var(--visor-height);
+  border-radius: var(--visor-radius-x) / var(--visor-radius-y);
+  clip-path: inset(0 round var(--visor-radius-x) / var(--visor-radius-y));
+  pointer-events: auto;
+  transform: none;
+}
+
+.kiosk:focus-visible .visor {
+  box-shadow: inset 0 0 0 2px #80eaff;
+}
+
+.kiosk .status-slot {
+  position: absolute;
+  display: block;
+  top: var(--slot-top);
+  left: var(--slot-left);
+  width: var(--slot-width);
+  height: var(--slot-height);
+  border-radius: var(--slot-radius-x) / var(--slot-radius-y);
+  overflow: hidden;
+}
+
+.kiosk .status-bar {
+  top: var(--status-top);
+  width: 92%;
+  height: var(--status-height);
+}
+
+.kiosk .eye-motion {
+  --glance-distance: calc(1.6 * var(--unit));
 }
 
 .eye-pair {
@@ -227,8 +283,8 @@ body {
 
 @keyframes glance {
   0%, 11%, 50%, 61%, 100% { transform: translateX(0); }
-  2%, 8% { transform: translateX(calc(3.5 * var(--unit))); }
-  52%, 58% { transform: translateX(calc(-3.5 * var(--unit))); }
+  2%, 8% { transform: translateX(var(--glance-distance, calc(3.5 * var(--unit)))); }
+  52%, 58% { transform: translateX(calc(-1 * var(--glance-distance, calc(3.5 * var(--unit))))); }
 }
 
 @keyframes shake {
