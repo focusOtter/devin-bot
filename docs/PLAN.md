@@ -45,10 +45,11 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 - Boot-to-eyes: device powers on without keyboard/mouse into the full-screen
   app; the kiosk can boot into a local black/cyan display/touch test pattern
   before Michael switches it to the production eyes URL.
-- Display settings for the official Pi touch display: native 720 × 1280
-  portrait; no software rotation in the normal upright mounting. If the final
-  assembly is upside down, rotate `DSI-1` through Raspberry Pi OS desktop
-  display settings so touch mapping follows automatically.
+- Display settings for the official Pi touch display: the panel is native
+  720 × 1280 portrait, but the bot head mounts it horizontally. Rotate the
+  desktop output to a 1280 × 720 landscape viewport with `wlr-randr` inside
+  the labwc session (default transform 90, configurable to 270 if the final
+  assembly is upside down) so touch mapping follows automatically.
 - The eyes app URL is configurable in `~/.config/devin-bot-kiosk/eyes-url` via
   `firmware/pi-kiosk/install-devin-bot-kiosk.sh --url ...`.
 
@@ -67,31 +68,34 @@ Touch Display 2 documentation as the electrical authority. Final CAD should use
 the official STEP model plus measurements of Michael's physical unit because
 published dimensions are approximate.
 
-- Display: official Raspberry Pi Touch Display 2, 7-inch portrait; native
-  output is 720 × 1280 px. Approximate documented dimensions are 120.24 ×
-  189.32 mm outer, 86.94 × 154.56 mm active area, and 14.92 mm depth. Use a
-  nominal 70.71 × 140 mm rear-enclosure mounting pitch and a 49 × 58 mm Pi
-  mounting pitch, then verify both against Michael's physical unit before the
-  full print because Raspberry Pi marks these dimensions reference-only.
+- Display: official Raspberry Pi Touch Display 2, 7-inch; the panel is native
+  portrait but physically mounted landscape in the horizontal head. In final
+  landscape orientation, approximate documented dimensions are 189.32 ×
+  120.24 mm outer, 154.56 × 86.94 mm active area, and 14.92 mm depth. Use a
+  nominal 140 × 70.71 mm rear-enclosure mounting pitch and a 58 × 49 mm Pi
+  mounting pitch in landscape, then verify both against Michael's physical unit
+  before the full print because Raspberry Pi marks these dimensions
+  reference-only.
 - The Pi 3 mounts directly to the four display rear standoffs with the supplied
-  M2.5 screws. Do not support the Pi by its connectors or solder joints. The Pi
-  rotates 90° so its long axis is vertical; use the orientation with its GPIO
-  edge toward display `J1`, USB/Ethernet toward the display top, micro-USB inlet
-  on the opposite side edge, and DSI edge toward the display bottom. The Pi hole
-  rectangle is not centered along the board's 85 mm length, so CAD must not
-  center the board outline on the hole-pattern center.
+  M2.5 screws. Do not support the Pi by its connectors or solder joints and do
+  not create a separate Pi mount. In the final landscape head, viewed from the
+  rear, the Pi sits in its normal landscape orientation: GPIO along the upper
+  edge, USB/Ethernet toward the right, DSI toward the left, and micro-USB/HDMI
+  along the bottom. The Pi hole rectangle is not centered along the board's
+  85 mm length, so CAD must not center the board outline on the hole-pattern
+  center.
 - Keep enough internal depth for the display/Pi stack plus gentle bends in the
   15-way DSI ribbon and the supplied GPIO power cable. Do not fold, pinch,
   crease, twist, or sharply strain the DSI ribbon. Use a single broad U-loop
   with at least a 10 mm inside bend radius for the DSI ribbon and at least a
   20 mm bend radius for the GPIO power cable, with no tension at connectors.
 - Only external power leaves the housing: a quality 5 V / 2.5 A-class
-  micro-USB supply feeding the Pi. Because the mounted Pi's power inlet is
-  side-facing, the housing cable opening only needs to pass and strain-relieve
-  the cable, not the whole plug. Reserve about 25 mm of straight plug/boot
-  projection inside the shell plus room for a gentle bend to the exit; use a
-  right-angle plug only if Michael's physical fit test shows his cable boot is
-  too stiff or long.
+  micro-USB supply feeding the Pi. In final landscape orientation the inlet is
+  on the Pi's downward bottom edge, adjacent to HDMI, so route and strain-relieve
+  the cable downward through a bottom/rear opening. Reserve about 25 mm of
+  straight plug/boot projection inside the shell plus room for a gentle bend to
+  the exit; use a right-angle plug only if Michael's physical fit test shows his
+  cable boot is too stiff or long.
 - Keep the GPIO power cable path clear between the Pi header top-right pins
   (red 5 V at pin 2 and black ground at pin 6) and display `J1`; no other
   power wiring is allowed.
@@ -103,7 +107,7 @@ published dimensions are approximate.
   possible low-profile heatsink, and decide heatsink use only after the
   30-minute kiosk thermal soak.
 - Rear service access must allow microSD removal/imaging and cable service;
-  USB/Ethernet do not need exterior openings.
+  USB/Ethernet and HDMI do not need exterior openings.
 
 ### QA (`qa`)
 
@@ -131,7 +135,7 @@ published dimensions are approximate.
 
 - **web → firmware**: the Pi kiosk only needs an HTTPS URL and full-screen
   touch input; the web app must work with pointer/touch events and at the
-  display's native 720 × 1280 portrait viewport with no scrolling or zooming.
+  rotated 1280 × 720 landscape viewport with no scrolling or zooming.
   Because Pi 3 is the minimum kiosk platform, prefer CSS transforms/compositing
   over heavy blur/filter effects or WebGL.
 - **web → hardware**: eye shape, spacing, and the top bar must match the
@@ -157,6 +161,6 @@ published dimensions are approximate.
 - Web app on the Pi (not a native/pygame build): one codebase, kiosk browser.
 - Raspberry Pi OS with desktop + labwc autostart, rather than a custom Lite /
   cage image: Raspberry Pi documents this kiosk path, Pi 3 meets its minimum,
-  and desktop rotation keeps portrait/inverted touch mapping automatic for
+  and desktop rotation keeps landscape/inverted touch mapping automatic for
   Michael's physical setup.
 - Blue glow PLA first choice, black PLA fallback.

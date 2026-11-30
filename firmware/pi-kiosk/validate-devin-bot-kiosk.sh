@@ -77,6 +77,21 @@ else
   fi
 fi
 
+rotation_file="$HOME/.config/devin-bot-kiosk/display-transform"
+expected_transform="90"
+if [[ -s "$rotation_file" ]]; then
+  expected_transform="$(tr -d '[:space:]' < "$rotation_file")"
+fi
+if command -v wlr-randr >/dev/null 2>&1; then
+  if wlr-randr 2>/dev/null | awk '/^DSI-1/{found=1} found && /Transform:/{print; exit}' | grep -Eq "(^| )${expected_transform}([^0-9]|$)"; then
+    pass "DSI-1 is rotated to landscape transform $expected_transform"
+  else
+    warn "could not confirm DSI-1 landscape transform $expected_transform with wlr-randr"
+  fi
+else
+  warn "wlr-randr is not installed; cannot confirm landscape rotation"
+fi
+
 if grep -qiE 'touch|ili9881|goodix|ft5|edt-ft' /proc/bus/input/devices 2>/dev/null; then
   pass "a touch input device is registered"
 else

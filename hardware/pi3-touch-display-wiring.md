@@ -1,7 +1,7 @@
 # Pi 3 + Touch Display 2 wiring and assembly
 
 Audience: Michael, doing the physical build on his own Raspberry Pi 3.
-Display: official **Raspberry Pi Touch Display 2, 7-inch portrait**, already in the inventory.
+Display: official **Raspberry Pi Touch Display 2, 7-inch** (natively portrait, physically mounted landscape in the bot head), already in the inventory.
 
 Do every cable connection with the Pi unplugged from power.
 
@@ -86,7 +86,7 @@ Inside the final housing:
 1. Insert the imaged microSD card.
 2. Connect the micro-USB power supply to the Pi.
 3. Wait up to a minute. The display can remain dark during early boot before Raspberry Pi OS starts outputting to it.
-4. The expected native mode is **720 × 1280 portrait**. No rotation is needed when the display is mounted upright in the intended orientation.
+4. The panel's expected native mode is **720 × 1280**. The kiosk software rotates the desktop output to **1280 × 720 landscape** for the horizontal bot head.
 
 If nothing appears:
 
@@ -96,18 +96,18 @@ If nothing appears:
 - update Raspberry Pi OS after network setup
 - only then suspect software configuration
 
-## 7. Portrait touch behavior
+## 7. Landscape touch behavior
 
-Touch Display 2 is natively portrait; the 7-inch panel's first/native mode is 720 × 1280. The DSI connection carries touch data as well as video. In the normal portrait orientation, no manual touch-axis remap should be needed on Raspberry Pi OS with desktop.
+Touch Display 2 is natively portrait; the 7-inch panel's first/native mode is 720 × 1280. The bot head mounts it horizontally, so the desktop output must be rotated to a 1280 × 720 landscape viewport. The DSI connection carries touch data as well as video, and Raspberry Pi OS desktop rotation applies the corresponding touch mapping automatically.
 
-If the physical build ends up upside down, use the desktop display controls rather than remapping by hand:
+The kiosk installer applies transform `90` before Chromium starts. If the final housing orientation makes the image upside down, write `270` to `~/.config/devin-bot-kiosk/display-transform` and reboot, or use the desktop display controls:
 
 1. Open **Preferences → Control Centre → Screens**.
 2. Right-click the Touch Display 2 output, usually `DSI-1`.
-3. Choose **Orientation → Inverted** (or the orientation needed for the physical mount).
+3. Choose the orientation that matches the physical mount.
 4. Apply and keep the change.
 
-The desktop environment applies the corresponding touch mapping. Avoid Compute Module overlay examples unless Raspberry Pi's Touch Display 2 documentation says they are required for a future non-desktop build; they are not the baseline for this standard Pi 3 kiosk.
+Avoid Compute Module overlay examples unless Raspberry Pi's Touch Display 2 documentation says they are required for a future non-desktop build; they are not the baseline for this standard Pi 3 kiosk.
 
 ## 8. Thermal and housing constraints
 

@@ -1,12 +1,12 @@
 # Pi 3 kiosk setup for the Devin bot eyes
 
-This directory contains the kiosk installer, launcher, validation helper, and a local display/touch test pattern for Michael's Raspberry Pi 3 + official Raspberry Pi Touch Display 2 (7-inch portrait).
+This directory contains the kiosk installer, launcher, display-rotation helper, validation helper, and a local display/touch test pattern for Michael's Raspberry Pi 3 + official Raspberry Pi Touch Display 2 (7-inch panel mounted landscape in the bot head).
 
 The intended end state is:
 
-- physical display upright in portrait
-- native **720 × 1280** output
-- touch working in portrait
+- physical display horizontal in landscape
+- panel native **720 × 1280** output rotated by the desktop to a **1280 × 720** landscape viewport
+- touch working in landscape
 - power-on → Raspberry Pi OS desktop autologin → fullscreen Chromium kiosk
 - kiosk loads the eyes web app URL once Product Engineering provides it
 - no sound, microphone, camera, keyboard, or mouse required in normal use
@@ -20,7 +20,8 @@ The software path uses the current Raspberry Pi OS desktop/labwc kiosk flow reco
 | `install-devin-bot-kiosk.sh` | Installs/copies kiosk files, configures desktop autologin and screen blanking, saves the app URL. |
 | `start-devin-bot-kiosk.sh` | Runtime launcher copied to `~/devin-bot-kiosk`; starts Chromium fullscreen and restarts it if the process exits. |
 | `validate-devin-bot-kiosk.sh` | Best-effort checks for DSI mode, touch input, autostart, autologin, Chromium, and configured URL. |
-| `test-pattern.html` | Local 720×1280-style black/cyan display and touch test used until the eyes URL is live. |
+| `configure-devin-bot-display.sh` | Applies the landscape rotation inside the labwc session before Chromium starts. |
+| `test-pattern.html` | Local 1280×720-style black/cyan display and touch test used until the eyes URL is live. |
 
 ## 1. Wire the hardware first
 
@@ -47,7 +48,7 @@ Use a strong SSH credential or key-based SSH. This kiosk will run unattended.
 ## 3. First boot and update
 
 1. Power the Pi and wait up to a minute for desktop output.
-2. The Touch Display 2 should show the Raspberry Pi OS desktop in portrait.
+2. The Touch Display 2 may initially show the Raspberry Pi OS desktop in its native portrait orientation; the kiosk install rotates it to landscape before launching Chromium.
 3. From another computer, connect:
 
    ```bash
@@ -96,7 +97,7 @@ The installer:
 - installs Chromium if needed
 - configures desktop autologin
 - disables screen blanking through `raspi-config`
-- copies the launcher and test pattern into `~/devin-bot-kiosk`
+- copies the launcher, landscape-rotation helper, and test pattern into `~/devin-bot-kiosk`
 - writes `~/.config/labwc/autostart`
 
 After reboot, the Pi should open a fullscreen black/cyan test pattern without any keyboard or mouse input.
@@ -109,17 +110,17 @@ Run:
 ~/devin-bot-kiosk/validate-devin-bot-kiosk.sh
 ```
 
-Expected key result: a connected DSI display whose first mode is `720x1280`.
+Expected key result: a connected DSI display whose first/native panel mode is `720x1280`, plus a landscape desktop transform (90 by default, or 270 if the final housing orientation requires it).
 
 Manual checks:
 
 1. Touch the screen. The test page should brighten briefly and increment its touch counter.
-2. Confirm the page is upright and portrait.
+2. Confirm the page is upright in landscape and reports a viewport near 1280×720.
 3. Confirm there is no desktop taskbar or browser chrome visible.
 4. Power-cycle the Pi. It should return to the test page without input.
 5. Run it for 30 minutes and watch for under-voltage warnings or thermal throttling.
 
-If the screen is upside down after final mechanical assembly, correct it in **Preferences → Control Centre → Screens** by rotating the `DSI-1` output. Do not manually edit touch-axis inversion settings for the desktop build; desktop rotation handles the touch mapping.
+If the screen is upside down after final mechanical assembly, write `270` to `~/.config/devin-bot-kiosk/display-transform` and reboot (the default is `90`). Alternatively correct it once in **Preferences → Control Centre → Screens** by rotating the `DSI-1` output. Do not manually edit touch-axis inversion settings for the desktop build; desktop rotation handles the touch mapping.
 
 ## 7. Switch to the real eyes app URL
 
@@ -199,7 +200,7 @@ vcgencmd get_throttled
 - no under-voltage warnings in a 30-minute full-brightness kiosk soak
 - temperature stable and below throttling in the same soak
 - power-cycle recovery succeeds at least twice
-- touch reaches the app in the intended upright portrait orientation
+- touch reaches the app in the intended upright landscape orientation
 - power cable is strain-relieved
 - DSI and GPIO power cables have gentle service loops and are not pinched
 - all conductive PCB areas are inaccessible through the housing openings

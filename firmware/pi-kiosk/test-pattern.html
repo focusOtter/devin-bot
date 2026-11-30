@@ -25,14 +25,14 @@
     }
     .eyes {
       display: flex;
-      gap: clamp(20px, 6vw, 56px);
+      gap: clamp(20px, 6vmin, 56px);
       align-items: center;
       justify-content: center;
       width: 100%;
       padding-top: 12vh;
     }
     .eye {
-      width: clamp(130px, 30vw, 230px);
+      width: clamp(110px, 30vmin, 220px);
       aspect-ratio: 1 / 1.15;
       border-radius: 34% 34% 42% 42%;
       background:
@@ -74,7 +74,7 @@
   </main>
   <section class="panel">
     <strong>Devin bot display test</strong>
-    <span id="status">Portrait target 720×1280. Touch the screen.</span>
+    <span id="status">Landscape target 1280×720. Touch the screen.</span>
   </section>
   <script>
     let touches = 0;

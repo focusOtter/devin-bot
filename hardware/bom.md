@@ -6,7 +6,7 @@ Michael has confirmed that nothing needs buying for this iteration.
 
 | Item | Qty | Status | Notes |
 |---|---:|---|---|
-| Raspberry Pi Touch Display 2, 7-inch portrait | 1 | In Michael's inventory | Boxed; includes 15-way FFC for Pi 4-and-earlier, GPIO power cable, and M2.5 screws. |
+| Raspberry Pi Touch Display 2, 7-inch (natively portrait, mounted landscape) | 1 | In Michael's inventory | Boxed; includes 15-way FFC for Pi 4-and-earlier, GPIO power cable, and M2.5 screws. |
 | Raspberry Pi 3 Model B or 3B+ | 1 | Assumed from project request, not listed in inventory CSV | Confirm exact model before imaging and final power/thermal validation. |
 | 5 V micro-USB power supply, 2.5 A class or better | 1 | Confirmed by Michael | Powers Pi 3 and, through GPIO cable, the display. |
 | microSD card, 16–32 GB class | 1 | Confirmed by Michael | Raspberry Pi OS boot media; exact capacity/speed unrecorded. |

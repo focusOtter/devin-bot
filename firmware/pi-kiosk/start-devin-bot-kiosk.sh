@@ -11,6 +11,10 @@ else
   target_url="file://$install_dir/test-pattern.html"
 fi
 
+if [[ -x "$install_dir/configure-devin-bot-display.sh" ]]; then
+  "$install_dir/configure-devin-bot-display.sh"
+fi
+
 if command -v chromium >/dev/null 2>&1; then
   chromium_bin="$(command -v chromium)"
 elif command -v chromium-browser >/dev/null 2>&1; then

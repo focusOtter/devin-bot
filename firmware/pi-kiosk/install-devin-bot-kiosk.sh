@@ -9,7 +9,7 @@ Usage: ./install-devin-bot-kiosk.sh [--url https://eyes-app.example] [--test] [-
 
 Options:
   --url URL   Save the eyes web-app URL and use it at boot (https://, or localhost http for testing).
-  --test      Use the bundled local portrait/touch test pattern instead of a saved URL.
+  --test      Use the bundled local landscape/touch test pattern instead of a saved URL.
   --skip-apt  Skip package installation; only rewrite local kiosk configuration.
   -h, --help  Show this help.
 USAGE
@@ -75,6 +75,7 @@ url_file="$config_dir/eyes-url"
 
 mkdir -p "$install_dir" "$config_dir" "$labwc_dir"
 install -m 0755 "$script_dir/start-devin-bot-kiosk.sh" "$install_dir/start-devin-bot-kiosk.sh"
+install -m 0755 "$script_dir/configure-devin-bot-display.sh" "$install_dir/configure-devin-bot-display.sh"
 install -m 0755 "$script_dir/validate-devin-bot-kiosk.sh" "$install_dir/validate-devin-bot-kiosk.sh"
 install -m 0644 "$script_dir/test-pattern.html" "$install_dir/test-pattern.html"
 
@@ -94,6 +95,9 @@ if [[ $skip_apt -eq 0 ]]; then
     else
       sudo DEBIAN_FRONTEND=noninteractive apt install -y chromium-browser
     fi
+  fi
+  if ! command -v wlr-randr >/dev/null 2>&1; then
+    sudo DEBIAN_FRONTEND=noninteractive apt install -y wlr-randr
   fi
 fi
 
