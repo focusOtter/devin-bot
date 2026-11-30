@@ -56,31 +56,49 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
 
 - Touch Display 2 official dimensions used in landscape: 189.32 × 120.24 × 14.92 mm
   outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
-- Clear display window: 164.56 × 96.94 mm, leaving the full landscape active area
-  reachable with nominal tolerance margin.
+- Reference-matching faceplate: a stepped blue recess, horizontal black eye
+  pill 172 × 82 mm (R34, centered 6 mm below shell center), and separate status
+  pill 78 × 10 mm centered 45 mm above shell center. This keeps the central
+  poke/eye area fully unobstructed; the outer display corners are visually
+  masked, so the web app must keep interactive content inside the eye pill.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
   the test coupon and Michael's actual display before committing to the full print.
 - Display rear enclosure mounting pattern used after landscape rotation: 140 × 70.71 mm,
   four positions, with 3.2 × 7 mm slots because Raspberry Pi marks the product-brief
   dimensions approximate/reference-only.
+- Official STEP-derived stack: the enclosure mounting surface is 6.46 mm behind
+  the front glass, while the published 14.92 mm display depth already includes
+  the 8.5 mm Pi standoffs. The retention frame starts 13.86 mm behind the
+  exterior shell face (5 mm front + 2.4 mm bezel + 6.46 mm display offset).
 - Pi mounting pattern on the display rear used after landscape rotation: 58 × 49 mm,
-  M2.5; Pi board itself is 85 × 56 mm with up to 16 mm component height.
-- Shell envelope: 236 × 164 × 60 mm, within the P1S 256 mm build volume.
-- Assembly fastening: four M3 heat-set inserts in front-shell rear bosses,
-  four M3×10 screws passing through the removable rear cover and retention-frame columns. Insert pilots are 4.2 mm diameter × 9 mm deep.
-- Cable constraint left for Electronics: rear power notch is 20 × 12 mm with
-  two cable-tie strain-relief slots; confirm the chosen micro-USB cable boot,
-  whether a right-angle plug is needed, and which rear/side edge the cable exits
-  in the final landscape Pi rotation.
-- Mounting constraint left for Electronics: confirm the actual display standoff
-  height, thread, screw length, DSI/HDMI/power connector positions after rotation,
-  and safe ribbon bend radius/service-loop depth.
-- Cable constraint left for Electronics: internal volume is open behind the
-  retention frame for gentle DSI ribbon and GPIO-power service loops; confirm
-  final loop shape and keep both clear of screw bosses and seams.
-- Vent constraint left for Electronics: passive upper/lower rear banks, each
-  ten 20 × 3 mm slots (about 600 mm² nominal per bank); confirm whether a
-  heatsink or measured thermal test changes placement.
+  using the display kit's supplied M2.5 screws; no separate shell Pi mount.
+  Pi orientation is normal landscape viewed from the rear: GPIO along the top,
+  USB/Ethernet right, DSI left, micro-USB/HDMI bottom. The Pi board is 85 × 56 mm
+  with up to 16 mm component height.
+- Official-STEP rotation used in the CAD places Pi standoff centers at
+  x = -37.79/+20.21 mm and y = ±24.5 mm relative to display center; because the
+  Pi holes are offset along the board length, the board outline center is about
+  1.21 mm right of display center. Verify on Michael's physical unit.
+- Pi standoffs project 8.5 mm and have 5 mm diameter end pads. Nominal Pi board
+  front plane is 22.32 mm behind the exterior shell face, leaving 3.46 mm clear
+  behind the retention frame. With 16 mm maximum components, the tallest-component
+  plane is 38.32 mm and the rear-cover inner face is 56.8 mm, leaving about
+  18.5 mm service-loop/air clearance (satisfying the no-compression requirement).
+- Cable requirement from Electronics: DSI FFC inside bend radius at least 10 mm;
+  GPIO power cable bend radius at least 20 mm; reserve 12–15 mm rearward
+  service-loop clearance behind the Pi tallest-component plane and never let the
+  rear cover compress either cable. HDMI is unused.
+- Power requirement from Electronics: Michael's straight micro-USB supply is
+  baseline. Reserve about 25 mm of straight plug/boot projection from the Pi
+  bottom edge plus gentle bend room; the 20 × 12 mm rear notch passes and
+  strain-relieves the cable, not the whole plug. Use a right-angle plug only if
+  Michael's physical fit test fails.
+- Passive cooling only: optional heatsink with up to 8 mm local SoC clearance,
+  lower/rear intake and upper/rear exhaust. Current rear banks are ten
+  20 × 3 mm slots each (about 600 mm² nominal per bank before tolerance).
+- Still physically confirm before full print: Pi 3B vs 3B+ identity, enclosure
+  pitch and standoff positions on the actual unit, supplied M2.5 screw length,
+  micro-USB boot fit, final cable loop shape, and thermal soak result.
 
 ### QA (`qa`)
 

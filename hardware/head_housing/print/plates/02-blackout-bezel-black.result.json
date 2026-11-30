@@ -1,38 +1,38 @@
 {
     "error_string": "Success.",
     "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 104.1171875,
+    "peak_rss_mb": 107.21875,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
         {
             "feature_type_times": {
-                "Bottom surface": 341.9166259765625,
-                "Bridge": 386.2787170410156,
-                "Brim": 132.9647674560547,
+                "Bottom surface": 372.5919494628906,
+                "Bridge": 444.95599365234375,
+                "Brim": 132.96517944335938,
                 "Custom": 361.1409606933594,
                 "Flush": 29.0,
-                "Gap infill": 0.9122177362442017,
-                "Inner wall": 138.2850341796875,
-                "Internal solid infill": 633.5506591796875,
-                "Outer wall": 90.15804290771484,
-                "Sparse infill": 96.76499938964844,
-                "Top surface": 220.36802673339844,
-                "Travel": 65.39061737060547,
-                "Undefined": 49.827850341796875
+                "Gap infill": 1.5944393873214722,
+                "Inner wall": 154.83743286132813,
+                "Internal solid infill": 735.94970703125,
+                "Outer wall": 101.1548080444336,
+                "Sparse infill": 112.4537582397461,
+                "Top surface": 242.9019012451172,
+                "Travel": 80.30806732177734,
+                "Undefined": 64.74530792236328
             },
             "filament_change_times": 0,
             "filaments": [
                 {
                     "filament_id": "GFA00",
                     "id": 1,
-                    "main_used_g": 24.34864616394043,
-                    "total_used_g": 24.34864616394043
+                    "main_used_g": 28.082746505737305,
+                    "total_used_g": 28.082746505737305
                 }
             ],
             "id": 1,
             "layer_filament_change": 0,
-            "main_predication": 2077.635498046875,
+            "main_predication": 2350.74755859375,
             "obj_cached_cnt": 0,
             "objects": [
                 {
@@ -46,47 +46,47 @@
                     },
                     "id": 5,
                     "name": "02-blackout-bezel-black.stl",
-                    "triangle_count": 1648
+                    "triangle_count": 2180
                 }
             ],
             "times": {
                 "conflict_check_time": 0,
                 "detect_overhangs_time": 2,
-                "export_gcode_time": 121,
+                "export_gcode_time": 114,
                 "flush_plan_time": 0,
-                "generate_support_material_time": 18,
-                "infill_generate_time": 109,
-                "infill_time": 144,
+                "generate_support_material_time": 19,
+                "infill_generate_time": 139,
+                "infill_time": 188,
                 "ironing_time": 0,
-                "make_perimeters_time": 76,
+                "make_perimeters_time": 103,
                 "multifilament_segment_2d_time": 0,
-                "other_slice_time": 4,
-                "prepare_infill_time": 35,
-                "region_split_time": 1,
-                "skirt_brim_time": 23,
-                "slice_layers_time": 25,
-                "sliced_time": 413,
-                "sliced_time_with_cache": 144,
+                "other_slice_time": 6,
+                "prepare_infill_time": 49,
+                "region_split_time": 0,
+                "skirt_brim_time": 18,
+                "slice_layers_time": 32,
+                "sliced_time": 472,
+                "sliced_time_with_cache": 132,
                 "support_detect_time": 0,
                 "support_interface_time": 0,
                 "support_normal_generate_time": 0,
                 "support_toolpath_time": 0,
                 "support_tree_generate_time": 0,
-                "toolpath_time": 22,
-                "wall_time": 50,
-                "wipe_tower_time": 3
+                "toolpath_time": 17,
+                "wall_time": 71,
+                "wipe_tower_time": 4
             },
-            "total_predication": 2481.18310546875,
-            "triangle_count": 1648,
+            "total_predication": 2754.295166015625,
+            "triangle_count": 2180,
             "warning_message": ""
         }
     ],
     "sparse_infill_density": 20.0,
     "times": {
-        "export_3mf_time": 44,
+        "export_3mf_time": 54,
         "export_slicedata_time": 0,
-        "export_time": 48,
-        "import_time": 12,
+        "export_time": 55,
+        "import_time": 13,
         "load_slicedata_time": 0,
         "prepare_time": 32
     },

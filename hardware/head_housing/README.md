@@ -2,8 +2,9 @@
 
 Parametric CadQuery housing for a Raspberry Pi Touch Display 2 (7-inch landscape)
 with a Raspberry Pi 3 mounted behind it. The design follows Michael's blue-bot
-reference as a wide landscape object: faceted blue shell, recessed black mask,
-glowing brow-bar shape, and four cosmetic corner caps.
+reference as a wide landscape object: faceted blue shell, stepped recessed
+ring, horizontal black eye pill, separate status pill above it, and four
+cosmetic corner caps.
 
 ## Files
 
@@ -23,14 +24,15 @@ glowing brow-bar shape, and four cosmetic corner caps.
 - 4× M3 heat-set inserts for the rear-cover bosses, sized for the 4.2 mm
   diameter × 9 mm deep printed pilots.
 - 4× M3×10 mm rear-cover/retention-frame screws.
-- Display/Pi mounting uses the display kit's supplied M2.5 screws/standoffs;
-  do not buy substitutes until Electronics confirms standoff height and screw length.
+- Display/Pi mounting uses the display kit's supplied M2.5 screws and the
+  display's integral 8.5 mm standoffs; do not buy substitutes until Michael
+  measures the physical screws/thread engagement.
 - Thin cable tie or hook-and-loop strap for power-cable strain relief.
 
 ## Print order
 
-1. Print `00-test-fit-coupon-black.3mf` first and check the M2.5 slot, M3
-   insert pilot, M3 clearance hole, and window-corner fit.
+1. Print `00-test-fit-coupon-black.3mf` first and check the M2.5 slot spacing, M3
+   insert pilot, and M3 clearance hole.
 2. Print `02-blackout-bezel-black.3mf`, `03-retention-frame-black.3mf`, and
    `05-screw-cap-black-x4.3mf`.
 3. Print `04-rear-cover-blue.3mf`.
@@ -45,10 +47,10 @@ Slicer estimates from the supplied plates:
 
 | Plate | Time | Filament |
 |---|---:|---:|
-| 00-test-fit-coupon-black | 39 min | 24.0 g |
-| 01-front-shell-blue | 4 hr 25 min | 207.8 g |
-| 02-blackout-bezel-black | 41 min | 24.3 g |
-| 03-retention-frame-black | 1 hr 25 min | 49.7 g |
+| 00-test-fit-coupon-black | 35 min | 24.1 g |
+| 01-front-shell-blue | 4 hr 54 min | 227.0 g |
+| 02-blackout-bezel-black | 46 min | 28.1 g |
+| 03-retention-frame-black | 1 hr 41 min | 60.2 g |
 | 04-rear-cover-blue | 1 hr 48 min | 82.1 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
 
@@ -60,7 +62,7 @@ Slicer estimates from the supplied plates:
    instructions; do not fold or sharply bend the DSI ribbon.
 4. Lower the display/Pi assembly into the shell from the rear. The bezel is
    captured between the blue front shell and display glass; do not compress or
-   clamp the active display area.
+   clamp the display or the central touch/poke opening.
 5. Align the retention frame with the display rear enclosure mounting positions
    and fasten with the appropriate supplied M2.5 screws. The slots intentionally
    allow small positional tolerance.
@@ -72,20 +74,28 @@ Slicer estimates from the supplied plates:
    cover and a retention-frame column before threading into a front-shell insert.
    Press the four black caps into the front recesses if desired.
 
-## Fit constraints for Electronics to confirm
+## Electronics constraints now represented in the CAD
 
-- Exact Pi variant (3B or 3B+) and its final rotation/port edge on the display rear.
-- Whether the display rear enclosure mounting positions measure the documented
-  nominal landscape 140 × 70.71 mm pitch on the physical unit.
-- Actual display standoff height, thread, and screw length; the CAD currently
-  assumes about 5.7 mm from display rear to the retention-frame front face.
-- DSI/HDMI/power connector positions in landscape and safe ribbon bend radius.
-- Whether the micro-USB plug/cable boot fits the 20 × 12 mm rear notch; use a
-  right-angle cable internally if the straight plug is too deep.
-- Final DSI ribbon and GPIO power cable service-loop shapes.
-- Actual assembled display + Pi + cable depth before final print. The CAD
-  reserves a 60 mm total shell depth.
-- Whether a heatsink is fitted and whether it changes rear clearance or vent
-  placement.
-- Vent banks are passive only: ten 20 × 3 mm slots per bank, about 600 mm²
-  nominal open area per bank before print tolerance.
+- Pi orientation is normal landscape viewed from the rear: GPIO top,
+  USB/Ethernet right, DSI left, micro-USB/HDMI bottom; HDMI is unused.
+- The Pi mounts directly to the display's integral 8.5 mm standoffs with the
+  supplied M2.5 screws; there is no separate shell Pi mount.
+- Official STEP geometry places the display enclosure mounting surface 6.46 mm
+  behind the front glass and the Pi board front plane 14.92 mm behind it. The
+  resulting frame-to-board gap is 3.46 mm, and rear service-loop air clearance
+  is about 18.5 mm behind a 16 mm tallest-component plane.
+- Keep DSI bends at 10 mm radius or greater, GPIO-power bends at 20 mm or
+  greater, and never compress either cable with the rear cover.
+- Michael's straight micro-USB cable is the baseline. Reserve about 25 mm of
+  plug/boot projection below the Pi plus gentle bend room; the 20 × 12 mm rear
+  notch is only for the cable and strain relief.
+- Passive cooling only: lower/rear intake, upper/rear exhaust, and up to 8 mm
+  local SoC clearance for an optional heatsink.
+
+## Physical checks still required
+
+- Exact Pi variant (3B or 3B+), physical enclosure pitch/standoff positions,
+  supplied M2.5 screw length/thread engagement, and micro-USB boot fit.
+- Final DSI/GPIO cable loop shapes and a 30-minute thermal soak.
+- The eye pill intentionally masks outer display corners for the reference
+  look; keep all poke targets and eye content inside the exposed central pill.

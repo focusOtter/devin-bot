@@ -39,21 +39,43 @@ housing_wall = 5.5
 front_thickness = 5.0
 corner_cut = 32.0
 display_clearance = 0.6
-front_aperture_width = 184.0
-front_aperture_height = 104.0
-front_aperture_radius = 24.0
+# Faceplate openings follow the merged landscape web faceplate: a compact
+# horizontal eye pill with a separate status pill above it. The shallow recess
+# is the stepped blue ring visible in Michael's reference.
+eye_aperture_width = 172.0
+eye_aperture_height = 82.0
+eye_aperture_radius = 34.0
+eye_aperture_y = -6.0
+status_aperture_width = 78.0
+status_aperture_height = 10.0
+status_aperture_radius = 4.8
+status_aperture_y = 45.0
+face_recess_depth = 1.3
+eye_recess_width = 194.0
+eye_recess_height = 104.0
+eye_recess_radius = 42.0
+status_recess_width = 100.0
+status_recess_height = 34.0
+status_recess_radius = 15.0
 bezel_width = 192.0
 bezel_height = 136.0
 bezel_thickness = 2.4
-bezel_window_width = active_width + 10.0
-bezel_window_height = active_height + 10.0
-bezel_window_radius = 14.0
+bezel_window_width = eye_aperture_width + 1.0
+bezel_window_height = eye_aperture_height + 1.0
+bezel_window_radius = 34.5
 frame_width = 186.0
 frame_height = 140.0
 frame_thickness = 5.0
-assembly_frame_z = 28.0
-frame_pi_window_width = 60.0
-frame_pi_window_height = 92.0
+# Official STEP RP-009154-DD-2 places the enclosure mounting surface 6.46 mm
+# behind the front glass. Its 14.92 mm total display depth already includes the
+# 8.5 mm Pi standoffs, so the Pi board mounts about 3.46 mm behind this frame.
+display_mount_surface_depth = 6.46
+assembly_frame_z = front_thickness + bezel_thickness + display_mount_surface_depth
+# In the landscape rotation used here the Pi hole-pattern center is 8.79 mm left
+# of the display center; the Pi outline is then shifted 10 mm right because its
+# holes are not centered along the board's 85 mm length.
+pi_pattern_center_x = -8.79
+pi_board_center_x = pi_pattern_center_x + 10.0
 cover_width = housing_width - 2 * housing_wall - 1.2
 cover_height = housing_height - 2 * housing_wall - 1.2
 cover_thickness = 3.2
@@ -133,19 +155,34 @@ def front_shell():
     )
     part = outer.cut(inner)
 
-    # Large mask opening: black bezel is visible through this blue frame. The
-    # upper central lobe echoes the reference faceplate's brow recess while the
-    # main rounded rectangle keeps the complete active display area reachable.
-    aperture = rounded_prism(
-        front_aperture_width,
-        front_aperture_height,
-        front_aperture_radius,
+    # Shallow stepped recess in the blue faceplate, then separate through
+    # openings for the horizontal eye pill and the status pill above it.
+    def recessed_ring(width, height, radius, y):
+        outer = rounded_prism(width, height, radius, face_recess_depth + 0.1, z=-0.1, y=y)
+        inner = rounded_prism(width - 8, height - 8, radius - 4, face_recess_depth + 0.4, z=-0.2, y=y)
+        return outer.cut(inner)
+
+    eye_recess = recessed_ring(eye_recess_width, eye_recess_height, eye_recess_radius, eye_aperture_y)
+    status_recess = recessed_ring(status_recess_width, status_recess_height, status_recess_radius, status_aperture_y)
+    part = part.cut(eye_recess.union(status_recess))
+
+    eye_opening = rounded_prism(
+        eye_aperture_width,
+        eye_aperture_height,
+        eye_aperture_radius,
         front_thickness + 0.4,
         z=-0.2,
-        y=-4,
+        y=eye_aperture_y,
     )
-    brow_lobe = rounded_prism(84, 30, 14, front_thickness + 0.4, z=-0.2, y=48)
-    part = part.cut(aperture.union(brow_lobe))
+    status_opening = rounded_prism(
+        status_aperture_width,
+        status_aperture_height,
+        status_aperture_radius,
+        front_thickness + 0.4,
+        z=-0.2,
+        y=status_aperture_y,
+    )
+    part = part.cut(eye_opening.union(status_opening))
 
     # Front fastener/cap recesses. Caps are cosmetic; actual shell screws are rear-accessible.
     screw_xy = [(sx * front_cap_x, sy * front_cap_y) for sx in (-1, 1) for sy in (-1, 1)]
@@ -175,14 +212,23 @@ def front_shell():
 
 def blackout_bezel():
     outer = rounded_prism(bezel_width, bezel_height, 20.0, bezel_thickness)
-    window = rounded_prism(
+    eye_window = rounded_prism(
         bezel_window_width,
         bezel_window_height,
         bezel_window_radius,
         bezel_thickness + 0.4,
         z=-0.2,
+        y=eye_aperture_y,
     )
-    part = outer.cut(window)
+    status_window = rounded_prism(
+        status_aperture_width + 1.0,
+        status_aperture_height + 1.0,
+        4.0,
+        bezel_thickness + 0.4,
+        z=-0.2,
+        y=status_aperture_y,
+    )
+    part = outer.cut(eye_window.union(status_window))
 
     # Corner clearances keep the flat bezel from intersecting the shell insert bosses.
     for sx in (-1, 1):
@@ -227,7 +273,7 @@ def retention_frame():
     # column bores before threading into the inserts. This positively clamps the
     # display/frame stack to the shell without the printed solids intersecting.
     column_height = housing_depth - cover_thickness - assembly_frame_z
-    column_outer_diameter = 15.0
+    column_outer_diameter = 16.0
     column_bore_diameter = boss_diameter + 1.0
     column_positions = [(sx * boss_x, sy * boss_y) for sx in (-1, 1) for sy in (-1, 1)]
     for x, y in column_positions:
@@ -302,16 +348,14 @@ def screw_cap():
 
 
 def test_fit_coupon():
-    """Small coupon for validating aperture radius, M2.5 display slots, and M3 insert fit."""
-    part = rounded_prism(176, 66, 6, 5)
-    # Window-edge sample using the same corner radius as the bezel clear window.
-    part = part.cut(rounded_prism(bezel_window_width, 30, bezel_window_radius, 5.4, z=-0.2, y=13))
+    """Small coupon for validating M2.5 display slots and M3 insert/screw fit."""
+    part = rounded_prism(150, 50, 6, 5)
     # Two slotted display-mount holes at the documented X pitch.
     for sx in (-1, 1):
-        part = part.cut(rounded_prism(3.2, 7.0, 1.5, 5.4, z=-0.2, x=sx * enclosure_mount_pitch_x / 2, y=-17))
+        part = part.cut(rounded_prism(3.2, 7.0, 1.5, 5.4, z=-0.2, x=sx * enclosure_mount_pitch_x / 2, y=-12))
     # M3 heat-set insert pilot hole and M3 clearance-hole pair.
-    part = part.cut(cylinder(insert_hole_diameter, 5.4, x=-20, y=-17, z=-0.2))
-    part = part.cut(cylinder(screw_clearance_diameter, 5.4, x=-8, y=-17, z=-0.2))
+    part = part.cut(cylinder(insert_hole_diameter, 5.4, x=-20, y=-12, z=-0.2))
+    part = part.cut(cylinder(screw_clearance_diameter, 5.4, x=-8, y=-12, z=-0.2))
     return part
 
 
