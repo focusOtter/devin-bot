@@ -38,11 +38,18 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 ### Firmware / on-device (`firmware`)
 
-- Raspberry Pi 3 setup: OS image, kiosk-mode browser (full-screen Chromium or
-  equivalent) loading the deployed web app.
-- Boot-to-eyes: device powers on straight into the full-screen app.
-- Display settings for the official Pi touch display (resolution, rotation,
-  touch input mapping).
+- Raspberry Pi 3 setup: current Raspberry Pi OS (64-bit) with desktop, desktop
+  autologin, screen blanking disabled, and labwc autostart launching Chromium
+  in kiosk mode. Implementation lives in `firmware/pi-kiosk/`.
+- Boot-to-eyes: device powers on without keyboard/mouse into the full-screen
+  app; until the production eyes URL exists, the kiosk can boot into a local
+  black/cyan display/touch test pattern.
+- Display settings for the official Pi touch display: native 720 × 1280
+  portrait; no software rotation in the normal upright mounting. If the final
+  assembly is upside down, rotate `DSI-1` through Raspberry Pi OS desktop
+  display settings so touch mapping follows automatically.
+- The eyes app URL is configurable in `~/.config/devin-bot-kiosk/eyes-url` via
+  `firmware/pi-kiosk/install-devin-bot-kiosk.sh --url ...`.
 
 ### Hardware (`hardware`)
 
@@ -51,6 +58,34 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 - Blue glow PLA preferred; black PLA is the fallback if glow filament doesn't
   read well.
 - Interior mounting for the Pi 3 and display; access for power cable.
+
+#### Electronics-owned mechanical constraints
+
+These constraints coordinate with the 3D-print housing and use Raspberry Pi's
+Touch Display 2 documentation as the electrical authority. Final CAD should use
+the official STEP model plus measurements of Michael's physical unit because
+published dimensions are approximate.
+
+- Display: official Raspberry Pi Touch Display 2, 7-inch portrait; native
+  output is 720 × 1280 px. Approximate documented dimensions are 120 × 189.5 mm
+  outer, 87 × 154.5 mm active area, and 15 mm depth.
+- The Pi 3 mounts directly to the four display rear standoffs with the supplied
+  M2.5 screws. Do not support the Pi by its connectors or solder joints.
+- Keep enough internal depth for the display/Pi stack plus gentle bends in the
+  15-way DSI ribbon and the supplied GPIO power cable. Do not fold, pinch, or
+  sharply strain the DSI ribbon.
+- Only external power leaves the housing: a quality 5 V / 2.5 A-class
+  micro-USB supply feeding the Pi. Provide a rear or bottom cable opening sized
+  for the selected plug, plus internal strain relief so pull force never reaches
+  the Pi connector.
+- Keep the GPIO power cable path clear between the Pi header top-right pins
+  (red 5 V at pin 2 and black ground at pin 6) and display `J1`; no other
+  power wiring is allowed.
+- Passive cooling only in this iteration. Provide lower/rear intake and
+  upper/rear exhaust slots, starting around 500–800 mm² open area per bank,
+  without exposing conductive PCB areas to fingers.
+- Rear service access must allow microSD removal/imaging and cable service;
+  USB/Ethernet do not need exterior openings.
 
 ### QA (`qa`)
 
@@ -76,14 +111,20 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 ## Interfaces between parts
 
-- **web → firmware**: the Pi kiosk only needs a URL and full-screen touch
-  input; the web app must work with touch events and at the display's native
-  resolution with no scrolling or zooming.
+- **web → firmware**: the Pi kiosk only needs an HTTPS URL and full-screen
+  touch input; the web app must work with pointer/touch events and at the
+  display's native 720 × 1280 portrait viewport with no scrolling or zooming.
+  Because Pi 3 is the minimum kiosk platform, prefer CSS transforms/compositing
+  over heavy blur/filter effects or WebGL.
 - **web → hardware**: eye shape, spacing, and the top bar must match the
   housing's openings so the printed face aligns with what's on screen; the web
-  app should expose eye size/offset config if alignment needs tuning.
+  app should expose eye size/offset config if alignment needs tuning. Until the
+  aperture is fixed, keep essential eye pixels inside the documented active
+  area rather than relying on edge-to-edge glass.
 - **firmware → hardware**: housing must fit the Pi 3 + display stack and leave
-  the touchscreen fully exposed and flush to the face plate.
+  the touchscreen fully exposed and flush to the face plate; preserve gentle
+  DSI/GPIO cable service loops, rear/bottom power-cable strain relief, rear
+  service access, and passive intake/exhaust vents listed above.
 
 ## Assets
 
@@ -96,4 +137,8 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 - Vercel first, Pi second: iterate on expressions in the browser before
   touching hardware.
 - Web app on the Pi (not a native/pygame build): one codebase, kiosk browser.
+- Raspberry Pi OS with desktop + labwc autostart, rather than a custom Lite /
+  cage image: Raspberry Pi documents this kiosk path, Pi 3 meets its minimum,
+  and desktop rotation keeps portrait/inverted touch mapping automatic for
+  Michael's physical setup.
 - Blue glow PLA first choice, black PLA fallback.
