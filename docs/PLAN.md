@@ -35,7 +35,9 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 - Full-screen, kiosk-friendly: no chrome, dark background, touch-first
   (pointer events, no hover-only interactions).
 - Deployed on Vercel for fast iteration and testing before hardware work;
-  current production eyes URL: https://devin-bot-one.vercel.app.
+  current production eyes URL for the physical kiosk:
+  https://devin-bot-one.vercel.app/?housing=0 (`housing=0` hides the
+  web-drawn housing because the printed shell supplies the exterior).
 
 ### Firmware / on-device (`firmware`)
 
@@ -116,7 +118,13 @@ published dimensions are approximate.
 ### QA (`qa`)
 
 - Touch/poke interaction testing on the actual Pi 3 display, not just desktop.
-- Expression escalation timing and reset behavior.
+- Hardware acceptance must reproduce the eyes app's touch phases exactly:
+  primary-finger poke on touch down inside the eye pill only in `housing=0`
+  kiosk mode; no extra poke from additional fingers, long-press menus, or held
+  key repeats; 185 ms touched-eye squash; five sub-5-second pokes step curious →
+  happy → suspicious → amber annoyed → red shaking upset; a gap over 5 seconds
+  restarts at curious; upset holds 4.5 seconds then drops to annoyed; 8 seconds
+  idle returns to neutral cyan; eyes blink except while upset.
 - Cold-boot-to-app time and recovery after power loss.
 
 ### Content (`content`)
@@ -138,8 +146,10 @@ published dimensions are approximate.
 ## Interfaces between parts
 
 - **web → firmware**: the Pi kiosk only needs an HTTPS URL and full-screen
-  touch input; the web app must work with pointer/touch events and at the
-  rotated 1280 × 720 landscape viewport with no scrolling or zooming.
+  touch input; the production kiosk URL must include `?housing=0`, and the web
+  app must work with pointer/touch events at the rotated 1280 × 720 landscape
+  viewport with no scrolling or zooming. In that kiosk mode only touches inside
+  the eye pill count; touches on the status slot or elsewhere do nothing.
   Because Pi 3 is the minimum kiosk platform, prefer CSS transforms/compositing
   over heavy blur/filter effects or WebGL.
 - **web → hardware**: eye shape, spacing, and the top bar must match the

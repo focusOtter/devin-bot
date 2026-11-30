@@ -112,7 +112,7 @@ else
 fi
 
 printf '\nManual checks still required:\n'
-printf '  - Touch the screen and confirm the test pattern counter increments, or the eyes react.\n'
+printf '  - Touch the screen and confirm the test pattern counter increments, or run the eyes touch acceptance table in firmware/pi-kiosk/README.md.\n'
 printf '  - Power-cycle the Pi and confirm it returns to the fullscreen app without input.\n'
 printf '  - During a 30-minute soak, watch for under-voltage warnings and high temperature.\n'
 printf '\nResult: %d failure(s), %d warning(s)\n' "$failures" "$warnings"

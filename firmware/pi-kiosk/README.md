@@ -128,7 +128,7 @@ Once the Pi is ready for the production eyes app, run:
 
 ```bash
 cd ~/devin-bot-pi-kiosk   # or the repo path used above
-./install-devin-bot-kiosk.sh --url 'https://devin-bot-one.vercel.app'
+./install-devin-bot-kiosk.sh --url 'https://devin-bot-one.vercel.app/?housing=0'
 sudo reboot
 ```
 
@@ -139,13 +139,32 @@ To return to the local test pattern:
 sudo reboot
 ```
 
-The URL is stored in:
+The `?housing=0` query is required for the physical kiosk: it hides the web-drawn housing (the printed shell supplies that exterior) and restricts poke input to the eye pill. The URL is stored in:
 
 ```text
 ~/.config/devin-bot-kiosk/eyes-url
 ```
 
 Delete that file or rerun with `--test` to use the local test pattern again.
+
+### Touch behavior acceptance on the Pi
+
+The Pi is not responsible for inventing expression behavior; it must faithfully deliver touches to the eyes web app. After switching to the production URL, verify these phases on the actual Touch Display 2:
+
+| Phase | Hardware verification |
+|---|---|
+| Poke input | One finger touching down inside either eye pill changes the expression immediately, before finger release. |
+| Hit area | Touches across the whole eye pill register, including near its edges/corners; touches on the status slot or elsewhere in the black kiosk area do nothing. |
+| Single poke | A second simultaneous finger does not create extra pokes. A long press does not open a menu or create a different action. |
+| Press feedback | The touched eye visibly squashes for about 185 ms on every accepted poke. |
+| Escalation | Five pokes less than 5 s apart step through curious → happy → suspicious → amber annoyed → red shaking upset, one step per poke. |
+| Escalation reset | After a gap longer than 5 s, the next poke returns to curious rather than continuing the prior count. |
+| Cooldown | Red upset holds about 4.5 s after the last poke, drops to amber annoyed, then returns to neutral cyan after 8 s without pokes. |
+| Blinking | Eyes blink in neutral and the non-upset reaction states, but not while red/upset. |
+
+Enter/Space keyboard pokes are part of the web-app spec but are optional for this hardware iteration because the normal kiosk has no keyboard. If Michael attaches one for setup, a single press of either key should poke and held-key repeats should not repeatedly poke.
+
+A failure inside the eye pill usually means display rotation/touch mapping is wrong or the URL is missing `?housing=0`; a wrong expression sequence is a web-app issue, not a Pi kiosk issue.
 
 ## 8. Boot flow and maintenance
 
