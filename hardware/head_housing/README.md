@@ -49,7 +49,7 @@ Slicer estimates from the supplied plates:
 | 01-front-shell-blue | 4 hr 25 min | 207.8 g |
 | 02-blackout-bezel-black | 41 min | 24.3 g |
 | 03-retention-frame-black | 1 hr 25 min | 49.7 g |
-| 04-rear-cover-blue | 1 hr 47 min | 82.1 g |
+| 04-rear-cover-blue | 1 hr 48 min | 82.1 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
 
 ## Assembly order

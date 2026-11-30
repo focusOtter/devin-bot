@@ -258,8 +258,9 @@ def rear_cover():
             part = part.cut(cylinder(6.4, 2.0, sx * boss_x, sy * boss_y, cover_thickness - 1.9))
 
     # Passive vent banks: 10 slots each, about 600 mm² nominal open area per bank.
+    # They sit inboard of the cable-tie slots so the strain-relief anchor stays closed.
     x_positions = [-72, -36, 0, 36, 72]
-    for bank_y in (-50, 50):
+    for bank_y in (-42, 42):
         for row_dy in (-3.8, 3.8):
             for x in x_positions:
                 slot = rounded_prism(
