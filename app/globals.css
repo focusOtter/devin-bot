@@ -150,9 +150,11 @@ body {
 }
 
 .kiosk .status-bar {
-  top: var(--status-top);
-  width: 92%;
-  height: var(--status-height);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform: none;
 }
 
 .kiosk .eye-motion {

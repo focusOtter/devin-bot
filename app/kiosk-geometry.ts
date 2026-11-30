@@ -1,11 +1,10 @@
 export const calibration = {
-  screen: { width: 154.56, height: 86.94, centerX: 0, centerY: 0 },
+  screen: { width: 154.56, height: 86.94 },
   pixels: { width: 1280, height: 720 },
-  eyeAperture: { width: 172, height: 82, radius: 34, centerX: 0, centerY: -6 },
-  statusAperture: { width: 78, height: 10, radius: 4.8, centerX: 0, centerY: 45 },
-  eyeSize: 68,
+  eyeAperture: { width: 150, height: 70, radius: 30, centerX: 0, centerY: -8 },
+  statusAperture: { width: 54, height: 10, radius: 4.8, centerX: 0, centerY: 36 },
+  eyeSize: 59,
   eyeGap: 4,
-  statusInset: 1,
 };
 
 export function projectAperture(aperture: typeof calibration.eyeAperture) {
@@ -13,8 +12,8 @@ export function projectAperture(aperture: typeof calibration.eyeAperture) {
   const xScale = pixels.width / screen.width;
   const yScale = pixels.height / screen.height;
   return {
-    left: pixels.width / 2 + (aperture.centerX - screen.centerX - aperture.width / 2) * xScale,
-    top: pixels.height / 2 + (screen.centerY - aperture.centerY - aperture.height / 2) * yScale,
+    left: pixels.width / 2 + (aperture.centerX - aperture.width / 2) * xScale,
+    top: pixels.height / 2 - (aperture.centerY + aperture.height / 2) * yScale,
     width: aperture.width * xScale,
     height: aperture.height * yScale,
     radiusX: aperture.radius * xScale,
@@ -25,7 +24,7 @@ export function projectAperture(aperture: typeof calibration.eyeAperture) {
 export const eyeOpening = projectAperture(calibration.eyeAperture);
 export const statusOpening = projectAperture(calibration.statusAperture);
 
-const { screen, pixels, eyeSize, eyeGap, statusInset } = calibration;
+const { screen, pixels, eyeSize, eyeGap } = calibration;
 
 export function isKioskPoke(clientX: number, clientY: number, stage: Pick<DOMRect, "left" | "top" | "width" | "height">) {
   const x = (clientX - stage.left) * pixels.width / stage.width;
@@ -52,17 +51,9 @@ function apertureStyle(prefix: string, opening: typeof eyeOpening) {
   };
 }
 
-const slotVisibleTop = Math.max(0, statusOpening.top);
-const slotVisibleBottom = Math.min(pixels.height, statusOpening.top + statusOpening.height);
-const slotVisibleHeight = Math.max(0, slotVisibleBottom - slotVisibleTop);
-const slotCenterY = slotVisibleTop + slotVisibleHeight / 2;
-const statusHeight = Math.max(0, slotVisibleHeight - 2 * statusInset * pixels.height / screen.height);
-
 export const kioskGeometryStyle: Record<`--${string}`, string> = {
   ...apertureStyle("visor", eyeOpening),
   ...apertureStyle("slot", statusOpening),
   "--eye-size": `calc(${xMm(eyeSize)} * var(--unit))`,
   "--eye-gap": `calc(${xMm(eyeGap)} * var(--unit))`,
-  "--status-top": percent(slotCenterY - statusOpening.top, statusOpening.height),
-  "--status-height": percent(statusHeight, statusOpening.height),
 };
