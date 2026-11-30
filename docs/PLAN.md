@@ -57,13 +57,13 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 ### Hardware (`hardware`)
 
-- 3D-printed housing matching the reference: faceted face plate, two eye
-  openings, mounting holes top and bottom.
-- Blue glow PLA preferred; black PLA is the fallback if glow filament doesn't
-  read well.
+- 3D-printed housing matching the reference: faceted blue face plate, recessed
+  black landscape eye aperture, decorative brow-bar shape, and corner caps.
+- Blue glow PLA for the front shell and rear cover; black PLA for the aperture,
+  retention frame, and cosmetic caps.
 - Interior mounting for the Pi 3 and display; access for power cable.
 
-#### Electronics-owned mechanical constraints
+#### Housing fit and electronics-owned mechanical constraints
 
 These constraints coordinate with the 3D-print housing and use Raspberry Pi's
 Touch Display 2 documentation as the electrical authority. Final CAD should use
@@ -78,6 +78,17 @@ published dimensions are approximate.
   mounting pitch in landscape, then verify both against Michael's physical unit
   before the full print because Raspberry Pi marks these dimensions
   reference-only.
+- Current v1 CAD uses a clear display window of 164.56 × 96.94 mm, leaving the
+  full landscape active area reachable with nominal tolerance margin, and a
+  display nominal outline clearance of 0.6 mm. Physical fit must be checked
+  with the test coupon and Michael's actual display before committing to the
+  full print.
+- Display rear enclosure mounting pattern used after landscape rotation:
+  140 × 70.71 mm, four positions, with 3.2 × 7 mm slots because Raspberry Pi
+  marks the product-brief dimensions approximate/reference-only.
+- Pi mounting pattern on the display rear used after landscape rotation:
+  58 × 49 mm, M2.5; Pi board itself is 85 × 56 mm with up to 16 mm component
+  height.
 - The Pi 3 mounts directly to the four display rear standoffs with the supplied
   M2.5 screws. Do not support the Pi by its connectors or solder joints and do
   not create a separate Pi mount. In the final landscape head, viewed from the
@@ -90,15 +101,23 @@ published dimensions are approximate.
   interfaces; Raspberry Pi does not publish screw length or thread depth, so
   use only the supplied screws and measure Michael's physical unit before
   considering any substitute.
+- Shell envelope: 236 × 164 × 60 mm, within the P1S 256 mm build volume.
+- Assembly fastening: four M3 heat-set inserts in front-shell rear bosses,
+  four M3×10 screws passing through the removable rear cover and retention-frame
+  columns. Insert pilots are 4.2 mm diameter × 9 mm deep.
 - Keep enough internal depth for the display/Pi stack plus gentle bends in the
   15-way DSI ribbon and the supplied GPIO power cable. Do not fold, pinch,
   crease, twist, or sharply strain the DSI ribbon. Use a single broad U-loop
   with at least a 10 mm inside bend radius for the DSI ribbon and at least a
   20 mm bend radius for the GPIO power cable, with no tension at connectors.
+  Reserve 12–15 mm of rearward service-loop/air clearance behind the Pi's
+  tallest-component plane, never compressed by the rear cover, and keep both
+  cables clear of screw bosses, shell seams, and vents.
 - Only external power leaves the housing: a quality 5 V / 2.5 A-class
   micro-USB supply feeding the Pi. In final landscape orientation the inlet is
   on the Pi's downward bottom edge, adjacent to HDMI, so route and strain-relieve
-  the cable downward through a bottom/rear opening. Reserve about 25 mm of
+  the cable downward through a bottom/rear opening. The rear power notch is
+  20 × 12 mm with two cable-tie strain-relief slots. Reserve about 25 mm of
   straight plug/boot projection inside the shell plus room for a gentle bend to
   the exit; use a right-angle plug only if Michael's physical fit test shows his
   cable boot is too stiff or long.
@@ -107,11 +126,12 @@ published dimensions are approximate.
   power wiring is allowed.
 - Passive cooling only in this iteration. Provide lower/rear intake and
   upper/rear exhaust slots, starting around 500–800 mm² open area per bank,
-  without exposing conductive PCB areas to fingers. Keep the nominal 60 mm shell
-  depth until Michael measures the assembled stack, reserve the Pi's documented
-  16 mm maximum component height plus up to 8 mm local SoC clearance for a
-  possible low-profile heatsink, and decide heatsink use only after the
-  30-minute kiosk thermal soak.
+  without exposing conductive PCB areas to fingers. Current v1 CAD has passive
+  upper/lower rear banks, each ten 20 × 3 mm slots (about 600 mm² nominal per
+  bank). Keep the nominal 60 mm shell depth until Michael measures the
+  assembled stack, reserve the Pi's documented 16 mm maximum component height
+  plus up to 8 mm local SoC clearance for a possible low-profile heatsink, and
+  decide heatsink use only after the 30-minute kiosk thermal soak.
 - Rear service access must allow microSD removal/imaging and cable service;
   USB/Ethernet and HDMI do not need exterior openings.
 
@@ -160,7 +180,9 @@ published dimensions are approximate.
 - **firmware → hardware**: housing must fit the Pi 3 + display stack and leave
   the touchscreen fully exposed and flush to the face plate; preserve gentle
   DSI/GPIO cable service loops, rear/bottom power-cable strain relief, rear
-  service access, and passive intake/exhaust vents listed above.
+  service access, and passive intake/exhaust vents listed above. Electronics owns
+  confirmation of cable routing, exact Pi orientation, micro-USB plug geometry,
+  heatsink use, and thermal validation against the openings listed above.
 
 ## Assets
 

@@ -1,0 +1,61 @@
+{
+  "printer": "Bambu Lab P1S",
+  "nozzle_diameter_mm": 0.4,
+  "slicer": "Bambu Studio 02.09.02.62",
+  "bed_type": "Textured PEI Plate",
+  "layer_height_mm": 0.2,
+  "wall_loops": 3,
+  "top_shell_layers": 5,
+  "bottom_shell_layers": 4,
+  "sparse_infill_density_percent": 20,
+  "sparse_infill_pattern": "grid",
+  "supports": "none",
+  "brim": {
+    "type": "outer_only",
+    "width_mm": 5,
+    "object_gap_mm": 0.1
+  },
+  "filaments": {
+    "blue_glow_pla": {
+      "type": "PLA",
+      "color": "blue glow",
+      "nozzle_temperature_c": 220,
+      "bed_temperature_c": 55,
+      "note": "Generic PLA slicing baseline; use the filament manufacturer's temperature if it differs. Glow PLA is abrasive, so a hardened-steel nozzle is recommended."
+    },
+    "black_pla": {
+      "type": "PLA",
+      "color": "black",
+      "nozzle_temperature_c": 220,
+      "bed_temperature_c": 55,
+      "note": "Generic PLA slicing baseline; use the filament manufacturer's temperature if it differs."
+    }
+  },
+  "orientations": {
+    "01-front-shell-blue": "as modeled, exterior face down; no supports intended",
+    "02-blackout-bezel-black": "flat, either face down; no supports",
+    "03-retention-frame-black": "flat with structural columns upward; no supports",
+    "04-rear-cover-blue": "flipped from assembly so exterior rear face is down; no supports",
+    "05-screw-cap-black-x4": "flat; no supports",
+    "00-test-fit-coupon-black": "flat; no supports"
+  },
+  "assembly_clearance": {
+    "display_nominal_clearance_mm": 0.6,
+    "display_mount_slot_mm": [
+      3.2,
+      7.0
+    ],
+    "m3_insert_hole_diameter_mm": 4.2,
+    "m3_clearance_hole_diameter_mm": 3.4,
+    "shell_fastening": "4x M3x10 screws through rear cover and retention-frame columns into M3 heat-set inserts",
+    "landscape_display_mount_pitch_mm": [
+      140.0,
+      70.71
+    ],
+    "landscape_pi_mount_pitch_mm": [
+      58.0,
+      49.0
+    ]
+  },
+  "orientation_note": "Landscape housing matching Michael wide reference; Touch Display 2 rotated landscape."
+}
