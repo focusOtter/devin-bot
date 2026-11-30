@@ -34,7 +34,8 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
   neutral after no input for a while.
 - Full-screen, kiosk-friendly: no chrome, dark background, touch-first
   (pointer events, no hover-only interactions).
-- Deployed on Vercel for fast iteration and testing before hardware work.
+- Deployed on Vercel for fast iteration and testing before hardware work;
+  current production eyes URL: https://devin-bot-one.vercel.app.
 
 ### Firmware / on-device (`firmware`)
 

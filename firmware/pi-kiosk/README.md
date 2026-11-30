@@ -123,11 +123,11 @@ If the screen is upside down after final mechanical assembly, correct it in **Pr
 
 ## 7. Switch to the real eyes app URL
 
-Once Product Engineering sends the live URL, run:
+Once the Pi is ready for the production eyes app, run:
 
 ```bash
 cd ~/devin-bot-pi-kiosk   # or the repo path used above
-./install-devin-bot-kiosk.sh --url 'https://REPLACE-WITH-LIVE-EYES-URL'
+./install-devin-bot-kiosk.sh --url 'https://devin-bot-one.vercel.app'
 sudo reboot
 ```
 
