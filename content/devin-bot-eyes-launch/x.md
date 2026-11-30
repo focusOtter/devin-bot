@@ -40,4 +40,6 @@ There is no microphone in version one. There is no sound. Touch is the whole int
 
 Credit to @devindevelopers and @cognition: Devin helped me build the web app behind the face.
 
+Try the browser face: https://devin-bot-one.vercel.app
+
 Code and build notes are landing here: https://github.com/focusOtter/devin-bot
