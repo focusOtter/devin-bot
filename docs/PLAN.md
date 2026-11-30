@@ -46,11 +46,41 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 ### Hardware (`hardware`)
 
-- 3D-printed housing matching the reference: faceted face plate, two eye
-  openings, mounting holes top and bottom.
-- Blue glow PLA preferred; black PLA is the fallback if glow filament doesn't
-  read well.
+- 3D-printed housing matching the reference: faceted blue face plate, recessed
+  black landscape eye aperture, decorative brow-bar shape, and corner caps.
+- Blue glow PLA for the front shell and rear cover; black PLA for the aperture,
+  retention frame, and cosmetic caps.
 - Interior mounting for the Pi 3 and display; access for power cable.
+
+Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
+
+- Touch Display 2 official dimensions used in landscape: 189.32 × 120.24 × 14.92 mm
+  outer, 154.56 × 86.94 mm active area, rear frame about 168.55 × 99.71 mm.
+- Clear display window: 164.56 × 96.94 mm, leaving the full landscape active area
+  reachable with nominal tolerance margin.
+- Display nominal outline clearance: 0.6 mm; physical fit must be checked with
+  the test coupon and Michael's actual display before committing to the full print.
+- Display rear enclosure mounting pattern used after landscape rotation: 140 × 70.71 mm,
+  four positions, with 3.2 × 7 mm slots because Raspberry Pi marks the product-brief
+  dimensions approximate/reference-only.
+- Pi mounting pattern on the display rear used after landscape rotation: 58 × 49 mm,
+  M2.5; Pi board itself is 85 × 56 mm with up to 16 mm component height.
+- Shell envelope: 236 × 164 × 60 mm, within the P1S 256 mm build volume.
+- Assembly fastening: four M3 heat-set inserts in front-shell rear bosses,
+  four M3×10 screws passing through the removable rear cover and retention-frame columns. Insert pilots are 4.2 mm diameter × 9 mm deep.
+- Cable constraint left for Electronics: rear power notch is 20 × 12 mm with
+  two cable-tie strain-relief slots; confirm the chosen micro-USB cable boot,
+  whether a right-angle plug is needed, and which rear/side edge the cable exits
+  in the final landscape Pi rotation.
+- Mounting constraint left for Electronics: confirm the actual display standoff
+  height, thread, screw length, DSI/HDMI/power connector positions after rotation,
+  and safe ribbon bend radius/service-loop depth.
+- Cable constraint left for Electronics: internal volume is open behind the
+  retention frame for gentle DSI ribbon and GPIO-power service loops; confirm
+  final loop shape and keep both clear of screw bosses and seams.
+- Vent constraint left for Electronics: passive upper/lower rear banks, each
+  ten 20 × 3 mm slots (about 600 mm² nominal per bank); confirm whether a
+  heatsink or measured thermal test changes placement.
 
 ### QA (`qa`)
 
@@ -83,7 +113,9 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
   housing's openings so the printed face aligns with what's on screen; the web
   app should expose eye size/offset config if alignment needs tuning.
 - **firmware → hardware**: housing must fit the Pi 3 + display stack and leave
-  the touchscreen fully exposed and flush to the face plate.
+  the touchscreen fully exposed and flush to the face plate. Electronics owns
+  confirmation of cable routing, exact Pi orientation, micro-USB plug geometry,
+  heatsink use, and thermal validation against the openings listed above.
 
 ## Assets
 
