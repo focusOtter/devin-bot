@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useSyncExternalStore } from "react";
 import { faceReducer, neutralFace, RESET_AFTER_MS, UPSET_HOLD_MS } from "./expression";
+import { Faceplate } from "./faceplate";
+import { showsHousing } from "./housing";
+
+function subscribeToLocation(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
 
 function squashPressedEye(target: EventTarget) {
   if (!(target instanceof Element) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -18,6 +25,11 @@ function squashPressedEye(target: EventTarget) {
 
 export function Eyes() {
   const [face, dispatch] = useReducer(faceReducer, neutralFace);
+  const housing = useSyncExternalStore(
+    subscribeToLocation,
+    () => showsHousing(window.location.search),
+    () => true,
+  );
 
   function poke() {
     dispatch({ type: "poke", now: performance.now() });
@@ -55,12 +67,17 @@ export function Eyes() {
         if (event.detail === 0) poke();
       }}
     >
-      <span className="face" aria-hidden="true">
-        <span className="status-bar" />
-        <span className="eye-motion">
-          <span className="eye-pair">
-            <span className="eye-press"><span className="eye eye-left" /></span>
-            <span className="eye-press"><span className="eye eye-right" /></span>
+      <span className="stage" aria-hidden="true">
+        {housing && <Faceplate />}
+        <span className="face">
+          <span className="status-bar" />
+          <span className="visor">
+            <span className="eye-motion">
+              <span className="eye-pair">
+                <span className="eye-press"><span className="eye eye-left" /></span>
+                <span className="eye-press"><span className="eye eye-right" /></span>
+              </span>
+            </span>
           </span>
         </span>
       </span>
