@@ -48,9 +48,10 @@ bezel_thickness = 2.4
 bezel_window_width = active_width + 4.0
 bezel_window_height = active_height + 4.0
 bezel_window_radius = 14.0
-frame_width = 136.0
-frame_height = 196.0
+frame_width = 150.0
+frame_height = 192.0
 frame_thickness = 5.0
+assembly_frame_z = 28.0
 frame_pi_window_width = 60.0
 frame_pi_window_height = 92.0
 cover_width = housing_width - 2 * housing_wall - 1.2
@@ -162,7 +163,7 @@ def front_shell():
     rail_x = display_width / 2 + 4.0
     for sx in (-1, 1):
         rib = cq.Workplane("XY").center(sx * rail_x, 0).box(2.5, display_height + 4, 8)
-        rib = rib.translate((0, 0, front_thickness + bezel_thickness + 4))
+        rib = rib.translate((0, 0, front_thickness + 4))
         part = part.union(rib)
 
     return part
@@ -188,8 +189,10 @@ def blackout_bezel():
 
 
 def retention_frame():
-    # Lattice retention frame: four mounting pads tied together by ribs. The open
-    # center clears the portrait-mounted Pi, DSI service loop, and GPIO power leads.
+    # Lattice retention frame: the display screws to the inner lattice, while four
+    # tall corner columns clamp to the front-shell insert bosses through the rear
+    # cover. The open center clears the portrait-mounted Pi, DSI service loop,
+    # and GPIO power leads.
     part = None
 
     def add(feature):
@@ -203,18 +206,29 @@ def retention_frame():
             y = sy * enclosure_mount_pitch_y / 2
             add(rounded_prism(19, 19, 4, frame_thickness, x=x, y=y))
 
-    # Rectangular lattice tying the pads together.
+    # Rectangular inner lattice tying the display pads together.
     for sx in (-1, 1):
-        add(rounded_prism(10, enclosure_mount_pitch_y + 18, 3, frame_thickness, x=sx * enclosure_mount_pitch_x / 2, y=0))
+        add(rounded_prism(10, frame_height - 16, 3, frame_thickness, x=sx * enclosure_mount_pitch_x / 2, y=0))
     for sy in (-1, 1):
-        add(rounded_prism(enclosure_mount_pitch_x + 18, 10, 3, frame_thickness, x=0, y=sy * enclosure_mount_pitch_y / 2))
+        add(rounded_prism(frame_width - 16, 8, 3, frame_thickness, x=0, y=sy * enclosure_mount_pitch_y / 2))
 
-    # Perimeter side rails register against the display rear metal frame without
-    # closing off airflow or cable routing.
+    # Perimeter rails tie the inner lattice to the four structural corner columns.
     for sx in (-1, 1):
         add(rounded_prism(8, frame_height - 16, 3, frame_thickness, x=sx * (frame_width / 2 - 5), y=0))
     for sy in (-1, 1):
         add(rounded_prism(frame_width - 18, 8, 3, frame_thickness, x=0, y=sy * (frame_height / 2 - 5)))
+
+    # Columns reach the rear ends of the front-shell insert bosses. M3x35 screws
+    # pass through the rear cover and these columns, then thread into the inserts,
+    # positively clamping the display/frame stack to the shell.
+    column_height = housing_depth - cover_thickness - assembly_frame_z
+    column_positions = [(sx * 68.0, sy * 88.0) for sx in (-1, 1) for sy in (-1, 1)]
+    for x, y in column_positions:
+        add(cylinder(boss_diameter, column_height, x=x, y=y))
+
+    # Clearance holes through the structural columns.
+    for x, y in column_positions:
+        part = part.cut(cylinder(screw_clearance_diameter, column_height + 0.4, x=x, y=y, z=-0.2))
 
     # Slotted M2.5 clearance holes absorb the approximate/tolerance nature of
     # the product-brief mounting dimensions.
@@ -226,7 +240,7 @@ def retention_frame():
     return part
 
 def rear_cover():
-    cut = corner_cut * 0.65
+    cut = corner_cut * 0.72
     part = faceted_prism(cover_width, cover_height, cut, cover_thickness)
 
     # Rear-accessible M3 clearance holes aligned to the front-shell insert bosses.
@@ -305,7 +319,7 @@ def main():
     parts = {
         "01-front-shell-blue": front_shell(),
         "02-blackout-bezel-black": blackout_bezel().translate((0, 0, front_thickness)),
-        "03-retention-frame-black": retention_frame().translate((0, 0, 28.0)),
+        "03-retention-frame-black": retention_frame().translate((0, 0, assembly_frame_z)),
         "04-rear-cover-blue": rear_cover().translate((0, 0, housing_depth - cover_thickness)),
         "05-screw-cap-black-x4": screw_cap(),
         "00-test-fit-coupon-black": test_fit_coupon(),

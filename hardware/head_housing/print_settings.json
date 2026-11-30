@@ -34,15 +34,19 @@
   "orientations": {
     "01-front-shell-blue": "as modeled, exterior face down; no supports intended",
     "02-blackout-bezel-black": "flat, either face down; no supports",
-    "03-retention-frame-black": "flat; no supports",
+    "03-retention-frame-black": "flat with structural columns upward; no supports",
     "04-rear-cover-blue": "flipped from assembly so exterior rear face is down; no supports",
     "05-screw-cap-black-x4": "flat; no supports",
     "00-test-fit-coupon-black": "flat; no supports"
   },
   "assembly_clearance": {
     "display_nominal_clearance_mm": 0.6,
-    "display_mount_slot_mm": [3.2, 7.0],
+    "display_mount_slot_mm": [
+      3.2,
+      7.0
+    ],
     "m3_insert_hole_diameter_mm": 4.2,
-    "m3_clearance_hole_diameter_mm": 3.4
+    "m3_clearance_hole_diameter_mm": 3.4,
+    "shell_fastening": "4x M3x35 screws through rear cover and retention-frame columns into M3 heat-set inserts"
   }
 }

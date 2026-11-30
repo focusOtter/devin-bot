@@ -21,7 +21,7 @@ glowing brow-bar shape, and four cosmetic corner caps.
 - Raspberry Pi Touch Display 2, 7-inch portrait.
 - Raspberry Pi 3 Model B/B+, mounted to the display as Raspberry Pi documents.
 - 4× M3 heat-set inserts for the rear-cover bosses.
-- 4× M3×10 mm rear-cover screws.
+- 4× M3×35 mm rear-cover/retention-frame screws.
 - Display/Pi mounting uses the display kit's supplied M2.5 screws.
 - Thin cable tie or hook-and-loop strap for power-cable strain relief.
 
@@ -44,10 +44,10 @@ Slicer estimates from the supplied plates:
 | Plate | Time | Filament |
 |---|---:|---:|
 | 00-test-fit-coupon-black | 23 min | 11.4 g |
-| 01-front-shell-blue | 4 hr 45 min | 232.4 g |
+| 01-front-shell-blue | 4 hr 43 min | 232.4 g |
 | 02-blackout-bezel-black | 33 min | 16.3 g |
-| 03-retention-frame-black | 1 hr 5 min | 38.9 g |
-| 04-rear-cover-blue | 1 hr 47 min | 81.3 g |
+| 03-retention-frame-black | 1 hr 32 min | 49.5 g |
+| 04-rear-cover-blue | 1 hr 47 min | 81.0 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
 
 ## Assembly order
@@ -66,8 +66,9 @@ Slicer estimates from the supplied plates:
    screw bosses and shell seams.
 7. Strain-relieve the incoming micro-USB power cable through the rear notch and
    cable-tie slots before closing the cover.
-8. Install the rear cover with four M3×10 screws. Press the four black caps into
-   the front recesses if desired.
+8. Install the rear cover with four M3×35 screws; each screw passes through the
+   cover and a retention-frame column before threading into a front-shell insert.
+   Press the four black caps into the front recesses if desired.
 
 ## Fit constraints for Electronics to confirm
 

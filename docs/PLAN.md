@@ -67,7 +67,7 @@ Current housing fit constraints (v1 CAD in `hardware/head_housing/`):
   orientation; Pi board itself is 85 × 56 mm with up to 16 mm component height.
 - Shell envelope: 168 × 224 × 60 mm, within the P1S 256 mm build volume.
 - Assembly fastening: four M3 heat-set inserts in front-shell rear bosses,
-  four M3×10 screws through the removable rear cover.
+  four M3×35 screws passing through the removable rear cover and retention-frame columns.
 - Cable constraint left for Electronics: rear power notch is 20 × 12 mm with
   two cable-tie strain-relief slots; confirm the chosen micro-USB cable boot and
   whether a right-angle plug is needed.
