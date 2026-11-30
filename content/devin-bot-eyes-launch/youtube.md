@@ -4,22 +4,24 @@ piece: Launch video title and description
 status: draft
 publish: false
 approval_required: Michael Liendo
-media: 21-second portrait screen recording or Video Producer's final cut.
-assumption: The browser prototype is current. The Raspberry Pi and printed housing are still upcoming.
+launch_state: Written for the physical-bot launch cut in PR #8. The 21-second prototype recording is fallback or prototype context, not the hero asset.
+verification_gate: Before posting, confirm the assembled Pi 3, touchscreen, and printed head are what the final video shows.
+media: Video Producer's final horizontal launch video.
 sources:
   - https://devin-bot-one.vercel.app
   - https://github.com/focusOtter/devin-bot/pull/4
+  - https://github.com/focusOtter/devin-bot/pull/8
   - https://github.com/focusOtter/devin-bot/blob/main/docs/PLAN.md
 ---
 
 ## Title
 
-My Blue Devin Bot Gets Upset When You Poke It
+Do Not Poke the Blue Devin Bot
 
 ## Description
 
-I’m building a physical blue Devin bot. This is the first working piece: a browser prototype with glowing eyes that react when you poke them. I kept the interaction small on purpose: no microphone, no speaker, just a face that gets upset when you keep poking it. Next up are the Raspberry Pi 3 touchscreen build and the 3D printed head.
+I built a physical blue Devin bot with a touchscreen face. I kept version one simple: no microphone, no sound, just touch. The face is a small web app running on a Raspberry Pi 3 inside a 3D printed head. Poke it once and it gets curious; keep poking and the eyes turn red.
 
-Try the prototype: https://devin-bot-one.vercel.app
+Try the browser prototype: https://devin-bot-one.vercel.app
 Code and build notes: https://github.com/focusOtter/devin-bot
 More from me: https://focusotter.com

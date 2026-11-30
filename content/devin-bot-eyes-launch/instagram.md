@@ -4,23 +4,27 @@ piece: Launch caption
 status: draft
 publish: false
 approval_required: Michael Liendo
-media: 21-second portrait screen recording or Video Producer's final cut.
-assumption: The browser prototype is current. The Raspberry Pi and printed housing are still upcoming.
+launch_state: Written for the physical-bot launch cut in PR #8. The 21-second prototype recording is fallback or prototype context, not the hero asset.
+verification_gate: Before posting, confirm the assembled Pi 3, touchscreen, and printed head are what the final video shows.
+media: Video Producer's final vertical cutdown or the 21-second prototype recording if the launch uses prototype context.
 sources:
   - https://devin-bot-one.vercel.app
   - https://github.com/focusOtter/devin-bot/pull/4
+  - https://github.com/focusOtter/devin-bot/pull/8
   - https://github.com/focusOtter/devin-bot/blob/main/docs/PLAN.md
 ---
 
 ## Caption
 
-I’m building a physical blue Devin bot. Of course it needed eyes you can poke.
+Do not poke the blue robot.
 
-The first piece is working in the browser. Two glowing eyes. One little status bar. Poke it once and it gets curious. Keep poking and it goes from happy to suspicious to annoyed. Then it turns red.
+It gets curious. Then happy. Then suspicious. Then annoyed. Keep going and the eyes turn red.
 
-No mic. No speaker. Just a tiny face with boundaries.
+I built a physical Devin bot with a touchscreen face. Version one has no mic and no sound. Touch is the whole interface.
 
-Next up is the Raspberry Pi 3 touchscreen and the 3D printed head. Then we find out if poking it in real life feels as wrong as it sounds.
+The face runs on a Raspberry Pi 3 behind a 7-inch touchscreen inside a 3D printed head. The best part is how little it takes to make a personality. Two rounded-square eyes. One status bar. A small state machine deciding when the bot has had enough.
+
+Next job: more expressions. What should it learn next?
 
 Happy Coding 🦦
 

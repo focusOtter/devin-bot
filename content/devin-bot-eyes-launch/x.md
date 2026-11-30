@@ -4,36 +4,40 @@ piece: Launch thread
 status: draft
 publish: false
 approval_required: Michael Liendo
-media: Post 1 uses the 21-second portrait screen recording or Video Producer's final cut; posts 2-4 are text-only.
-assumption: The browser prototype is current. The Raspberry Pi and printed housing are still upcoming.
+launch_state: Written for the physical-bot launch cut in PR #8. The 21-second prototype recording is fallback or prototype context, not the hero asset.
+verification_gate: Before posting, confirm the assembled Pi 3, touchscreen, and printed head are what the final video shows.
+media: Post 1 uses Video Producer's final launch video or cutdown; posts 2-4 are text-only.
 sources:
   - https://devin-bot-one.vercel.app
   - https://github.com/focusOtter/devin-bot/pull/4
+  - https://github.com/focusOtter/devin-bot/pull/8
   - https://github.com/focusOtter/devin-bot/blob/main/docs/PLAN.md
 ---
 
 ## Post 1/4
 
-I’m building a physical blue Devin bot.
+Do not poke the blue robot.
 
-@devindevelopers helped me put the first piece in the browser: glowing eyes you can poke. One poke makes it curious. Keep going and it turns red.
+It gets curious. Then happy. Then suspicious. Then annoyed. Keep going and the eyes turn red.
 
-Poke it: https://devin-bot-one.vercel.app
+I built a physical Devin bot with a touchscreen face. This is version one.
+
+What expression should it learn next?
 
 ## Post 2/4
 
-The face is simple on purpose.
+The face is a small Next.js web app.
 
-Two glowing rounded-square eyes. One status bar. No microphone. No speaker. Pokes move it from curious to happy to suspicious to annoyed. Keep going and it turns red.
+A state machine tracks pokes inside a five-second window. Stop touching it and the face cools down: red to amber after 4.5 seconds, then neutral after 8 seconds idle.
 
 ## Post 3/4
 
-The prototype is a small Next.js app running on Vercel.
+The hardware is simple: a Raspberry Pi 3, the official 7-inch touchscreen, and a 3D printed head.
 
-For the Pi 3, the rendering avoids per-dot DOM nodes and keeps motion to transforms and opacity. It still needs real hardware testing.
+There is no microphone in version one. There is no sound. Touch is the whole interface.
 
 ## Post 4/4
 
-Next up is the hardware: Raspberry Pi 3, the official 7-inch touchscreen, and a 3D printed head in blue glow PLA.
+Credit to @devindevelopers and @cognition: Devin helped me build the web app behind the face.
 
-Code and build notes: https://github.com/focusOtter/devin-bot
+Code and build notes are landing here: https://github.com/focusOtter/devin-bot
