@@ -1,8 +1,8 @@
 # Devin bot head housing
 
-Parametric CadQuery housing for a Raspberry Pi Touch Display 2 (7-inch portrait)
+Parametric CadQuery housing for a Raspberry Pi Touch Display 2 (7-inch landscape)
 with a Raspberry Pi 3 mounted behind it. The design follows Michael's blue-bot
-reference as a portrait object: faceted blue shell, recessed black mask,
+reference as a wide landscape object: faceted blue shell, recessed black mask,
 glowing brow-bar shape, and four cosmetic corner caps.
 
 ## Files
@@ -18,11 +18,13 @@ glowing brow-bar shape, and four cosmetic corner caps.
 
 ## Hardware intended by the CAD
 
-- Raspberry Pi Touch Display 2, 7-inch portrait.
+- Raspberry Pi Touch Display 2, 7-inch landscape.
 - Raspberry Pi 3 Model B/B+, mounted to the display as Raspberry Pi documents.
-- 4× M3 heat-set inserts for the rear-cover bosses.
-- 4× M3×35 mm rear-cover/retention-frame screws.
-- Display/Pi mounting uses the display kit's supplied M2.5 screws.
+- 4× M3 heat-set inserts for the rear-cover bosses, sized for the 4.2 mm
+  diameter × 9 mm deep printed pilots.
+- 4× M3×10 mm rear-cover/retention-frame screws.
+- Display/Pi mounting uses the display kit's supplied M2.5 screws/standoffs;
+  do not buy substitutes until Electronics confirms standoff height and screw length.
 - Thin cable tie or hook-and-loop strap for power-cable strain relief.
 
 ## Print order
@@ -43,11 +45,11 @@ Slicer estimates from the supplied plates:
 
 | Plate | Time | Filament |
 |---|---:|---:|
-| 00-test-fit-coupon-black | 23 min | 11.4 g |
-| 01-front-shell-blue | 4 hr 43 min | 232.4 g |
-| 02-blackout-bezel-black | 33 min | 16.3 g |
-| 03-retention-frame-black | 1 hr 29 min | 52.1 g |
-| 04-rear-cover-blue | 1 hr 47 min | 81.0 g |
+| 00-test-fit-coupon-black | 34 min | 20.8 g |
+| 01-front-shell-blue | 4 hr 25 min | 207.8 g |
+| 02-blackout-bezel-black | 45 min | 27.8 g |
+| 03-retention-frame-black | 1 hr 25 min | 49.7 g |
+| 04-rear-cover-blue | 1 hr 47 min | 82.1 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
 
 ## Assembly order
@@ -66,15 +68,18 @@ Slicer estimates from the supplied plates:
    screw bosses and shell seams.
 7. Strain-relieve the incoming micro-USB power cable through the rear notch and
    cable-tie slots before closing the cover.
-8. Install the rear cover with four M3×35 screws; each screw passes through the
+8. Install the rear cover with four M3×10 screws; each screw passes through the
    cover and a retention-frame column before threading into a front-shell insert.
    Press the four black caps into the front recesses if desired.
 
 ## Fit constraints for Electronics to confirm
 
-- Exact Pi variant (3B or 3B+) and its final orientation on the display rear.
+- Exact Pi variant (3B or 3B+) and its final rotation/port edge on the display rear.
 - Whether the display rear enclosure mounting positions measure the documented
-  nominal 70.71 × 140 mm pitch on the physical unit.
+  nominal landscape 140 × 70.71 mm pitch on the physical unit.
+- Actual display standoff height, thread, and screw length; the CAD currently
+  assumes about 5.7 mm from display rear to the retention-frame front face.
+- DSI/HDMI/power connector positions in landscape and safe ribbon bend radius.
 - Whether the micro-USB plug/cable boot fits the 20 × 12 mm rear notch; use a
   right-angle cable internally if the straight plug is too deep.
 - Final DSI ribbon and GPIO power cable service-loop shapes.

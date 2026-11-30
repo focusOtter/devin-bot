@@ -15,11 +15,11 @@ def cad_to_mesh(shape):
 def eye_mesh(x):
     shape = (
         cq.Workplane('XY')
-        .center(x, 28)
-        .rect(31, 43)
+        .center(x, -2.6)
+        .rect(28, 28)
         .extrude(0.8)
         .edges('|Z')
-        .fillet(12)
+        .fillet(11)
         .translate((0, 0, 7.55))
     )
     return cad_to_mesh(shape)
@@ -28,11 +28,11 @@ def eye_mesh(x):
 def brow_mesh():
     shape = (
         cq.Workplane('XY')
-        .center(0, 99.5)
-        .rect(52, 7)
+        .center(0, 24.5)
+        .rect(36.3, 5.5)
         .extrude(0.35)
         .edges('|Z')
-        .fillet(3.2)
+        .fillet(2.4)
         .translate((0, 0, -0.05))
     )
     return cad_to_mesh(shape)
@@ -50,17 +50,17 @@ def add_scene(plotter, include_internal_reference=True):
         plotter.add_mesh(mesh, color=color, smooth_shading=False, ambient=0.32, diffuse=0.72, specular=0.18, specular_power=30)
 
     cap = pv.Cylinder(center=(0, 0, 0.75), direction=(0, 0, 1), radius=4.35, height=1.5, resolution=48)
-    for x in (-67, 67):
-        for y in (-95, 95):
+    for x in (-68, 68):
+        for y in (-66, 66):
             c = cap.copy()
             c.translate((x, y, 0.05), inplace=True)
             plotter.add_mesh(c, color='#050508', smooth_shading=False)
 
     if include_internal_reference:
         # Reference-only display backlight/black background, placed just behind the bezel window.
-        glass = pv.Cube(center=(0, 0, 9.0), x_length=120.24, y_length=189.32, z_length=0.7)
+        glass = pv.Cube(center=(0, 0, 9.0), x_length=189.32, y_length=120.24, z_length=0.7)
         plotter.add_mesh(glass, color='#020207', smooth_shading=False, ambient=0.5)
-        for x in (-21, 21):
+        for x in (-15.2, 15.2):
             plotter.add_mesh(eye_mesh(x), color='#55eaff', smooth_shading=False, ambient=0.9, diffuse=0.35)
         plotter.add_mesh(brow_mesh(), color='#8befff', smooth_shading=False, ambient=0.8)
 
@@ -80,7 +80,7 @@ def render(name, camera, zoom=1.0):
 
 
 # Exterior front is at z=0; positive z is inside/backwards.
-render('assembled-front.png', [(0, -4, -430), (0, 0, 24), (0, 1, 0)], 1.0)
-render('assembled-three-quarter.png', [(285, -205, -330), (0, 0, 25), (0, 1, 0)], 1.0)
-render('assembled-rear.png', [(245, -165, 340), (0, 0, 30), (0, 1, 0)], 1.0)
+render('assembled-front.png', [(0, -4, -430), (0, 0, 24), (0, 1, 0)], 0.86)
+render('assembled-three-quarter.png', [(315, -205, -330), (0, 0, 25), (0, 1, 0)], 0.9)
+render('assembled-rear.png', [(285, -165, 340), (0, 0, 30), (0, 1, 0)], 0.9)
 print('rendered')

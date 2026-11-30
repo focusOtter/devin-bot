@@ -5,10 +5,10 @@ Y vertical, Z backwards from the exterior front surface. The front shell is
 modeled in its print orientation (exterior face at Z=0).
 
 Official source dimensions verified 2026-11-30:
-- Raspberry Pi Touch Display 2 7-inch portrait product brief
-  RP-010429-MM-3: unit 120.2 x 189.3 mm, active area 86.9 x 154.6 mm,
-  depth 14.92 mm, rear frame 99.71 x 168.55 mm, enclosure mounting pitch
-  70.71 x 140 mm, Pi mounting pitch 49 x 58 mm.
+- Raspberry Pi Touch Display 2 7-inch product brief RP-010429-MM-3,
+  rotated landscape for this housing: unit 189.32 x 120.24 mm, active area
+  154.56 x 86.94 mm, depth 14.92 mm, rear frame 168.55 x 99.71 mm,
+  enclosure mounting pitch 140 x 70.71 mm, Pi mounting pitch 58 x 49 mm.
 - Raspberry Pi 3 Model B mechanical drawing RP-008335-DS-1: board 85 x 56 mm,
   holes 4 x M2.5 on 58 x 49 mm pitch, maximum z-height 16 mm.
 """
@@ -16,40 +16,40 @@ from pathlib import Path
 import cadquery as cq
 
 # Official dimensions / reference constraints
-display_width = 120.24
-display_height = 189.32
+display_width = 189.32
+display_height = 120.24
 display_depth = 14.92
-active_width = 86.94
-active_height = 154.56
-rear_frame_width = 99.71
-rear_frame_height = 168.55
-enclosure_mount_pitch_x = 70.71
-enclosure_mount_pitch_y = 140.0
-pi_mount_pitch_x = 49.0
-pi_mount_pitch_y = 58.0
+active_width = 154.56
+active_height = 86.94
+rear_frame_width = 168.55
+rear_frame_height = 99.71
+enclosure_mount_pitch_x = 140.0
+enclosure_mount_pitch_y = 70.71
+pi_mount_pitch_x = 58.0
+pi_mount_pitch_y = 49.0
 pi_board_width = 85.0
 pi_board_height = 56.0
 pi_max_component_height = 16.0
 
 # Housing parameters
-housing_width = 168.0
-housing_height = 224.0
+housing_width = 236.0
+housing_height = 164.0
 housing_depth = 60.0
 housing_wall = 5.5
 front_thickness = 5.0
-corner_cut = 24.0
+corner_cut = 32.0
 display_clearance = 0.6
-front_aperture_width = 112.0
-front_aperture_height = 176.0
-front_aperture_radius = 22.0
-bezel_width = 116.0
-bezel_height = 180.0
+front_aperture_width = 184.0
+front_aperture_height = 104.0
+front_aperture_radius = 24.0
+bezel_width = 192.0
+bezel_height = 136.0
 bezel_thickness = 2.4
 bezel_window_width = active_width + 4.0
 bezel_window_height = active_height + 4.0
 bezel_window_radius = 14.0
-frame_width = 150.0
-frame_height = 192.0
+frame_width = 186.0
+frame_height = 140.0
 frame_thickness = 5.0
 assembly_frame_z = 28.0
 frame_pi_window_width = 60.0
@@ -62,6 +62,10 @@ insert_hole_diameter = 4.2
 insert_hole_depth = 9.0
 screw_clearance_diameter = 3.4
 boss_diameter = 10.0
+boss_x = 86.0
+boss_y = 67.0
+front_cap_x = 68.0
+front_cap_y = 66.0
 vent_slot_width = 20.0
 vent_slot_height = 3.0
 power_slot_width = 20.0
@@ -129,28 +133,28 @@ def front_shell():
     )
     part = outer.cut(inner)
 
-    # Large mask opening: black bezel is visible through this blue frame.
+    # Large mask opening: black bezel is visible through this blue frame. The
+    # upper central lobe echoes the reference faceplate's brow recess while the
+    # main rounded rectangle keeps the complete active display area reachable.
     aperture = rounded_prism(
         front_aperture_width,
         front_aperture_height,
         front_aperture_radius,
         front_thickness + 0.4,
         z=-0.2,
+        y=-4,
     )
-    part = part.cut(aperture)
-
-    # Recessed decorative brow bar, echoing the reference without powered LEDs.
-    brow = rounded_prism(54, 9, 4.2, 1.3, z=-0.1, y=99.5)
-    part = part.cut(brow)
+    brow_lobe = rounded_prism(84, 30, 14, front_thickness + 0.4, z=-0.2, y=48)
+    part = part.cut(aperture.union(brow_lobe))
 
     # Front fastener/cap recesses. Caps are cosmetic; actual shell screws are rear-accessible.
-    screw_xy = [(sx * 67.0, sy * 95.0) for sx in (-1, 1) for sy in (-1, 1)]
+    screw_xy = [(sx * front_cap_x, sy * front_cap_y) for sx in (-1, 1) for sy in (-1, 1)]
     for x, y in screw_xy:
         part = part.cut(cylinder(9.0, 1.8, x, y, -0.1))
         part = part.cut(cylinder(3.6, front_thickness + 0.3, x, y, -0.2))
 
-    # Four rear-cover insert bosses, anchored into the perimeter walls.
-    boss_positions = [(sx * 68.0, sy * 88.0) for sx in (-1, 1) for sy in (-1, 1)]
+    # Four rear-cover insert bosses, anchored into the front-shell floor.
+    boss_positions = [(sx * boss_x, sy * boss_y) for sx in (-1, 1) for sy in (-1, 1)]
     boss_top = housing_depth - cover_thickness
     for x, y in boss_positions:
         boss = cylinder(boss_diameter, boss_top - front_thickness, x, y, front_thickness)
@@ -180,18 +184,18 @@ def blackout_bezel():
     )
     part = outer.cut(window)
 
-    # Four small rear centering nibs keep the bezel from drifting before the display is installed.
+    # Corner clearances keep the flat bezel from intersecting the shell insert bosses.
     for sx in (-1, 1):
         for sy in (-1, 1):
-            nib = rounded_prism(5, 8, 1.8, 1.2, z=bezel_thickness, x=sx * 49, y=sy * 78)
-            part = part.union(nib)
+            part = part.cut(cylinder(boss_diameter + 0.6, bezel_thickness + 0.4, x=sx * boss_x, y=sy * boss_y, z=-0.2))
+
     return part
 
 
 def retention_frame():
     # Lattice retention frame: the display screws to the inner lattice, while four
     # tall corner columns clamp to the front-shell insert bosses through the rear
-    # cover. The open center clears the portrait-mounted Pi, DSI service loop,
+    # cover. The open center clears the landscape-mounted Pi, DSI service loop,
     # and GPIO power leads.
     part = None
 
@@ -219,13 +223,13 @@ def retention_frame():
         add(rounded_prism(frame_width - 18, 8, 3, frame_thickness, x=0, y=sy * (frame_height / 2 - 5)))
 
     # Columns reach the rear ends of the front-shell insert bosses. Their bores
-    # slip over those bosses, while M3x35 screws pass through the rear cover and
+    # slip over those bosses, while M3x10 screws pass through the rear cover and
     # column bores before threading into the inserts. This positively clamps the
     # display/frame stack to the shell without the printed solids intersecting.
     column_height = housing_depth - cover_thickness - assembly_frame_z
     column_outer_diameter = 15.0
-    column_bore_diameter = boss_diameter + 0.8
-    column_positions = [(sx * 68.0, sy * 88.0) for sx in (-1, 1) for sy in (-1, 1)]
+    column_bore_diameter = boss_diameter + 1.0
+    column_positions = [(sx * boss_x, sy * boss_y) for sx in (-1, 1) for sy in (-1, 1)]
     for x, y in column_positions:
         add(cylinder(column_outer_diameter, column_height, x=x, y=y))
 
@@ -249,13 +253,13 @@ def rear_cover():
     # Rear-accessible M3 clearance holes aligned to the front-shell insert bosses.
     for sx in (-1, 1):
         for sy in (-1, 1):
-            part = part.cut(cylinder(screw_clearance_diameter, cover_thickness + 0.4, sx * 68.0, sy * 88.0, -0.2))
+            part = part.cut(cylinder(screw_clearance_diameter, cover_thickness + 0.4, sx * boss_x, sy * boss_y, -0.2))
             # shallow screw-head counterbore on the outside/back face
-            part = part.cut(cylinder(6.4, 2.0, sx * 68.0, sy * 88.0, cover_thickness - 1.9))
+            part = part.cut(cylinder(6.4, 2.0, sx * boss_x, sy * boss_y, cover_thickness - 1.9))
 
     # Passive vent banks: 10 slots each, about 600 mm² nominal open area per bank.
-    x_positions = [-48, -24, 0, 24, 48]
-    for bank_y in (-72, 72):
+    x_positions = [-72, -36, 0, 36, 72]
+    for bank_y in (-50, 50):
         for row_dy in (-3.8, 3.8):
             for x in x_positions:
                 slot = rounded_prism(
@@ -298,9 +302,9 @@ def screw_cap():
 
 def test_fit_coupon():
     """Small coupon for validating aperture radius, M2.5 display slots, and M3 insert fit."""
-    part = rounded_prism(82, 62, 6, 5)
+    part = rounded_prism(166, 62, 6, 5)
     # Window-edge sample using the same corner radius as the bezel clear window.
-    part = part.cut(rounded_prism(bezel_window_width, 24, 10.0, 5.4, z=-0.2, y=13))
+    part = part.cut(rounded_prism(bezel_window_width, 30, bezel_window_radius, 5.4, z=-0.2, y=13))
     # Two slotted display-mount holes at the documented X pitch.
     for sx in (-1, 1):
         part = part.cut(rounded_prism(3.2, 7.0, 1.5, 5.4, z=-0.2, x=sx * enclosure_mount_pitch_x / 2, y=-17))

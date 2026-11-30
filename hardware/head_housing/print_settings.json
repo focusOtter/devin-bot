@@ -47,6 +47,15 @@
     ],
     "m3_insert_hole_diameter_mm": 4.2,
     "m3_clearance_hole_diameter_mm": 3.4,
-    "shell_fastening": "4x M3x35 screws through rear cover and retention-frame columns into M3 heat-set inserts"
-  }
+    "shell_fastening": "4x M3x10 screws through rear cover and retention-frame columns into M3 heat-set inserts",
+    "landscape_display_mount_pitch_mm": [
+      140.0,
+      70.71
+    ],
+    "landscape_pi_mount_pitch_mm": [
+      58.0,
+      49.0
+    ]
+  },
+  "orientation_note": "Landscape housing matching Michael wide reference; Touch Display 2 rotated landscape."
 }
