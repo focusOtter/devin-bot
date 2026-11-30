@@ -27,7 +27,10 @@ root with the Next.js framework preset. The app needs no environment variables.
 Push a feature branch to generate a Preview Deployment, then use its URL for
 touch testing before moving to the Pi.
 
-### Raspberry Pi kiosk
+For housing alignment, tune `--eye-size`, `--eye-gap`, `--face-x`, and `--face-y`
+in `app/globals.css`.
+
+## Pi 3 kiosk hardware
 
 Set the Pi Touch Display 2 to landscape (1280×720) and verify that the touch
 mapping follows the rotation in Raspberry Pi OS. From the desktop session run
@@ -42,6 +45,11 @@ display blanking if the face should stay on, and use a URL that does not require
 Vercel sign-in for an unattended kiosk. The default URL shows the rendered cyan
 faceplate; `?housing=0` shows only the visor, eyes, and status light on black and
 limits pokes to the exposed eye opening.
+
+- [End-to-end kiosk software setup](firmware/pi-kiosk/README.md)
+- [Touch Display 2 wiring and power](hardware/pi3-touch-display-wiring.md)
+- [BOM and parts status](hardware/bom.md)
+- [Integration plan](docs/PLAN.md)
 
 #### Printed-faceplate calibration
 
