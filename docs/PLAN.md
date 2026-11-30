@@ -43,8 +43,8 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
   autologin, screen blanking disabled, and labwc autostart launching Chromium
   in kiosk mode. Implementation lives in `firmware/pi-kiosk/`.
 - Boot-to-eyes: device powers on without keyboard/mouse into the full-screen
-  app; until the production eyes URL exists, the kiosk can boot into a local
-  black/cyan display/touch test pattern.
+  app; the kiosk can boot into a local black/cyan display/touch test pattern
+  before Michael switches it to the production eyes URL.
 - Display settings for the official Pi touch display: native 720 × 1280
   portrait; no software rotation in the normal upright mounting. If the final
   assembly is upside down, rotate `DSI-1` through Raspberry Pi OS desktop
