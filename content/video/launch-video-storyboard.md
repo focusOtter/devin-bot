@@ -18,16 +18,16 @@ Working approval frame for Michael:
 | 0:12-0:28 | Intro | Michael on camera beside the bot | Michael on camera |
 | 0:28-1:15 | Touch demo | Macro shots of each expression and the cooldown | Michael voiceover |
 | 1:15-1:55 | How it works | Screen capture plus three crinkly-paper cards | Michael voiceover |
-| 1:55-2:55 | Build story | Housing, display, Pi, wiring, print or assembly footage | Michael voiceover |
-| 2:55-3:20 | Honest rough edge | One real problem and the fix, chosen after the build | Michael voiceover |
+| 1:55-2:55 | Build story | Housing, display, Pi, wiring, and real print or assembly footage | Michael voiceover |
+| 2:55-3:20 | Honest rough edge | The fixed kiosk-installer flaw, unless a better real build issue emerges | Michael voiceover |
 | 3:20-3:45 | Design details | Closeups of rounded-square eyes, dot texture, glow, status bar | Michael voiceover |
 | 3:45-4:00 | Conclusion | Michael on camera, then final red-to-blue reaction shot | Michael on camera |
 
 ## Before you hit record
 
-- Finish the housing and wiring first. The launch video needs the physical bot, not only the browser prototype.
-- Boot the Pi 3 into the kiosk browser at the final deployed URL. Confirm there is no browser chrome, no cursor, no scrolling, and no display blanking.
-- Confirm the Pi Touch Display 2 is in portrait at 720x1280 and that touch input still maps correctly after rotation.
+- Do not schedule the final shoot yet. The head is still being designed, nothing has printed, and nothing is wired. The launch video needs the assembled physical bot, not only the browser prototype.
+- Treat boot-to-face as unverified until Michael's bench test. The kiosk setup is written in PR #6 but has not run on the real Pi yet. Once verified, confirm Chromium kiosk has no browser chrome and no screen blanking. The cursor is not deliberately hidden, but it should not appear in a touch-only setup unless a mouse is plugged in and moved.
+- Confirm the Pi Touch Display 2 is running at its native 720x1280 portrait resolution. Do not rotate the panel; touch maps as is in the normal upright mounting.
 - Use a dark room with controlled ambient light so the blue, amber, and red glow read on camera.
 - Lock off the main horizontal camera. Frame the bot slightly off-center with space for captions.
 - Record a second macro angle of the touchscreen and at least one wide shot showing the whole head.
@@ -35,7 +35,7 @@ Working approval frame for Michael:
 - Keep recording after the fifth poke. Hold long enough to show upset cooling back to annoyed after 4.5 seconds and neutral after 8 seconds idle.
 - Clap or tap once before each take for a visible sync point.
 - Record Michael's intro and conclusion on camera after the demo pass, using the exact lines below as the first draft.
-- Pick the rough-edge beat only from something that really happened during the build. Do not invent one.
+- Pick the rough-edge beat only from something that really happened during the app, kiosk, or hardware build. Do not invent one.
 - Fallback footage: the existing 21-second vertical prototype recording can cover the expression sequence if a final take fails. Do not use it as the opening hero shot because it shows the web app before the housing.
 
 ## Full storyboard
@@ -148,6 +148,8 @@ The build uses the browser as the interface during development.
 
 Vercel makes it easy to test the face before it goes on the Pi.
 
+[Do not record the next line until the real-Pi bench test proves boot-to-face.]
+
 On the finished bot, Chromium opens the same app full screen.
 
 There is no microphone in this version.
@@ -160,29 +162,31 @@ Touch is the whole interface.
 
 **1:55-2:55**
 
-[Use real build footage only: printing, fit checks, wiring, mounting the display, mounting the Pi, closing the shell, powering it on. Choose the order after seeing what footage exists. Do not stage steps that did not happen.]
+[Use real build footage only: printing, fit checks, wiring, mounting the display, mounting the Pi, closing the shell, powering it on. No print, misprint, fit-check, or wiring footage exists yet because the head is still being designed and nothing is wired. Capture those moments when the build starts. Choose the order after seeing what footage exists. Do not stage steps that did not happen.]
 
 The hardware is what makes the face feel physical.
 
 The touchscreen sits inside a 3D printed head.
 
-The face plate leaves the touch area exposed.
+The Touch Display 2 mounts in portrait.
 
-The Raspberry Pi and display mount inside.
+The Raspberry Pi 3 sits behind it.
 
-Blue glow PLA is the first choice for the shell.
+The face plate frames the exposed touchscreen.
 
-Black PLA is the fallback if the glow material does not read well.
+The eyes are drawn on the screen.
 
-[If the final shell uses blue glow PLA, keep the next line. If it uses black PLA, replace it with the black-PLA line in the notes.]
+There are no separate eye openings.
 
-The final shell uses blue glow PLA.
+The shell uses blue glow PLA and black PLA together.
+
+[That is the current design direction. Which parts get which color is not settled. Before recording, revise the line to name the actual color split.]
 
 [Show exterior details, then interior details. If wires or alignment are messy, keep them honest but frame them cleanly.]
 
 The important part is alignment.
 
-The printed openings have to line up with the glowing eyes.
+The face plate has to frame the screen without covering the touch area.
 
 The touchscreen also has to stay exposed so a poke still reaches the app.
 
@@ -190,17 +194,17 @@ The touchscreen also has to stay exposed so a poke still reaches the app.
 
 **2:55-3:20**
 
-[Pick one real rough edge after the build is complete. Good candidates: print fit, cable routing, touchscreen rotation, boot-to-kiosk setup, eye alignment, or power access. Cut this scene if none of them produced useful footage.]
+[No hardware rough edge exists yet because nothing is printed or wired. The verified rough edge so far is software: the first kiosk-installer draft could wipe other startup entries if run twice, and review caught and fixed it before the PR. If a more visual hardware problem really happens during the build, use that instead. Otherwise use the installer story with the installer diff or validation output. Cut the scene if it feels too internal for the launch video.]
 
-[Use this structure, replacing the bracketed line with the verified event.]
+The rough edge was in the kiosk installer.
 
-The part that fought me was [verified problem].
+The first draft could wipe other startup entries if it ran twice.
 
-[Show the failure or awkward state.]
+Review caught it before the setup shipped.
 
-The fix was [verified fix].
+The fix preserves the entries that were already there.
 
-[Show the fixed state.]
+[Show the fixed installer code, validation output, or the bench-test boot sequence once it exists.]
 
 ### Scene 7 — Design details
 
@@ -254,13 +258,13 @@ Required final footage:
 4. Exterior front, left, right, top, and power-access details.
 5. Interior Pi, display, mounting, and wiring details.
 6. Michael intro and conclusion on camera.
-7. One real rough edge and its fix, if one exists.
+7. Installer-fix evidence, or a better real rough edge and its fix if one emerges.
 
-Useful optional footage:
+Useful optional footage once the build exists:
 
 1. 3D print timelapse or printer closeups.
-2. Fit-test failure or assembly adjustment.
-3. Pi booting directly into the full-screen face.
+2. Real fit-check or assembly adjustment footage.
+3. Pi booting directly into the full-screen face after the bench test proves it.
 4. Desktop browser prototype beside the physical bot.
 5. A hand size comparison shot.
 
@@ -287,15 +291,22 @@ Existing asset:
 | Upset cools to annoyed after 4.5 seconds idle | Verified | `app/expression.ts` |
 | The face resets to neutral after 8 seconds idle | Verified | `app/expression.ts` |
 | The app is a Next.js web app | Verified | PR #4 |
-| The bot target is a Raspberry Pi 3 with the official Pi touch display | Verified project plan | `docs/PLAN.md` |
-| The shell is 3D printed and still in progress during planning | Verified by the launch request | Ticket context |
-| Blue glow PLA is preferred and black PLA is fallback | Verified project plan | `docs/PLAN.md` |
-| There is no microphone or sound in this iteration | Verified project plan | `docs/PLAN.md`, `README.md` |
-| Michael's motivation, the rough edge, and the final shell material | Not verified yet | Confirm with Michael or the finished build before recording |
+| The bot target is a Raspberry Pi 3 with the official Touch Display 2 | Verified by Electronics | Electronics correction |
+| The panel is natively 720x1280 portrait, with no rotation or manual touch remap in normal mounting | Verified by Electronics and PR #6 | Electronics correction, PR #6 |
+| The kiosk setup is written but has not run on the real Pi yet | Verified by Electronics | PR #6 |
+| Boot-to-face, no browser chrome, no screen blanking, and cursor behavior on the real Pi | Not verified yet | Michael's bench test |
+| There is no microphone or speaker in this iteration | Verified by Electronics | Electronics correction |
+| Nothing is wired yet, so there is no hardware rough edge yet | Verified by Electronics | Electronics correction |
+| The first kiosk-installer draft could wipe other startup entries if run twice; review caught and fixed it before the PR | Verified by Electronics | Electronics correction, PR #6 |
+| The head is still being designed and nothing has printed yet | Verified by 3D Print | 3D Print correction |
+| Blue glow PLA and black PLA are planned together; the part color split is unsettled | Verified by 3D Print | 3D Print correction |
+| The face plate frames the exposed touchscreen; the eyes are drawn on the screen and there are no separate eye openings | Verified by 3D Print | 3D Print correction |
+| The Touch Display 2 mounts in portrait with the Pi 3 behind it | Verified by 3D Print and Electronics | Hardware corrections |
+| Michael's motivation, the final shell color split, and any future hardware rough edge | Not verified yet | Confirm with Michael or the finished build before recording |
 
 ## Lines to adjust after the physical build
 
-- If the final shell is black PLA, replace "The final shell uses blue glow PLA." with "The final shell uses black PLA because the glow material did not read well enough." Use this only if that is what happened.
+- Once the color split is settled, revise "The shell uses blue glow PLA and black PLA together." to name the actual parts and colors.
 - If the kiosk uses a production URL instead of the preview URL, say "the deployed app" rather than naming the preview.
-- If boot-to-eyes works on the final device, consider adding one line in the build scene: "When it powers on, it boots straight into the face." Record it only after verifying it on the Pi.
+- If boot-to-eyes works on the final device, consider adding one line in the build scene: "When it powers on, it boots straight into the face." Record it only after Michael's real-Pi bench test verifies it.
 - If any expression timing changes before launch, update every number in the storyboard and captions before recording.
