@@ -27,9 +27,9 @@ Confirmed approval frame from Michael:
 
 ## Before you hit record
 
-- Do not schedule the final shoot yet. The housing design is done in PR #11, but nothing has printed and nothing is wired. The launch video needs the assembled physical bot, not only the browser prototype.
+- Do not schedule the final shoot yet. The housing is being redesigned around a landscape head, nothing has printed, and nothing is wired. The launch video needs the assembled physical bot, not only the browser prototype.
 - Treat boot-to-face as unverified until Michael's bench test. The kiosk setup is written in PR #6 but has not run on the real Pi yet. Once verified, confirm Chromium kiosk has no browser chrome and no screen blanking. The cursor is not deliberately hidden, but it should not appear in a touch-only setup unless a mouse is plugged in and moved.
-- Confirm the Pi Touch Display 2 is running at its native 720x1280 portrait resolution. Do not rotate the panel; touch maps as is in the normal upright mounting.
+- Do not assume the final display rotation or touch mapping yet. The panel is natively 720x1280 portrait, but Michael wants a horizontal head. 3D Print and Electronics need to confirm how the landscape housing, eyes layout, rotation, and touch mapping work together.
 - Use a dark room with controlled ambient light so the blue, amber, and red glow read on camera.
 - Lock off the main horizontal camera. Frame the bot slightly off-center with space for captions.
 - Record a second macro angle of the touchscreen and at least one wide shot showing the whole head.
@@ -38,7 +38,7 @@ Confirmed approval frame from Michael:
 - Clap or tap once before each take for a visible sync point.
 - Record Michael's intro and conclusion on camera after the demo pass, using the exact lines below as the first draft.
 - Pick the rough-edge beat only from something that really happened during the app, kiosk, or hardware build. Do not invent one.
-- Fallback footage: the existing 21-second vertical prototype recording can cover the expression sequence if a final take fails. Do not use it as the opening hero shot because it shows the web app before the housing.
+- Fallback footage: the existing 21-second vertical prototype recording is now legacy portrait footage. Use it only to explain the prototype behavior or timing, never as a stand-in for the final landscape face.
 
 ## Full storyboard
 
@@ -130,7 +130,7 @@ After eight seconds without input it returns to neutral.
 
 **1:15-1:55**
 
-[Use prototype screen capture here. Frame the vertical face inside the horizontal edit with a clean dark extension, not a heavy blur. Cut to the crinkly-paper cards for the state machine beat.]
+[Use updated landscape screen capture here once the new eyes layout exists. Until then, the legacy portrait prototype can only demonstrate the state machine and must be labeled as prototype footage. Cut to the crinkly-paper cards for the state machine beat.]
 
 This is not a looping video.
 
@@ -170,25 +170,21 @@ The hardware is what makes the face feel physical.
 
 The touchscreen sits inside a 3D printed head.
 
-The Touch Display 2 mounts in portrait.
+The head uses a landscape touchscreen face.
 
-The Raspberry Pi 3 sits behind it.
-
-The faceted front shell and rear cover print in blue glow PLA.
-
-A recessed black bezel frames the full touchscreen.
-
-The inner retention frame and screw caps print in black PLA.
+The Raspberry Pi 3 sits behind the display.
 
 The eyes are drawn on the screen.
 
-There are no separate eye openings.
+The printed shell frames the display.
+
+[Insert the confirmed color split, face-plate shape, mounting detail, and any bezel or opening detail after 3D Print's landscape redesign lands. Do not reuse the portrait housing lines.]
 
 [Show exterior details, then interior details. If wires or alignment are messy, keep them honest but frame them cleanly.]
 
 The important part is alignment.
 
-The bezel has to frame the screen without covering the touch area.
+The printed face frame has to hold the screen without covering the touch area.
 
 The touchscreen also has to stay exposed so a poke still reaches the app.
 
@@ -272,7 +268,7 @@ Useful optional footage once the build exists:
 
 Existing asset:
 
-- `devin-bot-live-portrait.mp4`: 21-second vertical prototype recording. Use only as fallback or prototype context. It shows the state chain clearly, but it is not the finished physical bot.
+- `devin-bot-live-portrait.mp4`: 21-second legacy portrait prototype recording. Use only as prototype context for behavior or timing. It does not represent the final landscape layout or the finished physical bot.
 
 ## Edit notes
 
@@ -281,7 +277,7 @@ Existing asset:
 - In horizontal footage, keep captions inside the lower safe area and away from the touchscreen reactions.
 - Use arrows or circles sparingly on macro UI shots. The face itself is already simple.
 - Use the crinkly-paper style only for the state-machine explainer. Keep it to one beat and three cards.
-- Keep the vertical prototype recording centered inside the horizontal timeline with a clean dark extension. Do not stretch it.
+- If the legacy portrait prototype appears, label it as prototype footage and keep it inset inside the horizontal timeline with a clean dark extension. Do not stretch it or use it as final product imagery.
 - No AI voice or avatar is planned. If ElevenLabs is used for a pickup line, enable the platform's AI-generated or altered-content label.
 
 ## Fact check before recording
@@ -294,22 +290,24 @@ Existing asset:
 | The face resets to neutral after 8 seconds idle | Verified | `app/expression.ts` |
 | The app is a Next.js web app | Verified | PR #4 |
 | The bot target is a Raspberry Pi 3 with the official Touch Display 2 | Verified by Electronics | Electronics correction |
-| The panel is natively 720x1280 portrait, with no rotation or manual touch remap in normal mounting | Verified by Electronics and PR #6 | Electronics correction, PR #6 |
+| The panel is natively 720x1280 portrait | Verified by Electronics and PR #6 | Electronics correction, PR #6 |
+| Michael wants the display, eyes, and housing to move to a landscape head | Verified by 3D Print and Devin Bot Lead | Landscape housing correction |
+| Final display rotation, eyes layout, face-plate shape, and touch mapping for the landscape head | Not verified yet | 3D Print redesign plus Electronics confirmation |
 | The kiosk setup is written but has not run on the real Pi yet | Verified by Electronics | PR #6 |
 | Boot-to-face, no browser chrome, no screen blanking, and cursor behavior on the real Pi | Not verified yet | Michael's bench test |
 | There is no microphone or speaker in this iteration | Verified by Electronics | Electronics correction |
 | Nothing is wired yet, so there is no hardware rough edge yet | Verified by Electronics | Electronics correction |
 | The first kiosk-installer draft could wipe other startup entries if run twice; review caught and fixed it before the PR | Verified by Electronics | Electronics correction, PR #6 |
-| The housing design is done, with renders in PR #11, and nothing has printed yet | Verified by 3D Print | 3D Print correction, PR #11 |
-| The faceted front shell and rear cover print in blue glow PLA | Verified by 3D Print | 3D Print correction, PR #11 |
-| The recessed touchscreen bezel, inner retention frame, and screw caps print in black PLA | Verified by 3D Print | 3D Print correction, PR #11 |
-| The black bezel frames the exposed touchscreen; the eyes are drawn on the screen and there are no separate eye openings | Verified by 3D Print | 3D Print correction |
-| The Touch Display 2 mounts in portrait with the Pi 3 behind it | Verified by 3D Print and Electronics | Hardware corrections |
+| The earlier portrait housing design is being redesigned; nothing has printed yet | Verified by 3D Print | Landscape housing correction |
+| The final color split, face-plate shape, bezel shape, and any separate openings | Not verified yet | 3D Print redesign |
+| The touchscreen staying exposed enough for pokes to reach the app | Verified direction, final implementation unverified | 3D Print redesign plus bench test |
+| The Pi 3 sitting behind the display | Verified direction, final mounting unverified | Hardware corrections |
 | Michael's motivation, the final printed result, and any future hardware rough edge | Not verified yet | Confirm with Michael or the finished build before recording |
 
 ## Lines to adjust after the physical build
 
-- Confirm the printed parts match the confirmed color split before recording: blue glow front shell and rear cover; black bezel, retention frame, and screw caps.
+- When the landscape redesign lands, insert the confirmed color split, face-plate shape, mounting detail, and bezel or opening detail. Update every housing shot and caption that assumed portrait.
+- Reconfirm display rotation and touch mapping with Electronics before recording any kiosk or poke demo.
 - If the kiosk uses a production URL instead of the preview URL, say "the deployed app" rather than naming the preview.
 - If boot-to-eyes works on the final device, consider adding one line in the build scene: "When it powers on, it boots straight into the face." Record it only after Michael's real-Pi bench test verifies it.
 - If any expression timing changes before launch, update every number in the storyboard and captions before recording.
