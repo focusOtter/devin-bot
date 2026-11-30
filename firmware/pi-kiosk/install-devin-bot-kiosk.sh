@@ -54,7 +54,7 @@ fi
 if [[ -n "$url" ]]; then
   if [[ "$url" =~ ^https:// ]]; then
     :
-  elif [[ "$url" =~ ^http://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?(/|$) ]]; then
+  elif [[ "$url" =~ ^http://(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?([/?#]|$) ]]; then
     :
   else
     echo "ERROR: eyes app URL must use https://, except localhost/127.0.0.1/[::1] for local testing" >&2
