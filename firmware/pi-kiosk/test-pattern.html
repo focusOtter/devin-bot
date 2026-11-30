@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Devin bot kiosk display test</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #02070d;
+      touch-action: manipulation;
+      user-select: none;
+      font-family: system-ui, sans-serif;
+    }
+    body {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      align-items: center;
+      justify-items: center;
+    }
+    .eyes {
+      display: flex;
+      gap: clamp(20px, 6vmin, 56px);
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding-top: 12vh;
+    }
+    .eye {
+      width: clamp(110px, 30vmin, 220px);
+      aspect-ratio: 1 / 1.15;
+      border-radius: 34% 34% 42% 42%;
+      background:
+        radial-gradient(circle at 50% 45%, #eaffff 0 12%, #78f7ff 30%, #12bdea 55%, #04384f 78%, transparent 80%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.18) 0 2px, transparent 2px 8px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.15) 0 2px, transparent 2px 8px),
+        #071b2b;
+      box-shadow:
+        0 0 22px #16ddff,
+        0 0 70px rgba(0, 200, 255, .72),
+        inset 0 0 34px rgba(255,255,255,.25);
+      filter: saturate(1.25);
+    }
+    .panel {
+      width: 100%;
+      padding: 28px 28px 44px;
+      color: #bdf8ff;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(0,225,255,.65);
+    }
+    .panel strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: clamp(28px, 6vw, 54px);
+    }
+    .panel span {
+      font-size: clamp(18px, 3.5vw, 30px);
+      opacity: .9;
+    }
+    body.touched .eye {
+      filter: saturate(1.5) hue-rotate(-18deg) brightness(1.25);
+    }
+  </style>
+</head>
+<body>
+  <main class="eyes" aria-hidden="true">
+    <div class="eye"></div>
+    <div class="eye"></div>
+  </main>
+  <section class="panel">
+    <strong>Devin bot display test</strong>
+    <span id="status">Landscape target 1280×720. Touch the screen.</span>
+  </section>
+  <script>
+    let touches = 0;
+    const status = document.getElementById('status');
+    const note = () => {
+      touches += 1;
+      status.textContent = `Touch detected (${touches}). Native viewport: ${window.innerWidth}×${window.innerHeight}.`;
+      document.body.classList.add('touched');
+      setTimeout(() => document.body.classList.remove('touched'), 180);
+    };
+    window.addEventListener('pointerdown', note, { passive: true });
+  </script>
+</body>
+</html>
