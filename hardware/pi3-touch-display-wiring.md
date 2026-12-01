@@ -10,7 +10,7 @@ Do every cable connection with the Pi unplugged from power.
 From the Touch Display 2 box:
 
 - 7-inch Touch Display 2
-- **15-way to 15-way** DSI flat flexible cable (FFC). Do not use the 22-way cable; that one is for Pi 5.
+- **15-way to 15-way** DSI flat flexible cable (FFC) for Pi 3. For this 7-inch display, Pi 5 instead uses the supplied **22-way to 15-way Standard–Mini Display FFC**; the **22-way to 22-way Mini–Mini** cable is only for the 10-inch Touch Display 2 and is not correct here.
 - supplied GPIO power cable
 - supplied M2.5 screws
 
@@ -71,7 +71,7 @@ Power enters only through the Pi's micro-USB input:
 ```text
  mains supply → quality 5 V / 2.5 A micro-USB supply → Pi 3 micro-USB
  Pi GPIO pin 2 (red, 5 V) and pin 6 (black, GND), with the blank hole over pin 4 → supplied GPIO power cable → display J1
- Pi DISPLAY/DSI connector → 15-way FFC → display DSI connector (video + touch)
+ Pi DISPLAY/DSI connector → correct board-specific FFC (15-to-15 for Pi 3, 22-to-15 for Pi 5) → display DSI connector (video + touch)
 ```
 
 Use a 2.5 A-class or better supply. The display is listed at roughly 2.4 W total and its backlight at about 5 V / 450 mA, while Chromium kiosk operation raises Pi consumption. Low-current phone chargers or long/thin cables can cause under-voltage warnings.

@@ -25,7 +25,7 @@ The software path uses the current Raspberry Pi OS desktop/labwc kiosk flow reco
 
 ## 1. Wire the hardware first
 
-Follow [`../../hardware/pi3-touch-display-wiring.md`](../../hardware/pi3-touch-display-wiring.md). In short: use the correct DSI ribbon for the board (15-way for Pi 3, the supplied 22-way-to-15-way cable for Pi 5), power the display through the supplied GPIO cable with red on pin 2 (5 V), the blank middle hole over pin 4, black on pin 6 (GND), and power the Pi with a good 5 V / 2.5 A supply. See the pin placement picture at [`../../hardware/pi5-display-power-pins.png`](../../hardware/pi5-display-power-pins.png).
+Follow [`../../hardware/pi3-touch-display-wiring.md`](../../hardware/pi3-touch-display-wiring.md). In short: use the correct DSI ribbon for this 7-inch display and board (15-way-to-15-way for Pi 3, the supplied 22-way-to-15-way Standard–Mini Display FFC for Pi 5; the 22-way-to-22-way Mini–Mini cable is only for the 10-inch display), power the display through the supplied GPIO cable with red on pin 2 (5 V), the blank middle hole over pin 4, black on pin 6 (GND), and power the Pi with a good 5 V / 2.5 A supply. See the pin placement picture at [`../../hardware/pi5-display-power-pins.png`](../../hardware/pi5-display-power-pins.png).
 
 ## 2. Image Raspberry Pi OS
 
@@ -205,7 +205,7 @@ vcgencmd get_throttled
 
 | Symptom | First checks |
 |---|---|
-| Display never turns on | Pi boots? DSI ribbon orientation/seating? GPIO power cable on correct pins? Correct 15-way cable? OS updated? |
+| Display never turns on | Pi boots? DSI ribbon orientation/seating? GPIO power cable on correct pins? Correct board-specific FFC (15-to-15 on Pi 3, 22-to-15 on Pi 5)? OS updated? |
 | HDMI works but DSI does not | Reseat DSI at both ends; confirm contacts face the documented direction; inspect ribbon for sharp folds. |
 | Display works but touch does not | Check `/proc/bus/input/devices`; reseat DSI because touch uses the same ribbon; test after a full OS update. |
 | Boots to desktop instead of kiosk | Confirm `~/.config/labwc/autostart` contains the launcher line; confirm desktop autologin is configured; run validation script. |

@@ -108,6 +108,10 @@ published dimensions are approximate.
   behind the retention frame. With 16 mm maximum components, the tallest-component
   plane is 38.32 mm and the rear-cover inner face is 56.8 mm, leaving about
   18.5 mm service-loop/air clearance (satisfying the no-compression requirement).
+- DSI FFC requirement from Electronics/Raspberry Pi: this is the 7-inch
+  Touch Display 2, so Pi 3 uses the supplied 15-way-to-15-way FFC and Pi 5
+  uses the supplied 22-way-to-15-way Standard–Mini Display FFC. The 22-way-to-22-way
+  Mini–Mini cable belongs to the 10-inch Touch Display 2 and is not correct here.
 - Cable requirement from Electronics: do not fold, pinch, crease, twist, or
   sharply strain the DSI ribbon. Use a single broad U-loop with inside bend
   radius at least 10 mm for the DSI ribbon and at least 20 mm for the GPIO power
