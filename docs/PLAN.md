@@ -121,8 +121,8 @@ published dimensions are approximate.
   bend room; the 20 × 12 mm rear notch passes and strain-relieves the cable,
   not the whole plug. Use a right-angle plug only if Michael's physical fit test
   fails. On both Pi 3 and Pi 5, keep the GPIO power cable path clear between
-  Pi header pin 4 (red, 5 V) and pin 6 (black, ground), with pin 2 left empty,
-  and display `J1`; no other power wiring is allowed.
+  Pi header pin 2 (red, 5 V) and pin 6 (black, ground), with the cable's
+  blank middle hole over pin 4, and display `J1`; no other power wiring is allowed.
 - Passive cooling only: optional heatsink with up to 8 mm local SoC clearance,
   lower/rear intake and upper/rear exhaust, starting around 500–800 mm² open
   area per bank without exposing conductive PCB areas to fingers. Current rear

@@ -25,7 +25,7 @@ The software path uses the current Raspberry Pi OS desktop/labwc kiosk flow reco
 
 ## 1. Wire the hardware first
 
-Follow [`../../hardware/pi3-touch-display-wiring.md`](../../hardware/pi3-touch-display-wiring.md). In short: use the correct DSI ribbon for the board (15-way for Pi 3, the supplied 22-way-to-15-way cable for Pi 5), power the display through the supplied GPIO cable with red on pin 4 (5 V), black on pin 6 (GND), and pin 2 empty, and power the Pi with a good 5 V / 2.5 A supply.
+Follow [`../../hardware/pi3-touch-display-wiring.md`](../../hardware/pi3-touch-display-wiring.md). In short: use the correct DSI ribbon for the board (15-way for Pi 3, the supplied 22-way-to-15-way cable for Pi 5), power the display through the supplied GPIO cable with red on pin 2 (5 V), the blank middle hole over pin 4, black on pin 6 (GND), and power the Pi with a good 5 V / 2.5 A supply.
 
 ## 2. Image Raspberry Pi OS
 
