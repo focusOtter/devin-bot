@@ -4,7 +4,7 @@ Parametric CadQuery housing for a Raspberry Pi Touch Display 2 (7-inch landscape
 with a Raspberry Pi 3 mounted behind it. The design follows Michael's blue-bot
 reference as a wide landscape object: faceted blue shell, stepped recessed
 contour, horizontal black eye pill, separate status pill above it, and four
-cosmetic corner caps.
+cosmetic corner caps, with 6 mm radii on the shell's eight outer corners.
 
 ## Files
 
@@ -48,7 +48,7 @@ Slicer estimates from the supplied plates:
 | Plate | Time | Filament |
 |---|---:|---:|
 | 00-test-fit-coupon-black | 35 min | 24.1 g |
-| 01-front-shell-blue | 5 hr 3 min | 242.0 g |
+| 01-front-shell-blue | 5 hr 2 min | 241.8 g |
 | 02-blackout-bezel-black | 52 min | 34.3 g |
 | 03-retention-frame-black | 1 hr 6 min | 37.4 g |
 | 04-rear-cover-blue | 1 hr 44 min | 78.8 g |

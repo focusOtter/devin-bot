@@ -38,6 +38,7 @@ housing_depth = 60.0
 housing_wall = 5.5
 front_thickness = 5.0
 corner_cut = 38.0
+outer_corner_radius = 6.0
 display_clearance = 0.6
 # Faceplate openings are scaled from the active 154.56 × 86.94 mm display
 # area and the merged web faceplate geometry, not from the larger shell outline.
@@ -174,7 +175,7 @@ def cut_each(base, features):
 
 
 def front_shell():
-    outer = faceted_prism(housing_width, housing_height, corner_cut, housing_depth)
+    outer = faceted_prism(housing_width, housing_height, corner_cut, housing_depth).edges("|Z").fillet(outer_corner_radius)
     inner = prism_from_points(
         inset_points(faceted_points(housing_width, housing_height, corner_cut), housing_wall),
         housing_depth - front_thickness,

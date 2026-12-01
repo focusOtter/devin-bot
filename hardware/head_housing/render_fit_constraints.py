@@ -45,7 +45,7 @@ ax.add_patch(rr(154, 71, 30, -7.0, "#050508", True))
 ax.add_patch(rr(74, 12, 5.5, 36.5, "#050508", True))
 ax.text(0, -2.65, "eye pill opening\n154 × 71 mm · R30\ncenter 7 mm below screen center", ha="center", va="center", color="#a7f3ff", fontsize=8, weight="bold")
 ax.text(0, 24.43, "status pill opening\n74 × 12 · R5.5\n+36.5 mm", ha="center", va="center", color="#a7f3ff", fontsize=6, weight="bold")
-ax.text(0, 91, "Landscape shell envelope 236 × 164 mm · 38 mm corner cuts", ha="center", fontsize=10)
+ax.text(0, 91, "Landscape shell envelope 236 × 164 mm · 38 mm cuts · R6 outer corners", ha="center", fontsize=10)
 ax.text(0, -91, "10 mm wide × 1.3 mm deep recessed contour", ha="center", fontsize=9, color="#0f5470")
 for x in (-62, 62):
     for y in (-67, 67):
