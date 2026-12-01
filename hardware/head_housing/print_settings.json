@@ -75,7 +75,11 @@
     ],
     "status_pill_center_y_mm": 36.5,
     "recessed_contour_ring": "10 mm visual band; 9 mm sunken x 1.3 mm deep plus 1 mm supported lip",
-    "active_screen_mm": [154.56, 86.94],
+    "active_screen_mm": [
+      154.56,
+      86.94
+    ],
     "screen_coordinate_note": "shell center coincides with active-screen center; positive Y upward"
-  }
+  },
+  "outer_corner_radius_mm": 6.0
 }

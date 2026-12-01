@@ -14,14 +14,52 @@ ax.axis("off")
 ax.set_facecolor("#f8fafc")
 fig.patch.set_facecolor("#f8fafc")
 
-# Front shell outline.
-w, h, cut = 236, 164, 38
+# Front shell outline. Approximate the CAD's 6 mm circular fillets at each
+# octagon vertex so the schematic silhouette matches the printed part.
+w, h, cut, outer_r = 236, 164, 38, 6.0
 pts = [
     (-w / 2 + cut, h / 2), (w / 2 - cut, h / 2), (w / 2, h / 2 - cut),
     (w / 2, -h / 2 + cut), (w / 2 - cut, -h / 2), (-w / 2 + cut, -h / 2),
     (-w / 2, -h / 2 + cut), (-w / 2, h / 2 - cut),
 ]
-ax.fill([p[0] for p in pts], [p[1] for p in pts], color="#1f9fd8", alpha=0.92)
+
+def rounded_poly(points, radius, segments=8):
+    import math
+    out = []
+    count = len(points)
+    for i, vertex in enumerate(points):
+        prev = points[(i - 1) % count]
+        nxt = points[(i + 1) % count]
+        ux = prev[0] - vertex[0]
+        uy = prev[1] - vertex[1]
+        ul = math.hypot(ux, uy)
+        ux, uy = ux / ul, uy / ul
+        vx = nxt[0] - vertex[0]
+        vy = nxt[1] - vertex[1]
+        vl = math.hypot(vx, vy)
+        vx, vy = vx / vl, vy / vl
+        angle = math.acos(max(-1, min(1, ux * vx + uy * vy)))
+        tangent = radius / math.tan(angle / 2)
+        ax0 = vertex[0] + ux * tangent
+        ay0 = vertex[1] + uy * tangent
+        bx0 = vertex[0] + vx * tangent
+        by0 = vertex[1] + vy * tangent
+        bx = ux + vx
+        by = uy + vy
+        bl = math.hypot(bx, by)
+        bx, by = bx / bl, by / bl
+        cx = vertex[0] + bx * radius / math.sin(angle / 2)
+        cy = vertex[1] + by * radius / math.sin(angle / 2)
+        a0 = math.atan2(ay0 - cy, ax0 - cx)
+        a1 = math.atan2(by0 - cy, bx0 - cx)
+        delta = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        for step in range(segments + 1):
+            a = a0 + delta * step / segments
+            out.append((cx + radius * math.cos(a), cy + radius * math.sin(a)))
+    return out
+
+rounded = rounded_poly(pts, outer_r)
+ax.fill([p[0] for p in rounded], [p[1] for p in rounded], color="#1f9fd8", alpha=0.92)
 
 # Active screen area, centered in the shell. This is the coordinate frame the
 # eyes app should use: shell center = screen center = (0, 0), +Y upward.
@@ -44,8 +82,8 @@ ax.add_patch(rr(74, 12, 5.5, 36.5, "#0b7490", False))
 ax.add_patch(rr(154, 71, 30, -7.0, "#050508", True))
 ax.add_patch(rr(74, 12, 5.5, 36.5, "#050508", True))
 ax.text(0, -2.65, "eye pill opening\n154 × 71 mm · R30\ncenter 7 mm below screen center", ha="center", va="center", color="#a7f3ff", fontsize=8, weight="bold")
-ax.text(0, 24.43, "status pill opening\n74 × 12 · R5.5\n+36.5 mm", ha="center", va="center", color="#a7f3ff", fontsize=6, weight="bold")
-ax.text(0, 91, "Landscape shell envelope 236 × 164 mm · 38 mm corner cuts", ha="center", fontsize=10)
+ax.text(0, 56.5, "status pill opening\n74 × 12 mm · R5.5 · center +36.5 mm", ha="center", va="center", color="#083344", fontsize=7, weight="bold")
+ax.text(0, 91, "Landscape shell envelope 236 × 164 mm · 38 mm cuts · R6 outer corners", ha="center", fontsize=10)
 ax.text(0, -91, "10 mm wide × 1.3 mm deep recessed contour", ha="center", fontsize=9, color="#0f5470")
 for x in (-62, 62):
     for y in (-67, 67):

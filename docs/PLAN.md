@@ -57,7 +57,7 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 
 ### Hardware (`hardware`)
 
-- 3D-printed housing matching the reference: faceted blue face plate with 38 mm corner cuts, a constant-distance 5.5 mm cavity inset, recessed 10 mm
+- 3D-printed housing matching the reference: faceted blue face plate with 38 mm corner cuts and 6 mm radii on all eight outer corners, a constant-distance 5.5 mm cavity inset, recessed 10 mm
   contour, horizontal black eye pill, separate status pill above it, and corner caps.
 - Blue glow PLA for the front shell and rear cover; black PLA for the aperture,
   retention frame, and cosmetic caps.
