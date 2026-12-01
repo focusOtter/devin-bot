@@ -76,6 +76,7 @@ url_file="$config_dir/eyes-url"
 mkdir -p "$install_dir" "$config_dir" "$labwc_dir"
 install -m 0755 "$script_dir/start-devin-bot-kiosk.sh" "$install_dir/start-devin-bot-kiosk.sh"
 install -m 0755 "$script_dir/configure-devin-bot-display.sh" "$install_dir/configure-devin-bot-display.sh"
+install -m 0755 "$script_dir/configure-wayfire-autostart.py" "$install_dir/configure-wayfire-autostart.py"
 install -m 0755 "$script_dir/validate-devin-bot-kiosk.sh" "$install_dir/validate-devin-bot-kiosk.sh"
 install -m 0644 "$script_dir/test-pattern.html" "$install_dir/test-pattern.html"
 
@@ -123,6 +124,14 @@ else
 fi
 printf '%s\n' "$launcher_line" >> "$autostart.tmp"
 mv "$autostart.tmp" "$autostart"
+
+# Pi 4/5 Bookworm installations that have not switched to labwc use Wayfire.
+# Register the same launcher there too; the file is dormant on labwc systems.
+if command -v python3 >/dev/null 2>&1; then
+  python3 "$install_dir/configure-wayfire-autostart.py"
+else
+  echo "WARNING: python3 not found; Wayfire autostart was not configured" >&2
+fi
 
 cat <<EOF
 

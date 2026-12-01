@@ -83,17 +83,33 @@ if [[ -s "$rotation_file" ]]; then
   configured_transform="$(tr -d '[:space:]' < "$rotation_file")"
 fi
 if command -v wlr-randr >/dev/null 2>&1; then
-  current_transform="$(wlr-randr 2>/dev/null | awk '
-    $1 == "DSI-1" { in_dsi=1; next }
-    /^[^[:space:]]/ { in_dsi=0 }
-    in_dsi && $1 == "Transform:" { print $2; exit }
-  ')"
-  if [[ -n "$configured_transform" && "$current_transform" == "$configured_transform" ]]; then
-    pass "DSI-1 is rotated to configured landscape transform $configured_transform"
-  elif [[ -z "$configured_transform" && "$current_transform" =~ ^(90|270)$ ]]; then
-    pass "DSI-1 is rotated to landscape transform $current_transform"
+  export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  if [[ -z "${WAYLAND_DISPLAY:-}" ]]; then
+    if [[ -S "$XDG_RUNTIME_DIR/wayland-0" ]]; then
+      export WAYLAND_DISPLAY=wayland-0
+    elif [[ -S "$XDG_RUNTIME_DIR/wayland-1" ]]; then
+      export WAYLAND_DISPLAY=wayland-1
+    fi
+  fi
+  output="$(cat "$HOME/.config/devin-bot-kiosk/display-output" 2>/dev/null || true)"
+  if [[ -z "$output" ]]; then
+    output="$(wlr-randr 2>/dev/null | awk '/^DSI-[0-9]+([[:space:]]|$)/ { print $1; exit }')"
+  fi
+  if [[ -z "$output" ]]; then
+    warn "no DSI output was found by wlr-randr"
   else
-    warn "could not confirm DSI-1 landscape rotation with wlr-randr (current: ${current_transform:-unknown})"
+    current_transform="$(wlr-randr 2>/dev/null | awk -v want="$output" '
+      $1 == want { in_dsi=1; next }
+      /^[^[:space:]]/ { in_dsi=0 }
+      in_dsi && $1 == "Transform:" { print $2; exit }
+    ')"
+    if [[ -n "$configured_transform" && "$current_transform" == "$configured_transform" ]]; then
+      pass "$output is rotated to configured landscape transform $configured_transform"
+    elif [[ -z "$configured_transform" && "$current_transform" =~ ^(90|270)$ ]]; then
+      pass "$output is rotated to landscape transform $current_transform"
+    else
+      warn "could not confirm $output landscape rotation with wlr-randr (current: ${current_transform:-unknown})"
+    fi
   fi
 else
   warn "wlr-randr is not installed; cannot confirm landscape rotation"
