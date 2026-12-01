@@ -78,8 +78,8 @@ published dimensions are approximate.
   center. The shell and screen centers are coincident; the active screen is
   154.56 × 86.94 mm, so the eye pill is about the reference 2:1 proportion and nearly fills the
   active screen width; the status slot spans y = +30.5 to +42.5 mm, fully inside the active-area top at +43.47 mm with 0.97 mm clearance. Poke input is hit-tested inside the rounded
-  eye opening by the kiosk app; the behavioral touch contract lives in
-  `docs/TOUCH.md`. The eye opening spans y = -42.5 to +28.5 mm, keeping a
+  eye opening by the kiosk app; no touch phase requires an area covered by the
+  shell, and the behavioral touch contract lives in `docs/TOUCH.md`. The eye opening spans y = -42.5 to +28.5 mm, keeping a
   0.97 mm inactive margin above the active-screen bottom at -43.47 mm while
   preserving the approved top edge, width, and dominant reference look.
 - Display nominal outline clearance: 0.6 mm; physical fit must be checked with
@@ -171,10 +171,12 @@ published dimensions are approximate.
   Because Pi 3 is the minimum kiosk platform, prefer CSS transforms/compositing
   over heavy blur/filter effects or WebGL.
 - **web → hardware**: eye shape, spacing, and the top bar must match the
-  housing's openings so the printed face aligns with what's on screen; the web
-  app should expose eye size/offset config if alignment needs tuning. Until the
-  aperture is fixed, keep essential eye pixels inside the documented active
-  area rather than relying on edge-to-edge glass.
+  housing's final openings listed above so the printed face aligns with what's
+  on screen. In `housing=0` the eye-pill hit test and rendered clip must use
+  the same 154 × 71 mm R30 opening centered 7 mm below screen center; the
+  74 × 12 mm status window is display-only and never accepts pokes. Keep
+  essential eye pixels inside the exposed opening rather than relying on glass
+  hidden by the shell.
 - **firmware → hardware**: housing must fit the Pi 3 + display stack and leave
   the touchscreen fully exposed and flush to the face plate; preserve gentle
   DSI/GPIO cable service loops, rear/bottom power-cable strain relief, rear
