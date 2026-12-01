@@ -29,7 +29,7 @@ inserted = False
 
 for line in lines:
     stripped = line.strip()
-    section = re.match(r"^\[\s*([^\]]+?)\s*\]", stripped)
+    section = re.match(r"^\[\s*([^\]]+?)\s*\]", line)
     if section:
         if in_autostart and not inserted:
             out.append(entry)
