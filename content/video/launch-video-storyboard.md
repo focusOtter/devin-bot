@@ -27,7 +27,7 @@ Confirmed approval frame from Michael:
 
 ## Before you hit record
 
-- Do not schedule the final shoot yet. The landscape housing design is merged, but nothing has printed, nothing is wired, and no bench test has run. The launch video needs the assembled physical bot, not only the browser prototype. Shoot timing is set with Devin Bot Lead, which owns the build.
+- Do not schedule the final shoot yet. The landscape housing design is merged and Michael has a 12.5-second Bambu timelapse of the blue front shell printing, but the remaining plates, assembly, wiring, and bench test are still outstanding. The launch video needs the assembled physical bot, not only the browser prototype. Shoot timing is set with Devin Bot Lead, which owns the build.
 - Treat boot-to-face as unverified until Michael's bench test. The kiosk setup exists but has not run on the real Pi yet. Once verified, confirm Chromium kiosk has no browser chrome and no screen blanking. The cursor is not deliberately hidden, but it should not appear in a touch-only setup unless a mouse is plugged in and moved.
 - Treat display rotation and touch mapping on the real Pi as unverified until the bench test. The panel is natively 720x1280 portrait; the kiosk plan rotates the desktop output to a 1280x720 landscape viewport inside the labwc session so touch mapping follows automatically.
 - Use a dark room with controlled ambient light so the blue, amber, and red glow read on camera.
@@ -164,7 +164,7 @@ Touch is the whole interface.
 
 **1:55-2:55**
 
-[Use real build footage only: printing, fit checks, wiring, mounting the display, mounting the Pi, closing the shell, powering it on. No print, misprint, fit-check, or wiring footage exists yet because nothing has printed or been wired. Capture those moments when the build starts. Choose the order after seeing what footage exists. Do not stage steps that did not happen.]
+[Use real build footage only: printing, fit checks, wiring, mounting the display, mounting the Pi, closing the shell, powering it on. Michael's 12.5-second Bambu timelapse of the blue front shell is the first print asset. Add timelapses of the remaining plates, photos of the display seated in the shell, and any real fit-check or wiring footage as Michael captures them. Choose the order after seeing what footage exists. Do not stage steps that did not happen.]
 
 The hardware is what makes the face feel physical.
 
@@ -200,7 +200,7 @@ The touchscreen also has to stay exposed so a poke still reaches the app.
 
 **2:55-3:20**
 
-[No hardware rough edge exists yet because nothing is printed or wired. The verified rough edge so far is software: the first kiosk-installer draft could wipe other startup entries if run twice, and review caught and fixed it before the PR. If a more visual hardware problem really happens during the build, use that instead. Otherwise use the installer story with the installer diff or validation output. Cut the scene if it feels too internal for the launch video.]
+[No hardware rough edge is verified yet: printing has started, but there is no confirmed misprint, fit failure, wiring problem, or bench-test issue. The verified rough edge so far is software: the first kiosk-installer draft could wipe other startup entries if run twice, and review caught and fixed it before the PR. If a more visual hardware problem really happens during the build, use that instead. Otherwise use the installer story with the installer diff or validation output. Cut the scene if it feels too internal for the launch video.]
 
 The rough edge was in the kiosk installer.
 
@@ -270,15 +270,17 @@ Required final footage:
 
 Useful optional footage once the build exists:
 
-1. 3D print timelapse or printer closeups.
-2. Real fit-check or assembly adjustment footage.
-3. Pi booting directly into the full-screen face after the bench test proves it.
-4. Desktop browser prototype beside the physical bot.
-5. A hand size comparison shot.
+1. Timelapses for the remaining printed plates or printer closeups.
+2. Photos or video of the display seated in the shell.
+3. Real fit-check or assembly adjustment footage.
+4. Pi booting directly into the full-screen face after the bench test proves it.
+5. Desktop browser prototype beside the physical bot.
+6. A hand size comparison shot.
 
 Existing asset:
 
 - `devin-bot-live-portrait.mp4`: 21-second legacy portrait prototype recording. Use only as prototype context for behavior or timing. It does not represent the final landscape layout or the finished physical bot.
+- `video_2026-11-30_22-21-41.avi`: Michael's 12.5-second Bambu timelapse of the blue front shell printing. Use as real print footage in the build beat. It does not show the assembled bot, display fit, wiring, or bench test.
 
 ## Edit notes
 
@@ -314,7 +316,9 @@ Existing asset:
 | There is no microphone or speaker in this iteration | Verified by Electronics | Electronics correction |
 | Nothing is wired yet, so there is no hardware rough edge yet | Verified by Electronics | Electronics correction |
 | The first kiosk-installer draft could wipe other startup entries if run twice; review caught and fixed it before the PR | Verified by Electronics | Electronics correction, PR #6 |
-| The final landscape housing design is merged; nothing has printed yet | Verified by 3D Print | PR #14, PR #22 |
+| The final landscape housing design is merged | Verified by 3D Print | PR #14, PR #22 |
+| Michael has a 12.5-second Bambu timelapse of the blue front shell printing | Verified by supplied footage | Michael's forwarded video |
+| Remaining plates, display fit, assembly, wiring, and bench test | Not complete yet | Michael's physical build |
 | Pi variant, physical standoff positions, screw engagement, micro-USB fit, cable loops, and thermal behavior | Not verified yet | Physical fit checks and bench test |
 | The touchscreen staying exposed enough for pokes to reach the app | Verified in software geometry, final physical implementation unverified | `docs/TOUCH.md` plus bench test |
 | The Pi 3 sitting behind the display | Verified direction, final mounting unverified | Hardware corrections |
@@ -322,7 +326,7 @@ Existing asset:
 
 ## Lines to adjust after the physical build
 
-- Insert real print, fit-check, wiring, mounting, closure, and power-on footage when the physical build starts. Do not use CAD renders as finished-hardware footage.
+- Insert the remaining print timelapses, display-seat photos, fit-check, wiring, mounting, closure, and power-on footage as Michael captures them. Do not use CAD renders as finished-hardware footage.
 - Reconfirm display rotation and touch mapping with Electronics before recording any kiosk or poke demo.
 - If the kiosk uses a production URL instead of the preview URL, say "the deployed app" rather than naming the preview.
 - If boot-to-eyes works on the final device, consider adding one line in the build scene: "When it powers on, it boots straight into the face." Record it only after Michael's real-Pi bench test verifies it.
