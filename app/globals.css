@@ -1,15 +1,15 @@
 :root {
   color-scheme: dark;
-  --unit: min(1vw, 0.5625vh);
-  --eye-size: calc(29 * var(--unit));
-  --eye-gap: calc(5 * var(--unit));
+  --unit: min(1vw, 1.7778vh);
+  --eye-size: calc(17.664 * var(--unit));
+  --eye-gap: calc(1.426 * var(--unit));
   --face-x: 0px;
   --face-y: 0px;
 }
 
 @supports (height: 100dvh) {
   :root {
-    --unit: min(1vw, 0.5625dvh);
+    --unit: min(1vw, 1.7778dvh);
   }
 }
 
@@ -43,20 +43,120 @@ body {
   outline-offset: -3px;
 }
 
+.stage {
+  position: relative;
+  width: calc(100 * var(--unit));
+  aspect-ratio: 16 / 9;
+}
+
+.faceplate,
 .face {
-  display: grid;
-  justify-items: center;
-  gap: calc(8 * var(--unit));
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+.face {
   transform: translate(var(--face-x), var(--face-y));
 }
 
+.status-slot {
+  display: contents;
+}
+
 .status-bar {
-  width: calc(39 * var(--unit));
-  height: calc(5 * var(--unit));
+  position: absolute;
+  top: 21.9%;
+  left: 50%;
+  z-index: 1;
+  width: calc(23.5 * var(--unit));
+  height: calc(3.55 * var(--unit));
   border-radius: 999px;
-  background: var(--bar-core, #effdff);
-  box-shadow: 0 0 calc(1.5 * var(--unit)) var(--bar-edge, #94efff),
-    0 0 calc(4 * var(--unit)) var(--bar-glow, #36bfff80);
+  transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, var(--bar-core, #d6f9fb), var(--bar-shine, #efffff) 42%, var(--bar-core, #d6f9fb));
+  box-shadow: inset 0 0 calc(0.32 * var(--unit)) var(--bar-edge, #a9f4fd),
+    0 0 calc(0.8 * var(--unit)) var(--bar-edge, #a9f4fd),
+    0 0 calc(2.4 * var(--unit)) calc(0.64 * var(--unit)) var(--bar-glow, #6df5ffb3);
+}
+
+.visor {
+  position: absolute;
+  top: 53.05%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: calc(53.1 * var(--unit));
+  height: calc(26.55 * var(--unit));
+  border-radius: calc(10.4 * var(--unit));
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at 50% 5%, #121d24, #05080b 53%, #010203 78%);
+  box-shadow: 0 0 0 calc(0.16 * var(--unit)) #072331,
+    0 calc(0.35 * var(--unit)) calc(0.55 * var(--unit)) #142e3859,
+    inset 0 calc(0.72 * var(--unit)) 0 #000,
+    inset 0 calc(-0.65 * var(--unit)) 0 #000;
+}
+
+.visor::before {
+  position: absolute;
+  inset: 6% 7% auto;
+  height: 13%;
+  border-radius: 16% 16% 50% 50% / 90% 90% 55% 55%;
+  background: radial-gradient(ellipse at 50% -42%, #f2f7f5db, #c4cfce73 51%, transparent 74%);
+  pointer-events: none;
+  content: "";
+}
+
+.kiosk {
+  pointer-events: none;
+}
+
+.kiosk:focus-visible {
+  outline: none;
+}
+
+.kiosk .stage {
+  overflow: hidden;
+}
+
+.kiosk .face {
+  transform: none;
+}
+
+.kiosk .visor {
+  top: var(--visor-top);
+  left: var(--visor-left);
+  width: var(--visor-width);
+  height: var(--visor-height);
+  border-radius: var(--visor-radius-x) / var(--visor-radius-y);
+  clip-path: inset(0 round var(--visor-radius-x) / var(--visor-radius-y));
+  pointer-events: auto;
+  transform: none;
+}
+
+.kiosk:focus-visible .visor {
+  box-shadow: inset 0 0 0 2px #80eaff;
+}
+
+.kiosk .status-slot {
+  position: absolute;
+  display: block;
+  top: var(--slot-top);
+  left: var(--slot-left);
+  width: var(--slot-width);
+  height: var(--slot-height);
+  border-radius: var(--slot-radius-x) / var(--slot-radius-y);
+  overflow: hidden;
+}
+
+.kiosk .status-bar {
+  top: 50%;
+  width: var(--status-width);
+  height: var(--status-height);
+}
+
+.kiosk .eye-motion {
+  --glance-distance: calc(1.6 * var(--unit));
 }
 
 .eye-pair {
@@ -65,21 +165,24 @@ body {
 }
 
 .eye {
-  --eye-fill: #39d8ff;
-  --eye-rim: #048ef0;
-  --eye-glow: #00acff;
-  --eye-halo: #00aeff70;
-  --eye-dot: #f0ffff;
-  --dot-pitch: calc(1.48 * var(--unit));
-  --dot-row: calc(1.28 * var(--unit));
+  --eye-fill: #b5f7ff;
+  --eye-mid: #8ff3ff;
+  --eye-rim: #11a5f0;
+  --eye-glow: #36dfff;
+  --eye-halo: #2bb9f8bd;
+  --eye-dot: #f5ffff;
+  --dot-pitch: calc(1.14 * var(--unit));
+  --dot-row: calc(2.12 * var(--unit));
+  --dot-radius: calc(0.48 * var(--unit));
 
   display: block;
   width: var(--eye-size);
   height: var(--eye-size);
-  border-radius: 37%;
+  border-radius: 39%;
   background:
-    radial-gradient(ellipse at center, var(--eye-fill) 37%, var(--eye-rim) 100%);
-  box-shadow: 0 0 calc(2.3 * var(--unit)) var(--eye-glow), 0 0 calc(6.8 * var(--unit)) var(--eye-halo);
+    radial-gradient(ellipse at 50% 47%, var(--eye-fill) 25%, var(--eye-mid) 65%, var(--eye-rim) 100%);
+  box-shadow: 0 0 calc(1.05 * var(--unit)) calc(0.19 * var(--unit)) var(--eye-glow),
+    0 0 calc(3.05 * var(--unit)) calc(0.72 * var(--unit)) var(--eye-halo);
   transition: transform 170ms ease-out;
 }
 
@@ -88,11 +191,10 @@ body {
   height: 100%;
   border-radius: inherit;
   background-image:
-    radial-gradient(circle at 50% 25%, var(--eye-dot) 0 18%, transparent 24%),
-    radial-gradient(circle at 0 75%, var(--eye-dot) 0 18%, transparent 24%),
-    radial-gradient(circle at 100% 75%, var(--eye-dot) 0 18%, transparent 24%);
-  background-size: var(--dot-pitch) calc(2 * var(--dot-row));
-  background-position: center;
+    radial-gradient(circle var(--dot-radius), var(--eye-dot) 58%, transparent),
+    radial-gradient(circle var(--dot-radius), var(--eye-dot) 58%, transparent);
+  background-size: var(--dot-pitch) var(--dot-row);
+  background-position: center, calc(50% + var(--dot-pitch) / 2) calc(50% + var(--dot-row) / 2);
   content: "";
 }
 
@@ -119,12 +221,14 @@ body {
 
 [data-expression="annoyed"] .status-bar {
   --bar-core: #ffdea1;
+  --bar-shine: #fff1d4;
   --bar-edge: #ffa842;
   --bar-glow: #ff880080;
 }
 
 [data-expression="annoyed"] .eye {
   --eye-fill: #ffac36;
+  --eye-mid: #ff931e;
   --eye-rim: #f56d00;
   --eye-glow: #ff8400;
   --eye-halo: #f8750070;
@@ -138,12 +242,14 @@ body {
 
 [data-expression="upset"] .status-bar {
   --bar-core: #ffadab;
+  --bar-shine: #ffd0cb;
   --bar-edge: #ff5559;
   --bar-glow: #ff193380;
 }
 
 [data-expression="upset"] .eye {
   --eye-fill: #ff383d;
+  --eye-mid: #f7202d;
   --eye-rim: #c7051a;
   --eye-glow: #ff1933;
   --eye-halo: #ff001570;
@@ -177,14 +283,14 @@ body {
 
 @keyframes glance {
   0%, 11%, 50%, 61%, 100% { transform: translateX(0); }
-  2%, 8% { transform: translateX(calc(3.5 * var(--unit))); }
-  52%, 58% { transform: translateX(calc(-3.5 * var(--unit))); }
+  2%, 8% { transform: translateX(var(--glance-distance, calc(3.5 * var(--unit)))); }
+  52%, 58% { transform: translateX(calc(-1 * var(--glance-distance, calc(3.5 * var(--unit))))); }
 }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(calc(-1 * var(--unit))); }
-  75% { transform: translateX(var(--unit)); }
+  25% { transform: translateX(calc(-0.65 * var(--unit))); }
+  75% { transform: translateX(calc(0.65 * var(--unit))); }
 }
 
 @media (prefers-reduced-motion: reduce) {

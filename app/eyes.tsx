@@ -1,7 +1,16 @@
 "use client";
 
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useRef, useSyncExternalStore } from "react";
+import type { CSSProperties } from "react";
 import { faceReducer, neutralFace, RESET_AFTER_MS, UPSET_HOLD_MS } from "./expression";
+import { Faceplate } from "./faceplate";
+import { showsHousing } from "./housing";
+import { isKioskPoke, kioskGeometryStyle } from "./kiosk-geometry";
+
+function subscribeToLocation(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
 
 function squashPressedEye(target: EventTarget) {
   if (!(target instanceof Element) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -18,6 +27,12 @@ function squashPressedEye(target: EventTarget) {
 
 export function Eyes() {
   const [face, dispatch] = useReducer(faceReducer, neutralFace);
+  const stage = useRef<HTMLSpanElement>(null);
+  const housing = useSyncExternalStore(
+    subscribeToLocation,
+    () => showsHousing(window.location.search),
+    () => true,
+  );
 
   function poke() {
     dispatch({ type: "poke", now: performance.now() });
@@ -37,15 +52,19 @@ export function Eyes() {
 
   return (
     <button
-      className="screen"
+      className={housing ? "screen" : "screen kiosk"}
+      style={housing ? undefined : kioskGeometryStyle as CSSProperties}
       type="button"
       aria-label="Poke Devin"
       data-expression={face.expression}
       onPointerDown={(event) => {
-        if (event.isPrimary && event.button === 0) {
-          squashPressedEye(event.target);
-          poke();
+        if (!event.isPrimary || event.button !== 0) return;
+        if (!housing) {
+          const bounds = stage.current?.getBoundingClientRect();
+          if (!bounds || !isKioskPoke(event.clientX, event.clientY, bounds)) return;
         }
+        squashPressedEye(event.target);
+        poke();
       }}
       onContextMenu={(event) => event.preventDefault()}
       onKeyDown={(event) => {
@@ -55,12 +74,17 @@ export function Eyes() {
         if (event.detail === 0) poke();
       }}
     >
-      <span className="face" aria-hidden="true">
-        <span className="status-bar" />
-        <span className="eye-motion">
-          <span className="eye-pair">
-            <span className="eye-press"><span className="eye eye-left" /></span>
-            <span className="eye-press"><span className="eye eye-right" /></span>
+      <span className="stage" aria-hidden="true" ref={stage}>
+        {housing && <Faceplate />}
+        <span className="face">
+          <span className="status-slot"><span className="status-bar" /></span>
+          <span className="visor">
+            <span className="eye-motion">
+              <span className="eye-pair">
+                <span className="eye-press"><span className="eye eye-left" /></span>
+                <span className="eye-press"><span className="eye eye-right" /></span>
+              </span>
+            </span>
           </span>
         </span>
       </span>
