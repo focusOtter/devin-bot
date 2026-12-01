@@ -1,10 +1,10 @@
 export const calibration = {
   screen: { width: 154.56, height: 86.94 },
   pixels: { width: 1280, height: 720 },
-  eyeAperture: { width: 154, height: 75, radius: 30, centerX: 0, centerY: -9 },
+  eyeAperture: { width: 154, height: 71, radius: 30, centerX: 0, centerY: -7 },
   statusAperture: { width: 74, height: 12, radius: 5.5, centerX: 0, centerY: 36.5 },
   statusLight: { width: 68, height: 10 },
-  eyeSize: 61,
+  eyeSize: 60,
   eyeGap: 4,
 };
 

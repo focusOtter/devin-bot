@@ -61,15 +61,14 @@ screen center. The app maps those coordinates as `x = 640 + X × 8.282` and
 `y = 360 - Y × 8.282`, with no shell-to-screen offset. Smaller windows scale
 the same 16:9 layout uniformly.
 
-| Opening or light | Size and center | Projected bounds at 1280 × 720, before screen clipping |
+| Opening or light | Size and center | Projected bounds at 1280 × 720 |
 | --- | --- | --- |
-| Eye pill | 154 × 75 mm, R30, 9 mm below center | x 2.3…1277.7, y 124.0…745.1, radius 248.4 px |
+| Eye pill | 154 × 71 mm, R30, 7 mm below center | x 2.3…1277.7, y 124.0…712.0, radius 248.4 px |
 | Status window | 74 × 12 mm, R5.5, 36.5 mm above center | x 333.6…946.4, y 8.0…107.4, radius 45.5 px |
 | Lit status pill | 68 × 10 mm, centered in the status window | x 358.4…921.6, y 16.3…99.1, radius 41.4 px |
 
-The status window sits entirely over active pixels, with a 3 mm horizontal
-and 1 mm vertical margin per side around the light. Neither the window nor
-the light responds to pokes. The eye opening extends 3.03 mm (25.1 px) below
-the active area: only its on-screen portion can display the visor or receive
-pokes. The two 61 mm eyes and 4 mm gap span 126 mm (82% of the pill width)
-and fit on screen. Check the aperture and touch alignment on the assembled unit.
+Both openings sit entirely over active pixels. The status window leaves
+a 3 mm horizontal and 1 mm vertical margin per side around the light.
+Neither the window nor the light responds to pokes. The two 60 mm eyes and
+4 mm gap span 124 mm (80.5% of the pill width). Check the aperture and touch
+alignment on the assembled unit.

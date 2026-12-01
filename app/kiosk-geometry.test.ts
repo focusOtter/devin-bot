@@ -5,10 +5,11 @@ it("projects the CAD eye opening and its rounded hit boundary to native pixels",
   expect(eyeOpening.left).toBeCloseTo(2.32);
   expect(eyeOpening.top).toBeCloseTo(123.98);
   expect(eyeOpening.width).toBeCloseTo(1275.36);
-  expect(eyeOpening.height).toBeCloseTo(621.12);
+  expect(eyeOpening.height).toBeCloseTo(587.99);
   expect(eyeOpening.radiusX).toBeCloseTo(248.45);
   expect(eyeOpening.radiusY).toBeCloseTo(248.45);
-  expect(eyeOpening.top + eyeOpening.height - calibration.pixels.height).toBeCloseTo(25.09);
+  expect(eyeOpening.top + eyeOpening.height).toBeCloseTo(711.97);
+  expect(eyeOpening.top + eyeOpening.height).toBeLessThan(calibration.pixels.height);
   expect(parseFloat(kioskGeometryStyle["--visor-radius-x"]) / 100 * eyeOpening.width).toBeCloseTo(eyeOpening.radiusX);
   expect(parseFloat(kioskGeometryStyle["--visor-radius-y"]) / 100 * eyeOpening.height).toBeCloseTo(eyeOpening.radiusY);
 });
@@ -38,7 +39,7 @@ it("rejects raw touches just outside the rounded opening, even when the stage is
   expect(hit(640, 62)).toBe(false);
   expect(hit(20, 137)).toBe(false);
   expect(hit(20, 426)).toBe(true);
-  expect(hit(640, 715)).toBe(true);
-  expect(hit(640, 719)).toBe(true);
+  expect(hit(640, 711)).toBe(true);
+  expect(hit(640, 713)).toBe(false);
   expect(hit(640, 720)).toBe(false);
 });
