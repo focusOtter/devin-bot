@@ -52,6 +52,8 @@ The display has no separate power input. It is powered by the Pi through the sup
 3. Plug the three-hole GPIO housing vertically into the **top-right** of the GPIO header so it spans the outer row's first three positions.
 4. The orientation is critical on both Pi 3 and Pi 5: the red 5 V conductor belongs at **pin 2**, the blank middle hole sits over **pin 4**, and the black ground conductor belongs at **pin 6**.
 
+![Pi 5 GPIO power plug pin placement](pi5-display-power-pins.png)
+
 Do not improvise a different GPIO pinout. Raspberry Pi warns that incorrect connection can damage the display.
 
 ## 4. Mount the Pi on the display
