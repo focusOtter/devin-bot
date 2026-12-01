@@ -22,14 +22,14 @@ Confirmed approval frame from Michael:
 | 1:15-1:55 | How it works | Screen capture plus three crinkly-paper cards | Michael voiceover |
 | 1:55-2:55 | Build story | Housing, display, Pi, wiring, and real print or assembly footage | Michael voiceover |
 | 2:55-3:20 | Honest rough edge | The fixed kiosk-installer flaw, unless a better real build issue emerges | Michael voiceover |
-| 3:20-3:45 | Design details | Closeups of rounded-square eyes, dot texture, glow, status bar | Michael voiceover |
+| 3:20-3:45 | Design details | Closeups of the smaller eyes, eye pill, status opening, recessed shell, and rounded corners | Michael voiceover |
 | 3:45-4:00 | Conclusion | Michael on camera, then final red-to-blue reaction shot | Michael on camera |
 
 ## Before you hit record
 
-- Do not schedule the final shoot yet. The housing is being redesigned around a landscape head, nothing has printed, and nothing is wired. The launch video needs the assembled physical bot, not only the browser prototype.
-- Treat boot-to-face as unverified until Michael's bench test. The kiosk setup is written in PR #6 but has not run on the real Pi yet. Once verified, confirm Chromium kiosk has no browser chrome and no screen blanking. The cursor is not deliberately hidden, but it should not appear in a touch-only setup unless a mouse is plugged in and moved.
-- Do not assume the final display rotation or touch mapping yet. The panel is natively 720x1280 portrait, but Michael wants a horizontal head. 3D Print and Electronics need to confirm how the landscape housing, eyes layout, rotation, and touch mapping work together.
+- Do not schedule the final shoot yet. The landscape housing design is merged, but nothing has printed, nothing is wired, and no bench test has run. The launch video needs the assembled physical bot, not only the browser prototype. Shoot timing is set with Devin Bot Lead, which owns the build.
+- Treat boot-to-face as unverified until Michael's bench test. The kiosk setup exists but has not run on the real Pi yet. Once verified, confirm Chromium kiosk has no browser chrome and no screen blanking. The cursor is not deliberately hidden, but it should not appear in a touch-only setup unless a mouse is plugged in and moved.
+- Treat display rotation and touch mapping on the real Pi as unverified until the bench test. The panel is natively 720x1280 portrait; the kiosk plan rotates the desktop output to a 1280x720 landscape viewport inside the labwc session so touch mapping follows automatically.
 - Use a dark room with controlled ambient light so the blue, amber, and red glow read on camera.
 - Lock off the main horizontal camera. Frame the bot slightly off-center with space for captions.
 - Record a second macro angle of the touchscreen and at least one wide shot showing the whole head.
@@ -130,7 +130,7 @@ After eight seconds without input it returns to neutral.
 
 **1:15-1:55**
 
-[Use updated landscape screen capture here once the new eyes layout exists. Until then, the legacy portrait prototype can only demonstrate the state machine and must be labeled as prototype footage. Cut to the crinkly-paper cards for the state machine beat.]
+[Use a fresh 1280x720 landscape screen capture of the production eyes URL with `?housing=0`. That capture is accurate for the merged eyes layout and state machine, but it is not a substitute for the physical bot. Cut to the crinkly-paper cards for the state machine beat.]
 
 This is not a looping video.
 
@@ -168,17 +168,25 @@ Touch is the whole interface.
 
 The hardware is what makes the face feel physical.
 
-The touchscreen sits inside a 3D printed head.
+The touchscreen sits inside a wide 3D printed head.
 
-The head uses a landscape touchscreen face.
+The shell is a landscape face with angled corner cuts and small rounded outer corners.
+
+The front shell and rear cover print in blue glow PLA.
+
+The blackout bezel, retention frame, and screw caps print in black PLA.
 
 The Raspberry Pi 3 sits behind the display.
 
 The eyes are drawn on the screen.
 
-The printed shell frames the display.
+A horizontal black eye pill frames the glowing eyes.
 
-[Insert the confirmed color split, face-plate shape, mounting detail, and any bezel or opening detail after 3D Print's landscape redesign lands. Do not reuse the portrait housing lines.]
+A separate status opening sits above the eyes.
+
+Only the eye pill accepts pokes; the status opening is display-only.
+
+[Locked to the merged housing: 236 x 164 mm shell, 38 mm corner cuts, 6 mm outer radii, continuous 10 mm recessed contour, 154 x 71 mm R30 eye opening centered 7 mm below center, and 74 x 12 mm R5.5 status opening centered 36.5 mm above center. Use closeups of these features once printed.]
 
 [Show exterior details, then interior details. If wires or alignment are messy, keep them honest but frame them cleanly.]
 
@@ -208,13 +216,15 @@ The fix preserves the entries that were already there.
 
 **3:20-3:45**
 
-[Macro closeups: rounded-square eye shape, dotted texture, glow falloff, top status bar, blink, sideways glance. Use slow push-ins.]
+[Macro closeups: the smaller rounded-square eyes, dotted texture, glow falloff, black eye pill, top status opening, recessed contour, angled corner cuts, and 6 mm rounded outer corners. Include blink and sideways glance. Use slow push-ins.]
 
 The eyes are not circles.
 
 They are rounded squares.
 
-That shape makes the face feel closer to the reference render.
+They are intentionally smaller than the first pass.
+
+The printed openings match the shape of the reference render.
 
 The dotted texture makes them read like an LED matrix instead of flat icons.
 
@@ -253,7 +263,7 @@ Required final footage:
 1. Hero poke pass on the assembled bot, wide enough to show the head and hand.
 2. Continuous macro pass of neutral, curious, happy, suspicious, annoyed, upset.
 3. Cooldown pass from red to amber to neutral.
-4. Exterior front, left, right, top, and power-access details.
+4. Exterior front, left, right, top, eye pill, status opening, recessed contour, rounded corners, and power-access details.
 5. Interior Pi, display, mounting, and wiring details.
 6. Michael intro and conclusion on camera.
 7. Installer-fix evidence, or a better real rough edge and its fix if one emerges.
@@ -291,22 +301,28 @@ Existing asset:
 | The app is a Next.js web app | Verified | PR #4 |
 | The bot target is a Raspberry Pi 3 with the official Touch Display 2 | Verified by Electronics | Electronics correction |
 | The panel is natively 720x1280 portrait | Verified by Electronics and PR #6 | Electronics correction, PR #6 |
-| Michael wants the display, eyes, and housing to move to a landscape head | Verified by 3D Print and Devin Bot Lead | Landscape housing correction |
-| Final display rotation, eyes layout, face-plate shape, and touch mapping for the landscape head | Not verified yet | 3D Print redesign plus Electronics confirmation |
+| The display, eyes, and housing are landscape | Verified in merged design and app PRs | PR #14, PR #21, PR #22 |
+| The shell is 236 x 164 mm with 38 mm corner cuts and 6 mm radii on all eight outer corners | Verified in merged design and app geometry | PR #21, PR #22 |
+| The eye opening is a horizontal 154 x 71 mm R30 pill centered 7 mm below center | Verified in merged design | PR #14, PR #22 |
+| The status opening is 74 x 12 mm R5.5 centered 36.5 mm above center | Verified in merged design | PR #14, PR #22 |
+| The front shell and rear cover print in blue glow PLA; the blackout bezel, retention frame, and screw caps print in black PLA | Verified in merged housing files | PR #14, PR #22 |
+| The eyes are 8% smaller, with spacing shrunk by the same amount and expressions/timings unchanged | Verified in the merged app | PR #21 |
+| In kiosk mode, only touches inside the eye pill count; the status opening and outside edges do not | Verified in the merged app touch contract | PR #14, `docs/TOUCH.md` |
+| Display rotation and touch mapping on the real Pi | Not verified yet | Michael's bench test |
 | The kiosk setup is written but has not run on the real Pi yet | Verified by Electronics | PR #6 |
 | Boot-to-face, no browser chrome, no screen blanking, and cursor behavior on the real Pi | Not verified yet | Michael's bench test |
 | There is no microphone or speaker in this iteration | Verified by Electronics | Electronics correction |
 | Nothing is wired yet, so there is no hardware rough edge yet | Verified by Electronics | Electronics correction |
 | The first kiosk-installer draft could wipe other startup entries if run twice; review caught and fixed it before the PR | Verified by Electronics | Electronics correction, PR #6 |
-| The earlier portrait housing design is being redesigned; nothing has printed yet | Verified by 3D Print | Landscape housing correction |
-| The final color split, face-plate shape, bezel shape, and any separate openings | Not verified yet | 3D Print redesign |
-| The touchscreen staying exposed enough for pokes to reach the app | Verified direction, final implementation unverified | 3D Print redesign plus bench test |
+| The final landscape housing design is merged; nothing has printed yet | Verified by 3D Print | PR #14, PR #22 |
+| Pi variant, physical standoff positions, screw engagement, micro-USB fit, cable loops, and thermal behavior | Not verified yet | Physical fit checks and bench test |
+| The touchscreen staying exposed enough for pokes to reach the app | Verified in software geometry, final physical implementation unverified | `docs/TOUCH.md` plus bench test |
 | The Pi 3 sitting behind the display | Verified direction, final mounting unverified | Hardware corrections |
 | Michael's motivation, the final printed result, and any future hardware rough edge | Not verified yet | Confirm with Michael or the finished build before recording |
 
 ## Lines to adjust after the physical build
 
-- When the landscape redesign lands, insert the confirmed color split, face-plate shape, mounting detail, and bezel or opening detail. Update every housing shot and caption that assumed portrait.
+- Insert real print, fit-check, wiring, mounting, closure, and power-on footage when the physical build starts. Do not use CAD renders as finished-hardware footage.
 - Reconfirm display rotation and touch mapping with Electronics before recording any kiosk or poke demo.
 - If the kiosk uses a production URL instead of the preview URL, say "the deployed app" rather than naming the preview.
 - If boot-to-eyes works on the final device, consider adding one line in the build scene: "When it powers on, it boots straight into the face." Record it only after Michael's real-Pi bench test verifies it.
