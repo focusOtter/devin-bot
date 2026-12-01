@@ -150,8 +150,8 @@ body {
 }
 
 .kiosk .status-bar {
-  top: var(--status-top);
-  width: 92%;
+  top: 50%;
+  width: var(--status-width);
   height: var(--status-height);
 }
 

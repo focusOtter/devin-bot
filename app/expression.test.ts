@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   ESCALATION_WINDOW_MS,
@@ -50,4 +51,12 @@ describe("faceReducer", () => {
       pokeAt(400 + RESET_AFTER_MS),
     );
   });
+});
+
+it("documents the current touch timing constants", () => {
+  const touchDoc = readFileSync(new URL("../docs/TOUCH.md", import.meta.url), "utf8");
+
+  for (const [name, ms] of Object.entries({ ESCALATION_WINDOW_MS, UPSET_HOLD_MS, RESET_AFTER_MS })) {
+    expect(touchDoc).toContain(`| \`${name}\` | ${ms.toLocaleString("en-US")} ms |`);
+  }
 });

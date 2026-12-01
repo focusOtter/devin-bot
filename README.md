@@ -16,6 +16,8 @@ fifth turns it red. After 4.5 seconds idle the red face softens to amber; after
 eight seconds idle it returns to neutral. Enter and Space also work when the face
 has keyboard focus. There is no sound or microphone access.
 
+See [touch phases](docs/TOUCH.md) for the input and expression rules.
+
 Run `npm test`, `npm run lint`, and `npm run build` to check the app locally.
 
 ### Deploy a preview
@@ -51,23 +53,22 @@ limits pokes to the exposed eye opening.
 
 #### Printed-faceplate calibration
 
-[`app/kiosk-geometry.ts`](app/kiosk-geometry.ts) uses the 7-inch active area from
+[`app/kiosk-geometry.ts`](app/kiosk-geometry.ts) owns the kiosk calibration and uses the 7-inch active area from
 [housing PR #14](https://github.com/focusOtter/devin-bot/pull/14): 154.56 × 86.94 mm
 at 1280 × 720 pixels, or 0.12075 mm per pixel (8.282 px/mm) on both axes. With
-CAD X right and Y up, the app maps coordinates relative to the active area's
-center as `x = 640 + (X - centerX) × 8.282` and
-`y = 360 - (Y - centerY) × 8.282`. We assume the screen's active area is centered
-on the shell; set `screen.centerX` / `screen.centerY` to the measured offset after
-assembly if needed. Smaller windows scale the same 16:9 layout uniformly.
+CAD X right and Y up, the revised CAD measures both openings from the active
+screen center. The app maps those coordinates as `x = 640 + X × 8.282` and
+`y = 360 - Y × 8.282`, with no shell-to-screen offset. Smaller windows scale
+the same 16:9 layout uniformly.
 
-| Opening | CAD size and center | Projected bounds at native resolution, before clipping |
+| Opening or light | Size and center | Projected bounds at 1280 × 720 |
 | --- | --- | --- |
-| Eye pill | 172 × 82 mm, R34, 6 mm below center | x −72.2…1352.2, y 70.1…749.2, radius 281.6 px |
-| Status slot | 78 × 10 mm, R4.8, 45 mm above center | x 317.0…963.0, y −54.1…28.7, radius 39.8 px |
+| Eye pill | 154 × 71 mm, R30, 7 mm below center | x 2.3…1277.7, y 124.0…712.0, radius 248.4 px |
+| Status window | 74 × 12 mm, R5.5, 36.5 mm above center | x 333.6…946.4, y 8.0…107.4, radius 45.5 px |
+| Lit status pill | 68 × 10 mm, centered in the status window | x 358.4…921.6, y 16.3…99.1, radius 41.4 px |
 
-The panel clips the outer sides and bottom of the eye pill, and only the lower
-3.47 mm (28.7 px) of the status slot has active pixels. The kiosk centers the
-light in that visible strip with a 1 mm vertical inset, and clips both the visor
-and its touch region to the actual opening. The two 68 mm eyes with a 4 mm gap
-span 140 mm inside the active display. Check the status slot, display offsets,
-and touch alignment on the assembled unit before finalizing calibration.
+Both openings sit entirely over active pixels. The status window leaves
+a 3 mm horizontal and 1 mm vertical margin per side around the light.
+Neither the window nor the light responds to pokes. The two 60 mm eyes and
+4 mm gap span 124 mm (80.5% of the pill width). Check the aperture and touch
+alignment on the assembled unit.
