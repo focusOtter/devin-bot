@@ -28,7 +28,9 @@ Push a feature branch to generate a Preview Deployment, then use its URL for
 touch testing before moving to the Pi.
 
 For housing alignment, tune `--eye-size`, `--eye-gap`, `--face-x`, and `--face-y`
-in `app/globals.css`.
+in `app/globals.css` for the default drawn face. The drawn shell uses the
+236 × 164 mm outline, 38 mm corner cuts, and 6 mm corner radius from the
+printed-shell design; see [`app/faceplate-outline.ts`](app/faceplate-outline.ts).
 
 ## Pi 3 kiosk hardware
 
@@ -69,6 +71,7 @@ the same 16:9 layout uniformly.
 
 Both openings sit entirely over active pixels. The status window leaves
 a 3 mm horizontal and 1 mm vertical margin per side around the light.
-Neither the window nor the light responds to pokes. The two 60 mm eyes and
-4 mm gap span 124 mm (80.5% of the pill width). Check the aperture and touch
+Neither the window nor the light responds to pokes. The two 55.2 mm eyes
+and 3.68 mm gap span 114.08 mm (74.1% of the pill width). Eye size and gap
+are independent of the pill's touch boundary. Check the aperture and touch
 alignment on the assembled unit.

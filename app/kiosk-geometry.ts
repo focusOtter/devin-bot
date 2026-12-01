@@ -4,8 +4,8 @@ export const calibration = {
   eyeAperture: { width: 154, height: 71, radius: 30, centerX: 0, centerY: -7 },
   statusAperture: { width: 74, height: 12, radius: 5.5, centerX: 0, centerY: 36.5 },
   statusLight: { width: 68, height: 10 },
-  eyeSize: 60,
-  eyeGap: 4,
+  eyeSize: 55.2,
+  eyeGap: 3.68,
 };
 
 export function projectAperture(aperture: typeof calibration.eyeAperture) {

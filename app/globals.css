@@ -1,8 +1,8 @@
 :root {
   color-scheme: dark;
   --unit: min(1vw, 1.7778vh);
-  --eye-size: calc(19.2 * var(--unit));
-  --eye-gap: calc(1.55 * var(--unit));
+  --eye-size: calc(17.664 * var(--unit));
+  --eye-gap: calc(1.426 * var(--unit));
   --face-x: 0px;
   --face-y: 0px;
 }

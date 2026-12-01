@@ -1,3 +1,5 @@
+import { faceplateOutline } from "./faceplate-outline";
+
 export function Faceplate() {
   return (
     <svg className="faceplate" viewBox="0 0 1280 720" focusable="false">
@@ -34,7 +36,7 @@ export function Faceplate() {
         </linearGradient>
       </defs>
       <path
-        d="M301 8H979Q993 8 1004 19L1149 163Q1161 175 1161 191V529Q1161 545 1149 557L1004 701Q993 712 979 712H301Q287 712 276 701L131 557Q119 545 119 529V191Q119 175 131 163L276 19Q287 8 301 8Z"
+        d={faceplateOutline}
         fill="url(#shell)"
         stroke="url(#shell-edge)"
         strokeWidth="3"
