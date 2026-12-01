@@ -20,7 +20,7 @@ cosmetic corner caps, with 6 mm radii on the shell's eight outer corners.
 ## Hardware intended by the CAD
 
 - Raspberry Pi Touch Display 2, 7-inch landscape.
-- Raspberry Pi 3 Model B/B+, mounted to the display as Raspberry Pi documents.
+- Raspberry Pi 3 Model B v1.2, mounted to the display as Raspberry Pi documents.
 - 4× M3 heat-set inserts for the rear-cover bosses, sized for the 4.2 mm
   diameter × 9 mm deep printed pilots.
 - 4× M3×10 mm rear-cover/retention-frame screws.
@@ -94,8 +94,8 @@ Slicer estimates from the supplied plates:
 
 ## Physical checks still required
 
-- Exact Pi variant (3B or 3B+), physical enclosure pitch/standoff positions,
-  supplied M2.5 screw length/thread engagement, and micro-USB boot fit.
+- Physical enclosure pitch/standoff positions, supplied M2.5 screw length/thread
+  engagement, and micro-USB boot fit.
 - Final DSI/GPIO cable loop shapes and a 30-minute thermal soak.
 - Shell center and active-screen center are coincident. The eye opening is
   154 × 71 mm centered 7 mm below center; the status opening is 74 × 12 mm

@@ -93,10 +93,10 @@ published dimensions are approximate.
   exterior shell face (5 mm front + 2.4 mm bezel + 6.46 mm display offset).
 - Pi mounting pattern on the display rear used after landscape rotation: 58 × 49 mm,
   using the display kit's supplied M2.5 screws; no separate shell Pi mount and no
-  support by connectors or solder joints. Pi orientation is normal landscape
-  viewed from the rear: GPIO along the top, USB/Ethernet right, DSI left,
-  micro-USB/HDMI bottom. The Pi board is 85 × 56 mm with up to 16 mm component
-  height.
+  support by connectors or solder joints. Michael's confirmed board is a Raspberry
+  Pi 3 Model B v1.2. Pi orientation is normal landscape viewed from the rear:
+  GPIO along the top, USB/Ethernet right, DSI left, micro-USB/HDMI bottom. The Pi
+  board is 85 × 56 mm with up to 16 mm component height.
 - Official-STEP rotation used in the CAD places Pi standoff centers at
   x = -37.79/+20.21 mm and y = ±24.5 mm relative to display center; because the
   Pi holes are offset along the board length, the board outline center is about
@@ -132,9 +132,9 @@ published dimensions are approximate.
 - Rear fastening positions are x = ±70 mm, y = ±67 mm so the retention columns
   and rear-cover screw seats clear the constant-distance diagonal cavity walls.
   Cosmetic front caps use the reference positions x = ±62 mm, y = ±67 mm.
-- Still physically confirm before full print: Pi 3B vs 3B+ identity, enclosure
-  pitch and standoff positions on the actual unit, supplied M2.5 screw length,
-  micro-USB boot fit, final cable loop shape, and thermal soak result.
+- Still physically confirm before full print: enclosure pitch and standoff
+  positions on the actual unit, supplied M2.5 screw length, micro-USB boot fit,
+  final cable loop shape, and thermal soak result.
 
 ### QA (`qa`)
 
