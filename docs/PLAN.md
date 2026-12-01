@@ -108,6 +108,10 @@ published dimensions are approximate.
   behind the retention frame. With 16 mm maximum components, the tallest-component
   plane is 38.32 mm and the rear-cover inner face is 56.8 mm, leaving about
   18.5 mm service-loop/air clearance (satisfying the no-compression requirement).
+- DSI FFC requirement from Electronics/Raspberry Pi: this is the 7-inch
+  Touch Display 2, so Pi 3 uses the supplied 15-way-to-15-way FFC and Pi 5
+  uses the supplied 22-way-to-15-way Standard–Mini Display FFC. The 22-way-to-22-way
+  Mini–Mini cable belongs to the 10-inch Touch Display 2 and is not correct here.
 - Cable requirement from Electronics: do not fold, pinch, crease, twist, or
   sharply strain the DSI ribbon. Use a single broad U-loop with inside bend
   radius at least 10 mm for the DSI ribbon and at least 20 mm for the GPIO power
@@ -120,8 +124,9 @@ published dimensions are approximate.
   25 mm of straight plug/boot projection from the Pi bottom edge plus gentle
   bend room; the 20 × 12 mm rear notch passes and strain-relieves the cable,
   not the whole plug. Use a right-angle plug only if Michael's physical fit test
-  fails. Keep the GPIO power cable path clear between Pi header pins 2 (5 V)
-  and 6 (ground) and display `J1`; no other power wiring is allowed.
+  fails. On both Pi 3 and Pi 5, keep the GPIO power cable path clear between
+  Pi header pin 2 (red, 5 V) and pin 6 (black, ground), with the cable's
+  blank middle hole over pin 4, and display `J1`; no other power wiring is allowed.
 - Passive cooling only: optional heatsink with up to 8 mm local SoC clearance,
   lower/rear intake and upper/rear exhaust, starting around 500–800 mm² open
   area per bank without exposing conductive PCB areas to fingers. Current rear

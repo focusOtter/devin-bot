@@ -10,7 +10,7 @@ Do every cable connection with the Pi unplugged from power.
 From the Touch Display 2 box:
 
 - 7-inch Touch Display 2
-- **15-way to 15-way** DSI flat flexible cable (FFC). Do not use the 22-way cable; that one is for Pi 5.
+- **15-way to 15-way** DSI flat flexible cable (FFC) for Pi 3. For this 7-inch display, Pi 5 instead uses the supplied **22-way to 15-way Standard–Mini Display FFC**; the **22-way to 22-way Mini–Mini** cable is only for the 10-inch Touch Display 2 and is not correct here.
 - supplied GPIO power cable
 - supplied M2.5 screws
 
@@ -49,8 +49,10 @@ The display has no separate power input. It is powered by the Pi through the sup
 
 1. Plug the smaller end of the supplied GPIO power cable into `J1` on the Touch Display 2.
 2. Hold the Pi with its USB and Ethernet ports facing **down**.
-3. Plug the three-pin GPIO end vertically into the **top-right** of the GPIO header.
-4. The orientation is critical: the red 5 V conductor belongs at **pin 2** (top-right) and the black ground conductor is at **pin 6**.
+3. Plug the three-hole GPIO housing vertically into the **top-right** of the GPIO header so it spans the outer row's first three positions.
+4. The orientation is critical on both Pi 3 and Pi 5: the red 5 V conductor belongs at **pin 2**, the blank middle hole sits over **pin 4**, and the black ground conductor belongs at **pin 6**.
+
+![Pi 5 GPIO power plug pin placement](pi5-display-power-pins.png)
 
 Do not improvise a different GPIO pinout. Raspberry Pi warns that incorrect connection can damage the display.
 
@@ -68,8 +70,8 @@ Power enters only through the Pi's micro-USB input:
 
 ```text
  mains supply → quality 5 V / 2.5 A micro-USB supply → Pi 3 micro-USB
- Pi GPIO pin 2/6 area → supplied GPIO power cable → display J1
- Pi DISPLAY/DSI connector → 15-way FFC → display DSI connector (video + touch)
+ Pi GPIO pin 2 (red, 5 V) and pin 6 (black, GND), with the blank hole over pin 4 → supplied GPIO power cable → display J1
+ Pi DISPLAY/DSI connector → correct board-specific FFC (15-to-15 for Pi 3, 22-to-15 for Pi 5) → display DSI connector (video + touch)
 ```
 
 Use a 2.5 A-class or better supply. The display is listed at roughly 2.4 W total and its backlight at about 5 V / 450 mA, while Chromium kiosk operation raises Pi consumption. Low-current phone chargers or long/thin cables can cause under-voltage warnings.
