@@ -44,16 +44,16 @@ display_clearance = 0.6
 # The eye pill matches the 53.1 × 26.55 unit visor; the status pill sits at
 # 21.9% of the stage height, 24.43 mm above display center.
 eye_aperture_width = 154.0
-eye_aperture_height = 75.0
+eye_aperture_height = 71.0
 eye_aperture_radius = 30.0
-eye_aperture_y = -9.0
+eye_aperture_y = -7.0
 status_aperture_width = 74.0
 status_aperture_height = 12.0
 status_aperture_radius = 5.5
 status_aperture_y = 36.5
 face_recess_depth = 1.3
 eye_recess_width = 174.0
-eye_recess_height = 95.0
+eye_recess_height = 91.0
 eye_recess_radius = 40.0
 status_recess_width = 94.0
 status_recess_height = 32.0

@@ -65,10 +65,10 @@
   "faceplate_openings": {
     "eye_pill_mm": [
       154.0,
-      75.0
+      71.0
     ],
     "eye_pill_radius_mm": 30.0,
-    "eye_pill_center_y_mm": -9.0,
+    "eye_pill_center_y_mm": -7.0,
     "status_pill_mm": [
       74.0,
       12.0

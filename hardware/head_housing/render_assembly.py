@@ -15,7 +15,7 @@ def cad_to_mesh(shape):
 def eye_mesh(x):
     shape = (
         cq.Workplane('XY')
-        .center(x, -9.0)
+        .center(x, -7.0)
         .rect(68, 68)
         .extrude(0.8)
         .edges('|Z')
