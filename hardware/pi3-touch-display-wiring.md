@@ -49,8 +49,8 @@ The display has no separate power input. It is powered by the Pi through the sup
 
 1. Plug the smaller end of the supplied GPIO power cable into `J1` on the Touch Display 2.
 2. Hold the Pi with its USB and Ethernet ports facing **down**.
-3. Plug the three-pin GPIO end vertically into the **top-right** of the GPIO header.
-4. The orientation is critical: the red 5 V conductor belongs at **pin 2** (top-right) and the black ground conductor is at **pin 6**.
+3. Plug the two-pin GPIO housing vertically into the **top-right** of the GPIO header, leaving **pin 2 empty**.
+4. The orientation is critical on both Pi 3 and Pi 5: the red 5 V conductor belongs at **pin 4** and the black ground conductor belongs at **pin 6**.
 
 Do not improvise a different GPIO pinout. Raspberry Pi warns that incorrect connection can damage the display.
 
@@ -68,7 +68,7 @@ Power enters only through the Pi's micro-USB input:
 
 ```text
  mains supply → quality 5 V / 2.5 A micro-USB supply → Pi 3 micro-USB
- Pi GPIO pin 2/6 area → supplied GPIO power cable → display J1
+ Pi GPIO pins 4 (red, 5 V) and 6 (black, GND), with pin 2 empty → supplied GPIO power cable → display J1
  Pi DISPLAY/DSI connector → 15-way FFC → display DSI connector (video + touch)
 ```
 
