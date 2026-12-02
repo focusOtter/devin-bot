@@ -79,8 +79,22 @@ def render(name, camera, zoom=1.0):
     plotter.close()
 
 
+def render_rear_cover_detail():
+    plotter = pv.Plotter(off_screen=True, window_size=(1200, 900))
+    mesh = pv.read(str(OUT / 'stl' / '04-rear-cover-blue.stl'))
+    plotter.add_mesh(mesh, color='#167bb4', smooth_shading=False, ambient=0.35, diffuse=0.7, specular=0.15)
+    plotter.set_background('#101018')
+    plotter.add_light(pv.Light(position=(100, -100, 250), focal_point=(0, 0, 58), intensity=0.85))
+    plotter.add_light(pv.Light(position=(-120, 90, 190), focal_point=(0, 0, 58), intensity=0.45))
+    plotter.camera_position = [(0, -2, 470), (0, 0, 58), (0, 1, 0)]
+    plotter.camera.zoom(0.82)
+    plotter.screenshot(str(OUT / 'renders' / 'rear-cover-detail.png'), transparent_background=False)
+    plotter.close()
+
+
 # Exterior front is at z=0; positive z is inside/backwards.
 render('assembled-front.png', [(0, -4, -430), (0, 0, 24), (0, 1, 0)], 0.86)
 render('assembled-three-quarter.png', [(315, -205, -330), (0, 0, 25), (0, 1, 0)], 0.9)
 render('assembled-rear.png', [(285, -165, 340), (0, 0, 30), (0, 1, 0)], 0.9)
+render_rear_cover_detail()
 print('rendered')
