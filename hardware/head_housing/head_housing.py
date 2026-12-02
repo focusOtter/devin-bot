@@ -399,9 +399,9 @@ def rear_cover():
     )
     part = part.cut(notch)
 
-    # Cable-tie/strain-relief slots just inside the power notch.
+    # Cable-tie/strain-relief slots inside the power notch, enclosed by about 1.7 mm.
     for x in (power_slot_center_x - 9, power_slot_center_x + 9):
-        part = part.cut(rounded_prism(3.2, 9.0, 1.4, cover_thickness + 0.4, z=-0.2, x=x, y=-cover_height / 2 + 18))
+        part = part.cut(rounded_prism(3.2, 9.0, 1.4, cover_thickness + 0.4, z=-0.2, x=x, y=-cover_height / 2 + 22))
     return part
 
 

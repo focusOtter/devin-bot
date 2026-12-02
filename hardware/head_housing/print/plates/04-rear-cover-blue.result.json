@@ -1,39 +1,39 @@
 {
     "error_string": "Success.",
     "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 142.37890625,
+    "peak_rss_mb": 145.65234375,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
         {
             "feature_type_times": {
-                "Bottom surface": 882.84423828125,
-                "Bridge": 1158.866455078125,
-                "Brim": 150.00155639648438,
+                "Bottom surface": 881.0836791992188,
+                "Bridge": 1157.1051025390625,
+                "Brim": 147.29757690429688,
                 "Custom": 361.1857604980469,
                 "Flush": 29.0,
-                "Gap infill": 4.154873371124268,
-                "Inner wall": 497.9277038574219,
-                "Internal solid infill": 1799.7069091796875,
-                "Outer wall": 338.658935546875,
-                "Overhang wall": 18.23972511291504,
-                "Sparse infill": 553.409912109375,
-                "Top surface": 568.4298095703125,
-                "Travel": 282.5984191894531,
-                "Undefined": 266.9775695800781
+                "Gap infill": 7.736076831817627,
+                "Inner wall": 502.74444580078125,
+                "Internal solid infill": 1799.251953125,
+                "Outer wall": 341.7088623046875,
+                "Overhang wall": 18.24211883544922,
+                "Sparse infill": 554.4503784179688,
+                "Top surface": 569.2311401367188,
+                "Travel": 293.1728820800781,
+                "Undefined": 277.5520324707031
             },
             "filament_change_times": 0,
             "filaments": [
                 {
                     "filament_id": "GFA00",
                     "id": 1,
-                    "main_used_g": 77.25720977783203,
-                    "total_used_g": 77.25720977783203
+                    "main_used_g": 77.26102447509766,
+                    "total_used_g": 77.26102447509766
                 }
             ],
             "id": 1,
             "layer_filament_change": 0,
-            "main_predication": 6225.96923828125,
+            "main_predication": 6243.15087890625,
             "obj_cached_cnt": 0,
             "objects": [
                 {
@@ -47,49 +47,49 @@
                     },
                     "id": 5,
                     "name": "04-rear-cover-blue.stl",
-                    "triangle_count": 21980
+                    "triangle_count": 22636
                 }
             ],
             "times": {
                 "conflict_check_time": 0,
-                "detect_overhangs_time": 28,
-                "export_gcode_time": 441,
+                "detect_overhangs_time": 19,
+                "export_gcode_time": 397,
                 "flush_plan_time": 0,
-                "generate_support_material_time": 111,
-                "infill_generate_time": 471,
-                "infill_time": 856,
+                "generate_support_material_time": 130,
+                "infill_generate_time": 468,
+                "infill_time": 862,
                 "ironing_time": 0,
-                "make_perimeters_time": 496,
+                "make_perimeters_time": 598,
                 "multifilament_segment_2d_time": 0,
-                "other_slice_time": 5,
-                "prepare_infill_time": 385,
+                "other_slice_time": 3,
+                "prepare_infill_time": 394,
                 "region_split_time": 1,
-                "skirt_brim_time": 56,
-                "slice_layers_time": 175,
-                "sliced_time": 2056,
-                "sliced_time_with_cache": 497,
+                "skirt_brim_time": 52,
+                "slice_layers_time": 180,
+                "sliced_time": 2122,
+                "sliced_time_with_cache": 449,
                 "support_detect_time": 0,
                 "support_interface_time": 0,
                 "support_normal_generate_time": 0,
                 "support_toolpath_time": 0,
                 "support_tree_generate_time": 0,
-                "toolpath_time": 54,
-                "wall_time": 320,
-                "wipe_tower_time": 9
+                "toolpath_time": 52,
+                "wall_time": 417,
+                "wipe_tower_time": 7
             },
-            "total_predication": 6629.50341796875,
-            "triangle_count": 21980,
+            "total_predication": 6646.68505859375,
+            "triangle_count": 22636,
             "warning_message": ""
         }
     ],
     "sparse_infill_density": 20.0,
     "times": {
-        "export_3mf_time": 232,
+        "export_3mf_time": 238,
         "export_slicedata_time": 0,
-        "export_time": 235,
-        "import_time": 44,
+        "export_time": 240,
+        "import_time": 33,
         "load_slicedata_time": 0,
-        "prepare_time": 65
+        "prepare_time": 52
     },
     "wall_loops": 3
 }
