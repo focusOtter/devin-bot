@@ -1,7 +1,7 @@
 # Devin bot head housing
 
 Parametric CadQuery housing for a Raspberry Pi Touch Display 2 (7-inch landscape)
-with a Raspberry Pi 3 mounted behind it. The design follows Michael's blue-bot
+with a Raspberry Pi 5 mounted behind it. The design follows Michael's blue-bot
 reference as a wide landscape object: faceted blue shell, stepped recessed
 contour, horizontal black eye pill, separate status pill above it, and four
 cosmetic corner caps, with 6 mm radii on the shell's eight outer corners.
@@ -20,7 +20,7 @@ cosmetic corner caps, with 6 mm radii on the shell's eight outer corners.
 ## Hardware intended by the CAD
 
 - Raspberry Pi Touch Display 2, 7-inch landscape.
-- Raspberry Pi 3 Model B/B+, mounted to the display as Raspberry Pi documents.
+- Raspberry Pi 5, mounted to the display as Raspberry Pi documents.
 - 4× M3 heat-set inserts for the rear-cover bosses, sized for the 4.2 mm
   diameter × 9 mm deep printed pilots.
 - 4× M3×10 mm rear-cover/retention-frame screws.
@@ -51,14 +51,14 @@ Slicer estimates from the supplied plates:
 | 01-front-shell-blue | 5 hr 2 min | 241.8 g |
 | 02-blackout-bezel-black | 52 min | 34.3 g |
 | 03-retention-frame-black | 1 hr 6 min | 37.4 g |
-| 04-rear-cover-blue | 1 hr 44 min | 78.8 g |
+| 04-rear-cover-blue | 1 hr 44 min | 77.3 g |
 | 05-screw-cap-black-x4 | 8 min | 0.7 g |
 
 ## Assembly order
 
 1. Heat-set the four M3 inserts into the rear-facing bosses in the front shell.
 2. Slide the black bezel into the front shell behind the blue face opening.
-3. Bench-assemble the Pi 3 and Touch Display 2 according to Raspberry Pi's
+3. Bench-assemble the Pi 5 and Touch Display 2 according to Raspberry Pi's
    instructions; do not fold or sharply bend the DSI ribbon.
 4. Lower the display/Pi assembly into the shell from the rear. The bezel is
    captured between the blue front shell and display glass; do not compress or
@@ -68,7 +68,7 @@ Slicer estimates from the supplied plates:
    allow small positional tolerance.
 6. Route the DSI ribbon and GPIO power cable in gentle service loops, clear of
    screw bosses and shell seams.
-7. Strain-relieve the incoming micro-USB power cable through the rear notch and
+7. Strain-relieve the incoming USB-C power cable through the rear notch and
    cable-tie slots before closing the cover.
 8. Install the rear cover with four M3×10 screws; each screw passes through the
    cover and a retention-frame column before threading into a front-shell insert.
@@ -77,7 +77,7 @@ Slicer estimates from the supplied plates:
 ## Electronics constraints now represented in the CAD
 
 - Pi orientation is normal landscape viewed from the rear: GPIO top,
-  USB/Ethernet right, DSI left, micro-USB/HDMI bottom; HDMI is unused.
+  USB/Ethernet right, USB-C/micro-HDMI/MIPI bottom; HDMI is unused.
 - The Pi mounts directly to the display's integral 8.5 mm standoffs with the
   supplied M2.5 screws; there is no separate shell Pi mount.
 - Official STEP geometry places the display enclosure mounting surface 6.46 mm
@@ -86,16 +86,18 @@ Slicer estimates from the supplied plates:
   is about 18.5 mm behind a 16 mm tallest-component plane.
 - Keep DSI bends at 10 mm radius or greater, GPIO-power bends at 20 mm or
   greater, and never compress either cable with the rear cover.
-- Michael's straight micro-USB cable is the baseline. Reserve about 25 mm of
-  plug/boot projection below the Pi plus gentle bend room; the 20 × 12 mm rear
-  notch is only for the cable and strain relief.
-- Passive cooling only: lower/rear intake, upper/rear exhaust, and up to 8 mm
-  local SoC clearance for an optional heatsink.
+- Michael's straight USB-C cable is the baseline. Reserve about 25 mm of
+  plug/boot projection below the Pi plus gentle bend room; the 23 × 16 mm rear
+  notch is centered at x = -30.1 mm under the Pi 5 USB-C port and is sized at
+  23 × 16 mm so the official straight plug boot can pass during cable service.
+- Cooling: passive only, with a low-profile heatsink within the existing 8 mm
+  SoC allowance, lower/rear intake and upper/rear exhaust banks at about
+  780 mm² each, plus a roughly 940 mm² midline vent bank behind the Pi 5.
 
 ## Physical checks still required
 
-- Exact Pi variant (3B or 3B+), physical enclosure pitch/standoff positions,
-  supplied M2.5 screw length/thread engagement, and micro-USB boot fit.
+- Physical enclosure pitch/standoff positions, supplied M2.5 screw length/thread
+  engagement, and USB-C plug/boot fit.
 - Final DSI/GPIO cable loop shapes and a 30-minute thermal soak.
 - Shell center and active-screen center are coincident. The eye opening is
   154 × 71 mm centered 7 mm below center; the status opening is 74 × 12 mm

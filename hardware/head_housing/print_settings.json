@@ -59,9 +59,19 @@
     "display_mount_surface_depth_mm": 6.46,
     "pi_standoff_projection_mm": 8.5,
     "pi_standoff_pad_diameter_mm": 5.0,
-    "nominal_rear_service_loop_clearance_mm": 18.5
+    "nominal_rear_service_loop_clearance_mm": 18.5,
+    "pi5_usb_c_power_notch_center_x_mm": -30.1,
+    "pi5_power_notch_mm": [
+      23.0,
+      16.0
+    ],
+    "rear_vent_open_area": {
+      "upper_lower_banks_mm2_each": 780,
+      "midline_bank_mm2": 940,
+      "note": "nominal before print tolerance; passive cooling with low-profile heatsink"
+    }
   },
-  "orientation_note": "Landscape housing matching Michael reference: horizontal eye pill, separate status pill above, recessed contour rings, Touch Display 2 with Pi 3 in normal rear-view landscape orientation.",
+  "orientation_note": "Landscape housing matching Michael reference: horizontal eye pill, separate status pill above, recessed contour rings, Touch Display 2 with permanent Pi 5 in normal rear-view landscape orientation.",
   "faceplate_openings": {
     "eye_pill_mm": [
       154.0,

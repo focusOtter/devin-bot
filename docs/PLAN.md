@@ -146,9 +146,9 @@ published dimensions are approximate.
   tongue. Reserve at least 25 mm of straight, unobstructed insertion-axis
   projection beyond the Pi bottom edge before the cable bends; use 30 mm as the
   design target so the boot is never bent or compressed at the connector. The
-  existing 20 × 12 mm rear notch is not a plug pass-through (the straight boot
-  alone is nominally 19 × 12 mm); treat it as cable/strain-relief only, or enlarge
-  a service opening to about 23 × 16 mm if the boot must pass through. For an
+  revised 23 × 16 mm rear notch is sized so the nominally 19 × 12 mm straight
+  boot can pass during cable service, while the enclosed cable-tie slots provide
+  strain relief in normal use. For an
   unmeasured right-angle USB-C option, conservatively keep the same 30 mm
   insertion-axis envelope: the USB-C specification permits a 30 mm overall
   right-angle plug envelope, and the side-exiting cable must also have an
@@ -166,8 +166,9 @@ published dimensions are approximate.
   Pi 3, so a low-profile passive heatsink is now strongly recommended rather than
   a purely optional afterthought. Preserve up to 8 mm local height above the SoC
   for that heatsink. Keep lower/rear intake and upper/rear exhaust, do not reduce
-  the current roughly 600 mm² open area per bank, and use the upper end of the
-  prior 500–800 mm² range when the rear-cover redesign permits. Do not expose
+  the prior roughly 600 mm² open area per bank. The revised cover uses 26 × 3 mm
+  slots: about 780 mm² in each upper/lower bank and about 936 mm² in the added
+  midline bank before tolerance. Do not expose
   conductive PCB areas to fingers. Raspberry Pi throttles progressively from
   80–85 °C, so run the 30-minute kiosk thermal soak with the production URL;
   if the Pi approaches 80 °C, enlarge vents/improve heatsinking before considering

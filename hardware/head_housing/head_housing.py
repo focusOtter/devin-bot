@@ -90,10 +90,13 @@ boss_x = 70.0
 boss_y = 67.0
 front_cap_x = 62.0
 front_cap_y = 67.0
-vent_slot_width = 20.0
+vent_slot_width = 26.0
 vent_slot_height = 3.0
-power_slot_width = 20.0
-power_slot_height = 12.0
+power_slot_width = 23.0
+power_slot_height = 16.0
+# Pi 5 USB-C center is 11.2 mm from the board's left edge in the normal
+# landscape orientation; convert that board position into shell coordinates.
+power_slot_center_x = pi_board_center_x - pi_board_width / 2 + 11.2
 
 OUT = Path(__file__).resolve().parent
 
@@ -367,21 +370,38 @@ def rear_cover():
                 )
                 part = part.cut(slot)
 
-    # Rear power exit notch, with enough room for a straight micro-USB plug boot.
+    # Pi 5 supplemental midline vents behind the board and low-profile heatsink.
+    # Twelve narrow slots add about 940 mm² while staying finger-safe.
+    center_x_positions = [-54, -18, 18, 54]
+    for row_y in (-8, 0, 8):
+        for x in center_x_positions:
+            slot = rounded_prism(
+                vent_slot_width,
+                vent_slot_height,
+                1.35,
+                cover_thickness + 0.4,
+                z=-0.2,
+                x=x,
+                y=row_y,
+            )
+            part = part.cut(slot)
+
+    # Rear power exit notch aligned under the Pi 5 USB-C port. At 23 x 16 mm it
+    # also lets the official straight plug boot pass during cable service.
     notch = rounded_prism(
         power_slot_width,
         power_slot_height,
         3.0,
         cover_thickness + 0.4,
         z=-0.2,
-        x=0,
+        x=power_slot_center_x,
         y=-cover_height / 2 + power_slot_height / 2 - 0.2,
     )
     part = part.cut(notch)
 
-    # Cable-tie/strain-relief slots just inside the power notch.
-    for x in (-9, 9):
-        part = part.cut(rounded_prism(3.2, 9.0, 1.4, cover_thickness + 0.4, z=-0.2, x=x, y=-cover_height / 2 + 18))
+    # Cable-tie/strain-relief slots inside the power notch, enclosed by about 1.7 mm.
+    for x in (power_slot_center_x - 9, power_slot_center_x + 9):
+        part = part.cut(rounded_prism(3.2, 9.0, 1.4, cover_thickness + 0.4, z=-0.2, x=x, y=-cover_height / 2 + 22))
     return part
 
 
