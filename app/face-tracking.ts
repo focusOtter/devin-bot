@@ -14,6 +14,7 @@ export const gazeCalibration = {
   smoothingMs: 150,
   deadband: 0.09,
   faceHoldMs: 500,
+  minFaceScore: 0.7,
   matchingRadius: 0.16,
   switchAreaRatio: 1.25,
 };
@@ -132,7 +133,8 @@ export function followFace(
   reducedMotion = false,
 ): FaceFollow | null {
   const retained = previous && now < previous.holdUntil ? previous : null;
-  const face = selectFace(faces, retained?.face ?? null);
+  const eligibleFaces = faces.filter((face) => face.score >= gazeCalibration.minFaceScore);
+  const face = selectFace(eligibleFaces, retained?.face ?? null);
   if (!face) return retained?.face ? { ...retained, face: null } : retained;
   const { smoothingMs } = gazeCalibration;
   const elapsed = retained ? Math.min(now - retained.lastSeen, smoothingMs) : smoothingMs / 2;

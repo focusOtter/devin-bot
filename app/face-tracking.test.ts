@@ -170,6 +170,18 @@ describe("stable face following", () => {
       expect(followFace(missed, [nearbySmaller, returned], 160)?.face).toBe(returned);
     }
   });
+
+  it("ignores the logged lamp reflection and holds the last real gaze", () => {
+    const lamp = { x: 0.1071, y: 0.6152, w: 0.1789, h: 0.2956, score: 0.619 };
+    const realFace = { ...detection, score: gazeCalibration.minFaceScore };
+    expect(followFace(null, [lamp], 0)).toBeNull();
+
+    const followed = followFace(null, [lamp, realFace], 0)!;
+    expect(followed.face).toBe(realFace);
+    const missed = followFace(followed, [lamp], 80);
+    expect(missed).toEqual({ ...followed, face: null });
+    expect(followFace(missed, [lamp], followed.holdUntil)).toBeNull();
+  });
 });
 
 describe("tracking lifetime", () => {

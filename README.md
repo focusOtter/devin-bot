@@ -65,10 +65,11 @@ The socket sends JSON text messages, one per frame:
 
 `t` is Unix time in milliseconds. Box centers (`x`, `y`) and sizes (`w`, `h`)
 are normalized to 0–1 in the raw, unmirrored camera image, with the origin at
-the top left. `score` is confidence from 0–1. The app mirrors X, uses the
-largest box by area when acquiring a face, and sticks to that face unless
-another is clearly closer. It ignores malformed frames and data at least
-500 ms old, holds gaze through brief gaps, and backs off on reconnects.
+the top left. `score` is confidence from 0–1. The app mirrors X, ignores
+detections below 0.7 by default, and uses the largest eligible box by area
+when acquiring a face. It sticks to that face while detected unless another
+is clearly closer. It ignores malformed frames and data at least 500 ms old,
+holds gaze through brief gaps, and backs off on reconnects.
 
 For the production HTTPS kiosk, allow the eyes origin to reach the local
 tracker without a Chromium Local Network Access prompt. The tracker installer
@@ -89,8 +90,8 @@ on-device testing. The provisional field of view is 55° × 42°, based on a
 low-confidence estimate of 50–60° horizontal and 38–45° vertical. The
 forward-facing camera is 3 cm to the viewer's right and 9.5 cm above the eye
 center line, with an assumed viewing distance of 46 cm (about 1.5 feet).
-Gain, eye travel limits, smoothing, deadband, face hold time, and selection
-hysteresis are set there too.
+Gain, eye travel limits, smoothing, deadband, minimum face confidence, face
+hold time, and selection hysteresis are set there too.
 
 ### Deploy a preview
 
