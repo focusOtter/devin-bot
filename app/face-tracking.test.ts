@@ -171,16 +171,18 @@ describe("stable face following", () => {
     }
   });
 
-  it("ignores the logged lamp reflection and holds the last real gaze", () => {
-    const lamp = { x: 0.1071, y: 0.6152, w: 0.1789, h: 0.2956, score: 0.619 };
-    const realFace = { ...detection, score: gazeCalibration.minFaceScore };
-    expect(followFace(null, [lamp], 0)).toBeNull();
+  it("accepts a continuation at 0.45 and holds gaze when confidence falls below it", () => {
+    const belowMinimum = { ...detection, w: 0.25, score: 0.449 };
+    const continuation = { ...detection, score: 0.45 };
+    expect(followFace(null, [belowMinimum], 0)).toBeNull();
 
-    const followed = followFace(null, [lamp, realFace], 0)!;
-    expect(followed.face).toBe(realFace);
-    const missed = followFace(followed, [lamp], 80);
+    const acquired = followFace(null, [detection], 0);
+    const followed = followFace(acquired, [belowMinimum, continuation], 80)!;
+    expect(followed.face).toBe(continuation);
+    expect(followed.holdUntil).toBe(1080);
+    const missed = followFace(followed, [belowMinimum], 780);
     expect(missed).toEqual({ ...followed, face: null });
-    expect(followFace(missed, [lamp], followed.holdUntil)).toBeNull();
+    expect(followFace(missed, [belowMinimum], followed.holdUntil)).toBeNull();
   });
 });
 

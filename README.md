@@ -66,10 +66,16 @@ The socket sends JSON text messages, one per frame:
 `t` is Unix time in milliseconds. Box centers (`x`, `y`) and sizes (`w`, `h`)
 are normalized to 0–1 in the raw, unmirrored camera image, with the origin at
 the top left. `score` is confidence from 0–1. The app mirrors X, ignores
-detections below 0.7 by default, and uses the largest eligible box by area
+detections below 0.45 by default, and uses the largest eligible box by area
 when acquiring a face. It sticks to that face while detected unless another
 is clearly closer. It ignores malformed frames and data at least 500 ms old,
-holds gaze through brief gaps, and backs off on reconnects.
+holds gaze for up to 1 second after the last eligible face, and backs off on
+reconnects.
+
+Deploy the tracker with [acquisition and continuation gating](https://github.com/focusOtter/devin-bot/pull/40)
+before deploying this app threshold. The tracker requires a score of at least
+0.78 to acquire a new face, rejecting the known lamp reflection, and can emit
+lower raw scores for detections that continue the same track.
 
 For the production HTTPS kiosk, allow the eyes origin to reach the local
 tracker without a Chromium Local Network Access prompt. The tracker installer
