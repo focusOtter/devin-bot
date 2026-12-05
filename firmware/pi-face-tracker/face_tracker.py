@@ -246,7 +246,6 @@ class FaceTrackerServer:
         while self.clients:
             try:
                 await self.capture_once()
-                return
             except asyncio.CancelledError:
                 raise
             except Exception:
