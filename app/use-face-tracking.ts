@@ -52,9 +52,9 @@ export function useFaceTracking(debug: boolean) {
       }
     }
     const unsubscribe = subscribeToFaces(faceStreamSource(window.location.search), (frame) => {
-      if (!frame || faceFreshnessRemaining(frame, Date.now()) === 0) return;
       const now = performance.now();
-      const next = followFace(followed, frame.faces, now, reducedMotion.matches);
+      const faces = frame && faceFreshnessRemaining(frame, Date.now()) > 0 ? frame.faces : [];
+      const next = followFace(followed, faces, now, reducedMotion.matches);
       if (next === followed) return;
       followed = next;
       window.clearTimeout(holdTimer);

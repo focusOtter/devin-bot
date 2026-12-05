@@ -113,7 +113,7 @@ export function faceFreshnessRemaining(frame: FaceFrame, now: number) {
   return Math.max(0, Math.min(FACE_MAX_AGE_MS, frame.t + FACE_MAX_AGE_MS - now));
 }
 
-type FaceFollow = { face: Detection; gaze: Gaze; lastSeen: number; holdUntil: number };
+type FaceFollow = { face: Detection | null; gaze: Gaze; lastSeen: number; holdUntil: number };
 
 function smoothGaze(previous: Gaze, target: Gaze, elapsed: number, reducedMotion: boolean): Gaze {
   const { deadband, smoothingMs } = gazeCalibration;
@@ -133,7 +133,7 @@ export function followFace(
 ): FaceFollow | null {
   const retained = previous && now < previous.holdUntil ? previous : null;
   const face = selectFace(faces, retained?.face ?? null);
-  if (!face) return retained;
+  if (!face) return retained?.face ? { ...retained, face: null } : retained;
   const { smoothingMs } = gazeCalibration;
   const elapsed = retained ? Math.min(now - retained.lastSeen, smoothingMs) : smoothingMs / 2;
   return {

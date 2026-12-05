@@ -143,8 +143,9 @@ describe("stable face following", () => {
 
   it("keeps a face through brief empty frames and lets go when the hold expires", () => {
     const followed = followFace(null, [left], 100)!;
-    expect(followFace(followed, [], followed.holdUntil - 1)).toBe(followed);
-    expect(followFace(followed, [], followed.holdUntil)).toBeNull();
+    const missed = followFace(followed, [], followed.holdUntil - 1);
+    expect(missed).toEqual({ ...followed, face: null });
+    expect(followFace(missed, [], followed.holdUntil)).toBeNull();
   });
 
   it("keeps a matched face through close area changes and switches to a clearly larger one", () => {
@@ -153,8 +154,21 @@ describe("stable face following", () => {
     expect(followFace(followed, [{ ...right, w: 0.33 }, moved], 80)?.face).toBe(moved);
     const closer = { ...right, w: 0.39 };
     expect(followFace(followed, [moved, closer], 80)?.face).toBe(closer);
-    expect(followFace(followed, [right], 80)).toBe(followed);
+    expect(followFace(followed, [right], 80)).toEqual({ ...followed, face: null });
     expect(followFace(followed, [right], followed.holdUntil)?.face).toBe(right);
+  });
+
+  it("reacquires the largest face after a miss even when a smaller face is nearer the old box", () => {
+    const followed = followFace(null, [left], 0)!;
+    const nearbySmaller = { ...left, w: 0.28 };
+    const returned = { ...left, x: 0.35 };
+    expect(followFace(followed, [nearbySmaller, returned], 160)?.face).toBe(nearbySmaller);
+
+    for (const faces of [[], [right]]) {
+      const missed = followFace(followed, faces, 80);
+      expect(missed?.gaze).toBe(followed.gaze);
+      expect(followFace(missed, [nearbySmaller, returned], 160)?.face).toBe(returned);
+    }
   });
 });
 
