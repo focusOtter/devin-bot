@@ -54,6 +54,7 @@ origin_url="${DEVIN_BOT_EYES_ORIGIN:-https://devin-bot-one.vercel.app}"
 mkdir -p "$install_dir"
 install -m 0755 "$script_dir/face_tracker.py" "$install_dir/face_tracker.py"
 install -m 0755 "$script_dir/validate_face_tracker.py" "$install_dir/validate_face_tracker.py"
+install -m 0644 "$script_dir/face_detection_yunet_2023mar.onnx" "$install_dir/face_detection_yunet_2023mar.onnx"
 
 if [[ $skip_apt -eq 0 ]]; then
   echo "Installing/checking camera and Python packages..."
