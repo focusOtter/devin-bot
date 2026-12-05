@@ -116,7 +116,7 @@ class CameraProcessor:
             cascade = cv2.CascadeClassifier(face_cascade_path(cv2))
             if cascade.empty():
                 cascade = None
-        except RuntimeError:
+        except (RuntimeError, cv2.error):
             cascade = None
 
         self.use_yunet = False
