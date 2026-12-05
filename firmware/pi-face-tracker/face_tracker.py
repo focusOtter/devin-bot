@@ -81,6 +81,120 @@ def haar_score(weight: Any) -> float:
     return clamp(0.5 + value / 10.0, 0.05, 0.99)
 
 
+TRACK_ACQUIRE_SCORE = 0.78
+TRACK_CONTINUATION_SCORE = 0.45
+TRACK_MAX_AGE_FRAMES = 24
+TRACK_MAX_TRACKS = 4
+
+
+def box_iou(first: dict[str, float], second: dict[str, float]) -> float:
+    left = max(first["x"], second["x"])
+    top = max(first["y"], second["y"])
+    right = min(first["x"] + first["w"], second["x"] + second["w"])
+    bottom = min(first["y"] + first["h"], second["y"] + second["h"])
+    overlap = max(0.0, right - left) * max(0.0, bottom - top)
+    union = first["w"] * first["h"] + second["w"] * second["h"] - overlap
+    return overlap / union if union > 0.0 else 0.0
+
+
+def same_face(detection: dict[str, float], track: dict[str, float]) -> bool:
+    if box_iou(detection, track) >= 0.12:
+        return True
+    first_x = detection["x"] + detection["w"] / 2.0
+    first_y = detection["y"] + detection["h"] / 2.0
+    second_x = track["x"] + track["w"] / 2.0
+    second_y = track["y"] + track["h"] / 2.0
+    distance = ((first_x - second_x) ** 2 + (first_y - second_y) ** 2) ** 0.5
+    gate = 0.55 * max(min(detection["w"], detection["h"]), min(track["w"], track["h"]))
+    return distance <= gate
+
+
+def match_cost(detection: dict[str, float], track: dict[str, float]) -> float:
+    first_x = detection["x"] + detection["w"] / 2.0
+    first_y = detection["y"] + detection["h"] / 2.0
+    second_x = track["x"] + track["w"] / 2.0
+    second_y = track["y"] + track["h"] / 2.0
+    scale = max(1.0, (detection["w"] + track["w"] + detection["h"] + track["h"]) / 4.0)
+    distance = ((first_x - second_x) ** 2 + (first_y - second_y) ** 2) ** 0.5 / scale
+    return distance - box_iou(detection, track)
+
+
+def update_face_tracks(
+    tracks: list[dict[str, float]],
+    detections: list[dict[str, float]],
+    acquire_score: float = TRACK_ACQUIRE_SCORE,
+    continuation_score: float = TRACK_CONTINUATION_SCORE,
+    max_age_frames: int = TRACK_MAX_AGE_FRAMES,
+    max_tracks: int = TRACK_MAX_TRACKS,
+) -> list[dict[str, float]]:
+    """Return current-frame detections that are either confident or continue a track.
+
+    Low-confidence unmatched detections are suppressed. No track is emitted on a
+    missed frame: every returned box is a detection from the current frame.
+    """
+    candidates = [detection for detection in detections if detection["score"] >= continuation_score]
+    pairs: list[tuple[float, int, int]] = []
+    for track_index, track in enumerate(tracks):
+        for detection_index, detection in enumerate(candidates):
+            if same_face(detection, track):
+                pairs.append((match_cost(detection, track), track_index, detection_index))
+    adjacency: list[list[tuple[float, int]]] = [[] for _ in tracks]
+    for cost, track_index, detection_index in pairs:
+        adjacency[track_index].append((cost, detection_index))
+    for track_pairs in adjacency:
+        track_pairs.sort()
+
+    detection_to_track: dict[int, int] = {}
+
+    def augment(track_index: int, seen: set[int]) -> bool:
+        for _, detection_index in adjacency[track_index]:
+            if detection_index in seen:
+                continue
+            seen.add(detection_index)
+            other_track = detection_to_track.get(detection_index)
+            if other_track is None or augment(other_track, seen):
+                detection_to_track[detection_index] = track_index
+                return True
+        return False
+
+    for track_index in sorted(range(len(tracks)), key=lambda index: len(adjacency[index])):
+        augment(track_index, set())
+
+    matched_tracks: set[int] = set()
+    matched_detections: set[int] = set()
+    output: list[dict[str, float]] = []
+    for detection_index, track_index in detection_to_track.items():
+        matched_tracks.add(track_index)
+        matched_detections.add(detection_index)
+        detection = candidates[detection_index]
+        track = tracks[track_index]
+        track.update(detection)
+        track["hits"] = track.get("hits", 0) + 1
+        track["misses"] = 0
+        output.append(detection)
+
+    new_tracks: set[int] = set()
+    for detection_index, detection in enumerate(candidates):
+        if detection_index in matched_detections or detection["score"] < acquire_score:
+            continue
+        if len(tracks) < max_tracks:
+            track = dict(detection)
+            track["hits"] = 1
+            track["misses"] = 0
+            new_tracks.add(len(tracks))
+            tracks.append(track)
+        output.append(detection)
+
+    for index in range(len(tracks) - 1, -1, -1):
+        if index not in matched_tracks and index not in new_tracks:
+            tracks[index]["misses"] = tracks[index].get("misses", 0) + 1
+        if tracks[index]["misses"] > max_age_frames:
+            del tracks[index]
+
+    output.sort(key=lambda face: face["score"], reverse=True)
+    return output
+
+
 class CameraProcessor:
     def __init__(self, device: str, width: int, height: int, fps: float) -> None:
         self.device = device
@@ -94,6 +208,7 @@ class CameraProcessor:
         self.use_yunet = False
         self.face_detector: Any = None
         self.detector_input_size: tuple[int, int] | None = None
+        self.face_tracks: list[dict[str, float]] = []
         self.capture_thread: threading.Thread | None = None
         self.capture_stop = threading.Event()
         self.frame_condition = threading.Condition()
@@ -135,7 +250,7 @@ class CameraProcessor:
                     self.detector_model_path,
                     "",
                     input_size,
-                    score_threshold=0.6,
+                    score_threshold=TRACK_CONTINUATION_SCORE,
                 )
                 detector.setInputSize(input_size)
                 detector.detect(np.zeros((input_size[1], input_size[0], 3), dtype=np.uint8))
@@ -160,6 +275,7 @@ class CameraProcessor:
         self.latest_frame = None
         self.frame_sequence = 0
         self.last_processed_sequence = 0
+        self.face_tracks = []
         self.capture_thread = threading.Thread(target=self.capture_frames, args=(cap,), name="face-frame-capture", daemon=True)
         self.capture_thread.start()
         LOG.info("camera opened: %sx%s at %.2f fps requested mode %sx%s detector=%s", actual_width, actual_height, actual_fps, self.width, self.height, "yunet" if self.use_yunet else "haar")
@@ -204,6 +320,7 @@ class CameraProcessor:
                 self.latest_frame = None
                 self.frame_sequence = 0
                 self.last_processed_sequence = 0
+            self.face_tracks = []
             LOG.info("camera closed")
 
     def process_frame(self) -> str | None:
@@ -245,7 +362,7 @@ class CameraProcessor:
                         self.detector_model_path,
                         "",
                         input_size,
-                        score_threshold=0.6,
+                        score_threshold=TRACK_CONTINUATION_SCORE,
                     )
                     self.face_detector.setInputSize(input_size)
                     self.detector_input_size = input_size
@@ -278,7 +395,7 @@ class CameraProcessor:
                     minSize=(24, 24),
                 )
 
-        faces: list[dict[str, float]] = []
+        raw_faces: list[dict[str, float]] = []
         inverse = 1.0 / scale
         for index, detection in enumerate(detections):
             x, y, width, height = [float(value) * inverse for value in detection[:4]]
@@ -286,8 +403,17 @@ class CameraProcessor:
                 score = clamp(float(detection[-1]))
             else:
                 score = haar_score(weights[index]) if weights is not None and len(weights) > index else 0.0
-            faces.append(normalized_box(x, y, width, height, frame_width, frame_height, score))
+            raw_faces.append({"x": x, "y": y, "w": width, "h": height, "score": score})
 
+        if self.use_yunet:
+            tracked_faces = update_face_tracks(self.face_tracks, raw_faces)
+        else:
+            tracked_faces = raw_faces
+
+        faces = [
+            normalized_box(face["x"], face["y"], face["w"], face["h"], frame_width, frame_height, face["score"])
+            for face in tracked_faces
+        ]
         faces.sort(key=lambda face: face["w"] * face["h"], reverse=True)
         return face_payload(frame_width, frame_height, faces)
 
