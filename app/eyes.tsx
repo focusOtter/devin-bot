@@ -102,10 +102,16 @@ export function Eyes() {
     </button>
   );
 
+  const readout = debug ? <FaceDebug source={faceStreamSource(search)} read={readDiagnostics} /> : null;
+
   return (
     <>
       {screen}
-      {debug && <FaceDebug source={faceStreamSource(search)} read={readDiagnostics} />}
+      {readout && (housing ? readout : (
+        <div className="stage face-debug-stage" style={kioskGeometryStyle as CSSProperties}>
+          {readout}
+        </div>
+      ))}
     </>
   );
 }
