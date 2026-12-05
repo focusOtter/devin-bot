@@ -107,8 +107,6 @@ class CameraProcessor:
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.width)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
         cap.set(cv2.CAP_PROP_FPS, max(self.fps, 15.0))
-        if hasattr(cv2, "CAP_PROP_BUFFERSIZE"):
-            cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
         cascade = cv2.CascadeClassifier(cascade_path)
         if cascade.empty():
@@ -126,18 +124,25 @@ class CameraProcessor:
         self.latest_frame = None
         self.frame_sequence = 0
         self.last_processed_sequence = 0
-        self.capture_thread = threading.Thread(target=self.capture_frames, name="face-frame-capture", daemon=True)
+        self.capture_thread = threading.Thread(target=self.capture_frames, args=(cap,), name="face-frame-capture", daemon=True)
         self.capture_thread.start()
         LOG.info("camera opened: %sx%s at %.2f fps requested mode %sx%s", actual_width, actual_height, actual_fps, self.width, self.height)
 
-    def capture_frames(self) -> None:
+    def capture_frames(self, cap: Any) -> None:
+        read_failures = 0
         while not self.capture_stop.is_set():
-            ok, frame = self.cap.read()
-            with self.frame_condition:
-                if not ok or frame is None:
-                    self.capture_error = RuntimeError("camera frame read failed")
-                    self.frame_condition.notify_all()
+            ok, frame = cap.read()
+            if not ok or frame is None:
+                read_failures += 1
+                if read_failures >= 5:
+                    with self.frame_condition:
+                        self.capture_error = RuntimeError("camera frame reads keep failing")
+                        self.frame_condition.notify_all()
                     return
+                time.sleep(0.05)
+                continue
+            read_failures = 0
+            with self.frame_condition:
                 self.latest_frame = frame
                 self.frame_sequence += 1
                 self.capture_error = None
@@ -145,11 +150,16 @@ class CameraProcessor:
 
     def close(self) -> None:
         self.capture_stop.set()
+        capture_stopped = True
         if self.capture_thread is not None:
             self.capture_thread.join(timeout=1.0)
+            capture_stopped = not self.capture_thread.is_alive()
             self.capture_thread = None
         if self.cap is not None:
-            self.cap.release()
+            if capture_stopped:
+                self.cap.release()
+            else:
+                LOG.warning("camera capture thread did not stop; leaving capture handle open")
             self.cap = None
             self.cascade = None
             with self.frame_condition:
@@ -164,7 +174,7 @@ class CameraProcessor:
 
         with self.frame_condition:
             if self.frame_sequence <= self.last_processed_sequence:
-                self.frame_condition.wait(timeout=0.5)
+                self.frame_condition.wait(timeout=1.0)
             if self.capture_error is not None:
                 raise self.capture_error
             if self.frame_sequence <= self.last_processed_sequence or self.latest_frame is None:
