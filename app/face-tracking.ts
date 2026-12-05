@@ -7,12 +7,13 @@ export const gazeCalibration = {
   cameraRightCm: 3,
   cameraAboveCm: 9.5,
   viewerDistanceCm: 46,
-  horizontalGain: 0.14,
-  verticalGain: 0.075,
-  maxX: 4,
-  maxY: 1.6,
+  horizontalGain: 0.55,
+  verticalGain: 0.1,
+  housedLimits: { maxX: 7, maxUpAtEdge: 0.5 },
+  kioskLimits: { maxX: 9, maxUpAtEdge: 1.4 },
+  maxY: 1.75,
   smoothingMs: 150,
-  deadband: 0.09,
+  deadband: 0.07,
   faceHoldMs: 1_000,
   minFaceScore: 0.45,
   matchingRadius: 0.16,
@@ -99,15 +100,14 @@ function gazeOffset(slope: number, gain: number, limit: number) {
   return Math.max(-limit, Math.min(limit, offset));
 }
 
-export function gazeForFace(face: Pick<Detection, "x" | "y"> | null): Gaze {
+export function gazeForFace(face: Pick<Detection, "x" | "y"> | null, limits = gazeCalibration.housedLimits): Gaze {
   if (!face) return centerGaze;
   const c = gazeCalibration;
   const x = c.cameraRightCm / c.viewerDistanceCm - cameraSlope(face.x, c.horizontalFovDegrees);
   const y = cameraSlope(face.y, c.verticalFovDegrees) - c.cameraAboveCm / c.viewerDistanceCm;
-  return {
-    x: gazeOffset(x, c.horizontalGain, c.maxX),
-    y: gazeOffset(y, c.verticalGain, c.maxY),
-  };
+  const offsetX = gazeOffset(x, c.horizontalGain, limits.maxX);
+  const maxUp = c.maxY - (c.maxY - limits.maxUpAtEdge) * Math.abs(offsetX) / limits.maxX;
+  return { x: offsetX, y: Math.max(-maxUp, gazeOffset(y, c.verticalGain, c.maxY)) };
 }
 
 export function faceFreshnessRemaining(frame: FaceFrame, now: number) {
@@ -131,6 +131,7 @@ export function followFace(
   faces: readonly Detection[],
   now: number,
   reducedMotion = false,
+  limits = gazeCalibration.housedLimits,
 ): FaceFollow | null {
   const retained = previous && now < previous.holdUntil ? previous : null;
   const eligibleFaces = faces.filter((face) => face.score >= gazeCalibration.minFaceScore);
@@ -140,7 +141,7 @@ export function followFace(
   const elapsed = retained ? Math.min(now - retained.lastSeen, smoothingMs) : smoothingMs / 2;
   return {
     face,
-    gaze: smoothGaze(retained?.gaze ?? centerGaze, gazeForFace(face), elapsed, reducedMotion),
+    gaze: smoothGaze(retained?.gaze ?? centerGaze, gazeForFace(face, limits), elapsed, reducedMotion),
     lastSeen: now,
     holdUntil: now + gazeCalibration.faceHoldMs,
   };

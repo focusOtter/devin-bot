@@ -1,9 +1,9 @@
 import { useEffect, useReducer, useRef } from "react";
 import { faceStreamSource, subscribeToFaces } from "./face-stream";
 import type { FaceStreamEvent } from "./face-stream";
-import { faceFreshnessRemaining, followFace, gazeForFace, idleTracking, trackingReducer } from "./face-tracking";
+import { faceFreshnessRemaining, followFace, gazeCalibration, gazeForFace, idleTracking, trackingReducer } from "./face-tracking";
 
-export function useFaceTracking(debug: boolean) {
+export function useFaceTracking(debug: boolean, housing: boolean) {
   const [tracking, dispatch] = useReducer(trackingReducer, idleTracking);
   const diagnostics = useRef({
     socket: "idle",
@@ -34,6 +34,7 @@ export function useFaceTracking(debug: boolean) {
     if (!active) return;
     let holdTimer: number | undefined;
     let followed: ReturnType<typeof followFace> = null;
+    const limits = housing ? gazeCalibration.housedLimits : gazeCalibration.kioskLimits;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const info = diagnostics.current;
     function observe(event: FaceStreamEvent) {
@@ -54,7 +55,7 @@ export function useFaceTracking(debug: boolean) {
     const unsubscribe = subscribeToFaces(faceStreamSource(window.location.search), (frame) => {
       const now = performance.now();
       const faces = frame && faceFreshnessRemaining(frame, Date.now()) > 0 ? frame.faces : [];
-      const next = followFace(followed, faces, now, reducedMotion.matches);
+      const next = followFace(followed, faces, now, reducedMotion.matches, limits);
       if (next === followed) return;
       followed = next;
       window.clearTimeout(holdTimer);
@@ -71,7 +72,7 @@ export function useFaceTracking(debug: boolean) {
       window.clearTimeout(holdTimer);
       if (debug) info.socket = "idle";
     };
-  }, [active, debug]);
+  }, [active, debug, housing]);
 
   function startTracking(now: number) {
     if (faceStreamSource(window.location.search) !== "off") dispatch({ type: "poke", now });

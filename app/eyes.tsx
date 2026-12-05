@@ -38,7 +38,7 @@ export function Eyes() {
   );
   const housing = showsHousing(search);
   const debug = showsFaceDebug(search);
-  const { active, gaze, startTracking, readDiagnostics } = useFaceTracking(debug);
+  const { active, gaze, startTracking, readDiagnostics } = useFaceTracking(debug, housing);
 
   function poke() {
     const now = performance.now();
