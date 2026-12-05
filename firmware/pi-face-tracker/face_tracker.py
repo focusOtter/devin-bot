@@ -111,19 +111,43 @@ class CameraProcessor:
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
         cap.set(cv2.CAP_PROP_FPS, max(self.fps, 15.0))
 
-        self.use_yunet = os.path.exists(self.detector_model_path) and hasattr(cv2, "FaceDetectorYN_create")
         cascade = None
-        if not self.use_yunet:
+        try:
             cascade = cv2.CascadeClassifier(face_cascade_path(cv2))
             if cascade.empty():
-                cap.release()
-                raise RuntimeError("could not load OpenCV frontal-face cascade")
+                cascade = None
+        except RuntimeError:
+            cascade = None
+
+        self.use_yunet = False
+        self.face_detector = None
+        self.detector_input_size = None
+        if os.path.exists(self.detector_model_path) and hasattr(cv2, "FaceDetectorYN_create"):
+            try:
+                import numpy as np
+
+                input_size = (320, 240)
+                detector = cv2.FaceDetectorYN_create(
+                    self.detector_model_path,
+                    "",
+                    input_size,
+                    score_threshold=0.6,
+                )
+                detector.setInputSize(input_size)
+                detector.detect(np.zeros((input_size[1], input_size[0], 3), dtype=np.uint8))
+                self.face_detector = detector
+                self.detector_input_size = input_size
+                self.use_yunet = True
+            except Exception:
+                LOG.warning("YuNet detector is unavailable in this OpenCV build; falling back to Haar", exc_info=True)
+
+        if not self.use_yunet and cascade is None:
+            cap.release()
+            raise RuntimeError("could not load YuNet or OpenCV frontal-face cascade")
 
         self.cv2 = cv2
         self.cap = cap
         self.cascade = cascade
-        self.face_detector = None
-        self.detector_input_size = None
         actual_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
         actual_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
         actual_fps = cap.get(cv2.CAP_PROP_FPS)
@@ -208,18 +232,29 @@ class CameraProcessor:
             detect_image = gray
 
         weights = None
+        detections = None
         if self.use_yunet:
             input_size = (int(detect_color.shape[1]), int(detect_color.shape[0]))
-            if self.face_detector is None or self.detector_input_size != input_size:
-                self.face_detector = cv2.FaceDetectorYN_create(
-                    self.detector_model_path,
-                    "",
-                    input_size,
-                    score_threshold=0.6,
-                )
-                self.face_detector.setInputSize(input_size)
-                self.detector_input_size = input_size
-            _, detections = self.face_detector.detect(detect_color)
+            try:
+                if self.face_detector is None or self.detector_input_size != input_size:
+                    self.face_detector = cv2.FaceDetectorYN_create(
+                        self.detector_model_path,
+                        "",
+                        input_size,
+                        score_threshold=0.6,
+                    )
+                    self.face_detector.setInputSize(input_size)
+                    self.detector_input_size = input_size
+                _, detections = self.face_detector.detect(detect_color)
+            except Exception:
+                if self.cascade is None:
+                    raise
+                LOG.warning("YuNet detection failed; falling back to Haar", exc_info=True)
+                self.use_yunet = False
+                self.face_detector = None
+                self.detector_input_size = None
+
+        if self.use_yunet:
             if detections is None:
                 detections = []
         else:
