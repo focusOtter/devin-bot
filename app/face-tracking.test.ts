@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { faceStreamSource, mockFaceFrame } from "./face-stream";
+import { describe, expect, it, vi } from "vitest";
+import { faceStreamSource, mockFaceFrame, showsFaceDebug, subscribeToFaces } from "./face-stream";
 import {
   FACE_MAX_AGE_MS,
   TRACKING_DURATION_MS,
@@ -16,6 +16,34 @@ const detection = { x: 0.52, y: 0.41, w: 0.18, h: 0.24, score: 0.93 };
 const frame = { v: 1 as const, t: 10_000, frame: { w: 640, h: 480 }, faces: [detection] };
 
 describe("face stream", () => {
+  it("enables diagnostics only on explicit opt-in", () => {
+    expect(showsFaceDebug("?housing=0&faces=mock")).toBe(false);
+    expect(showsFaceDebug("?faces-debug=0")).toBe(false);
+    expect(showsFaceDebug("?housing=0&faces-debug=1")).toBe(true);
+  });
+
+  it("reports mock state and frame messages to diagnostics until unsubscribed", () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("window", globalThis);
+    const observe = vi.fn();
+    try {
+      const stop = subscribeToFaces("mock", () => {}, observe);
+      expect(observe).toHaveBeenNthCalledWith(1, { type: "state", state: "mock" });
+      expect(observe).toHaveBeenNthCalledWith(2, {
+        type: "message",
+        frame: expect.objectContaining({ v: 1, faces: expect.any(Array) }),
+      });
+      vi.advanceTimersByTime(70);
+      expect(observe).toHaveBeenCalledTimes(3);
+      stop();
+      vi.advanceTimersByTime(70);
+      expect(observe).toHaveBeenCalledTimes(3);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.useRealTimers();
+    }
+  });
+
   it("chooses the kiosk socket by default, with explicit override, mock, and off modes", () => {
     expect(faceStreamSource("?housing=0")).toBe("ws://localhost:8765/faces");
     expect(faceStreamSource("?faces=wss%3A%2F%2Fexample.com%2Ffaces")).toBe("wss://example.com/faces");

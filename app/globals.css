@@ -43,6 +43,22 @@ body {
   outline-offset: -3px;
 }
 
+.face-debug {
+  position: fixed;
+  inset: 0.5rem auto auto 0.5rem;
+  z-index: 2;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #35535f;
+  border-radius: 0.3rem;
+  background: #081219;
+  color: #e1f8ff;
+  font: 0.75rem / 1.4 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
 .stage {
   position: relative;
   width: calc(100 * var(--unit));
