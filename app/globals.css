@@ -43,10 +43,59 @@ body {
   outline-offset: -3px;
 }
 
+.face-debug {
+  position: fixed;
+  inset: 0.5rem auto auto 0.5rem;
+  z-index: 2;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #35535f;
+  border-radius: 0.3rem;
+  background: #081219;
+  color: #e1f8ff;
+  font: 0.75rem / 1.4 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
 .stage {
   position: relative;
   width: calc(100 * var(--unit));
   aspect-ratio: 16 / 9;
+}
+
+.face-debug-stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.face-debug-stage .face-debug {
+  position: absolute;
+  inset: var(--slot-top) auto auto var(--slot-left);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--slot-width);
+  height: var(--slot-height);
+  max-width: none;
+  padding: 0 calc(4 * var(--unit));
+  border: 0;
+  border-radius: var(--slot-radius-x) / var(--slot-radius-y);
+  font-size: calc(1 * var(--unit));
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.face-debug-stage .face-debug > div:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .faceplate,

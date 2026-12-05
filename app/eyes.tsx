@@ -3,6 +3,8 @@
 import { useEffect, useReducer, useRef, useSyncExternalStore } from "react";
 import type { CSSProperties } from "react";
 import { faceReducer, neutralFace, RESET_AFTER_MS, UPSET_HOLD_MS } from "./expression";
+import { FaceDebug } from "./face-debug";
+import { faceStreamSource, showsFaceDebug } from "./face-stream";
 import { Faceplate } from "./faceplate";
 import { showsHousing } from "./housing";
 import { isKioskPoke, kioskGeometryStyle } from "./kiosk-geometry";
@@ -28,13 +30,15 @@ function squashPressedEye(target: EventTarget) {
 
 export function Eyes() {
   const [face, dispatch] = useReducer(faceReducer, neutralFace);
-  const { active, gaze, startTracking } = useFaceTracking();
   const stage = useRef<HTMLSpanElement>(null);
-  const housing = useSyncExternalStore(
+  const search = useSyncExternalStore(
     subscribeToLocation,
-    () => showsHousing(window.location.search),
-    () => true,
+    () => window.location.search,
+    () => "",
   );
+  const housing = showsHousing(search);
+  const debug = showsFaceDebug(search);
+  const { active, gaze, startTracking, readDiagnostics } = useFaceTracking(debug);
 
   function poke() {
     const now = performance.now();
@@ -54,7 +58,7 @@ export function Eyes() {
     return () => window.clearTimeout(timer);
   }, [face.expression, face.lastPoke]);
 
-  return (
+  const screen = (
     <button
       className={housing ? "screen" : "screen kiosk"}
       style={housing ? undefined : kioskGeometryStyle as CSSProperties}
@@ -96,5 +100,18 @@ export function Eyes() {
         </span>
       </span>
     </button>
+  );
+
+  const readout = debug ? <FaceDebug source={faceStreamSource(search)} read={readDiagnostics} /> : null;
+
+  return (
+    <>
+      {screen}
+      {readout && (housing ? readout : (
+        <div className="stage face-debug-stage" style={kioskGeometryStyle as CSSProperties}>
+          {readout}
+        </div>
+      ))}
+    </>
   );
 }

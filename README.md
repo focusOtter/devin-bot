@@ -52,6 +52,10 @@ visible, and return to their idle glances when the window ends.
 - `?faces=mock`: use a moving mock face with short gaps. To test the physical
   layout without a Pi, open <http://localhost:3000/?housing=0&faces=mock>.
 - `?faces=off`: disable face following; pokes still change expression.
+- `?faces-debug=1`: add a readout (in the kiosk status opening or the faceplate
+  view's corner) for the resolved stream, socket state
+  and last close code, tracking time remaining, received frame count, last
+  frame age and face count, and the applied gaze offset. Off by default; no video.
 
 The socket sends JSON text messages, one per frame:
 
