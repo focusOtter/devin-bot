@@ -13,8 +13,8 @@ export const gazeCalibration = {
   maxY: 1.6,
   smoothingMs: 150,
   deadband: 0.09,
-  faceHoldMs: 500,
-  minFaceScore: 0.7,
+  faceHoldMs: 1_000,
+  minFaceScore: 0.45,
   matchingRadius: 0.16,
   switchAreaRatio: 1.25,
 };
