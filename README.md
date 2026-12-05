@@ -57,8 +57,9 @@ administrator add this managed Chromium policy and confirm it is active at
 This allowlist is for the kiosk origin only. Add your own trusted origin if you
 deploy to a different URL; don't grant access to every site.
 
-Tune `gazeCalibration` in [`app/face-tracking.ts`](app/face-tracking.ts) when
-the camera is measured: the provisional field of view is 60° × 47°. The
+Tune `gazeCalibration` in [`app/face-tracking.ts`](app/face-tracking.ts) during
+on-device testing. The provisional field of view is 55° × 42°, based on a
+low-confidence estimate of 50–60° horizontal and 38–45° vertical. The
 forward-facing camera is 3 cm to the viewer's right and 9.5 cm above the eye
 center line, with an assumed viewing distance of 60 cm. Gain and maximum eye
 travel (in layout units) are set there too.

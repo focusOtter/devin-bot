@@ -2,8 +2,8 @@ export const TRACKING_DURATION_MS = 20_000;
 export const FACE_MAX_AGE_MS = 500;
 
 export const gazeCalibration = {
-  horizontalFovDegrees: 60,
-  verticalFovDegrees: 47,
+  horizontalFovDegrees: 55,
+  verticalFovDegrees: 42,
   cameraRightCm: 3,
   cameraAboveCm: 9.5,
   viewerDistanceCm: 60,
