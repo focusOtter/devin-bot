@@ -6,11 +6,17 @@ export const gazeCalibration = {
   verticalFovDegrees: 42,
   cameraRightCm: 3,
   cameraAboveCm: 9.5,
-  viewerDistanceCm: 60,
+  viewerDistanceCm: 46,
   horizontalGain: 0.14,
   verticalGain: 0.075,
   maxX: 4,
   maxY: 1.6,
+  smoothingMs: 150,
+  deadband: 0.09,
+  faceHoldMs: 500,
+  minFaceScore: 0.7,
+  matchingRadius: 0.16,
+  switchAreaRatio: 1.25,
 };
 
 type Detection = { x: number; y: number; w: number; h: number; score: number };
@@ -64,6 +70,24 @@ export function nearestFace(faces: readonly Detection[]): Detection | null {
   return nearest;
 }
 
+function selectFace(faces: readonly Detection[], previous: Detection | null): Detection | null {
+  const largest = nearestFace(faces);
+  if (!previous || !largest) return largest;
+
+  let match = null;
+  let distance = gazeCalibration.matchingRadius ** 2;
+  for (const face of faces) {
+    if (face.w <= 0 || face.h <= 0) continue;
+    const squared = (face.x - previous.x) ** 2 + (face.y - previous.y) ** 2;
+    if (squared <= distance) {
+      match = face;
+      distance = squared;
+    }
+  }
+  if (!match) return null;
+  return largest.w * largest.h > match.w * match.h * gazeCalibration.switchAreaRatio ? largest : match;
+}
+
 const centerGaze: Gaze = { x: 0, y: 0 };
 
 function cameraSlope(coordinate: number, fov: number) {
@@ -88,6 +112,38 @@ export function gazeForFace(face: Pick<Detection, "x" | "y"> | null): Gaze {
 
 export function faceFreshnessRemaining(frame: FaceFrame, now: number) {
   return Math.max(0, Math.min(FACE_MAX_AGE_MS, frame.t + FACE_MAX_AGE_MS - now));
+}
+
+type FaceFollow = { face: Detection | null; gaze: Gaze; lastSeen: number; holdUntil: number };
+
+function smoothGaze(previous: Gaze, target: Gaze, elapsed: number, reducedMotion: boolean): Gaze {
+  const { deadband, smoothingMs } = gazeCalibration;
+  const alpha = reducedMotion ? 1 : -Math.expm1(-elapsed / smoothingMs);
+  function step(current: number, next: number) {
+    const delta = next - current;
+    return current + Math.sign(delta) * Math.max(0, Math.abs(delta) - deadband) * alpha;
+  }
+  return { x: step(previous.x, target.x), y: step(previous.y, target.y) };
+}
+
+export function followFace(
+  previous: FaceFollow | null,
+  faces: readonly Detection[],
+  now: number,
+  reducedMotion = false,
+): FaceFollow | null {
+  const retained = previous && now < previous.holdUntil ? previous : null;
+  const eligibleFaces = faces.filter((face) => face.score >= gazeCalibration.minFaceScore);
+  const face = selectFace(eligibleFaces, retained?.face ?? null);
+  if (!face) return retained?.face ? { ...retained, face: null } : retained;
+  const { smoothingMs } = gazeCalibration;
+  const elapsed = retained ? Math.min(now - retained.lastSeen, smoothingMs) : smoothingMs / 2;
+  return {
+    face,
+    gaze: smoothGaze(retained?.gaze ?? centerGaze, gazeForFace(face), elapsed, reducedMotion),
+    lastSeen: now,
+    holdUntil: now + gazeCalibration.faceHoldMs,
+  };
 }
 
 type Tracking = { until: number | null; gaze: Gaze };

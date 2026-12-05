@@ -65,9 +65,11 @@ The socket sends JSON text messages, one per frame:
 
 `t` is Unix time in milliseconds. Box centers (`x`, `y`) and sizes (`w`, `h`)
 are normalized to 0–1 in the raw, unmirrored camera image, with the origin at
-the top left. `score` is confidence from 0–1. The app mirrors X, uses the
-largest box by area, and treats an empty face list or data at least 500 ms old
-as no face. It ignores malformed frames and backs off on reconnects.
+the top left. `score` is confidence from 0–1. The app mirrors X, ignores
+detections below 0.7 by default, and uses the largest eligible box by area
+when acquiring a face. It sticks to that face while detected unless another
+is clearly closer. It ignores malformed frames and data at least 500 ms old,
+holds gaze through brief gaps, and backs off on reconnects.
 
 For the production HTTPS kiosk, allow the eyes origin to reach the local
 tracker without a Chromium Local Network Access prompt. The tracker installer
@@ -87,8 +89,9 @@ Tune `gazeCalibration` in [`app/face-tracking.ts`](app/face-tracking.ts) during
 on-device testing. The provisional field of view is 55° × 42°, based on a
 low-confidence estimate of 50–60° horizontal and 38–45° vertical. The
 forward-facing camera is 3 cm to the viewer's right and 9.5 cm above the eye
-center line, with an assumed viewing distance of 60 cm. Gain and maximum eye
-travel (in layout units) are set there too.
+center line, with an assumed viewing distance of 46 cm (about 1.5 feet).
+Gain, eye travel limits, smoothing, deadband, minimum face confidence, face
+hold time, and selection hysteresis are set there too.
 
 ### Deploy a preview
 
@@ -127,7 +130,7 @@ Poking an eye starts ~20 seconds of face tracking, then relaxes back to idle:
   ```json
   {"v":1,"t":1796443322000,"frame":{"w":640,"h":480},"faces":[{"x":0.52,"y":0.41,"w":0.18,"h":0.24,"score":0.93}]}
   ```
-- Coordinates are normalized `0..1` in raw (unmirrored) camera space (`x, y` box center, `y = 0` at top); the eyes app selects the largest face as nearest, opens the socket only while tracking (~20 s from last poke), and closes it when idle.
+- Coordinates are normalized `0..1` in raw (unmirrored) camera space (`x, y` box center, `y = 0` at top); the eyes app acquires the largest face, opens the socket only while tracking (~20 s from last poke), and closes it when idle.
 
 Hardware and kiosk guides:
 

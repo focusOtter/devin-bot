@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef } from "react";
 import { faceStreamSource, subscribeToFaces } from "./face-stream";
 import type { FaceStreamEvent } from "./face-stream";
-import { faceFreshnessRemaining, gazeForFace, idleTracking, nearestFace, trackingReducer } from "./face-tracking";
+import { faceFreshnessRemaining, followFace, gazeForFace, idleTracking, trackingReducer } from "./face-tracking";
 
 export function useFaceTracking(debug: boolean) {
   const [tracking, dispatch] = useReducer(trackingReducer, idleTracking);
@@ -32,7 +32,9 @@ export function useFaceTracking(debug: boolean) {
 
   useEffect(() => {
     if (!active) return;
-    let staleTimer: number | undefined;
+    let holdTimer: number | undefined;
+    let followed: ReturnType<typeof followFace> = null;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const info = diagnostics.current;
     function observe(event: FaceStreamEvent) {
       switch (event.type) {
@@ -50,19 +52,23 @@ export function useFaceTracking(debug: boolean) {
       }
     }
     const unsubscribe = subscribeToFaces(faceStreamSource(window.location.search), (frame) => {
-      window.clearTimeout(staleTimer);
-      const remaining = frame ? faceFreshnessRemaining(frame, Date.now()) : 0;
-      const face = frame && remaining > 0 ? nearestFace(frame.faces) : null;
-      dispatch({ type: "gaze", now: performance.now(), gaze: gazeForFace(face) });
-      if (face) {
-        staleTimer = window.setTimeout(() => {
+      const now = performance.now();
+      const faces = frame && faceFreshnessRemaining(frame, Date.now()) > 0 ? frame.faces : [];
+      const next = followFace(followed, faces, now, reducedMotion.matches);
+      if (next === followed) return;
+      followed = next;
+      window.clearTimeout(holdTimer);
+      dispatch({ type: "gaze", now, gaze: next?.gaze ?? gazeForFace(null) });
+      if (next) {
+        holdTimer = window.setTimeout(() => {
+          followed = null;
           dispatch({ type: "gaze", now: performance.now(), gaze: gazeForFace(null) });
-        }, Math.ceil(remaining));
+        }, Math.ceil(next.holdUntil - now));
       }
     }, debug ? observe : undefined);
     return () => {
       unsubscribe();
-      window.clearTimeout(staleTimer);
+      window.clearTimeout(holdTimer);
       if (debug) info.socket = "idle";
     };
   }, [active, debug]);
