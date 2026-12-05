@@ -86,6 +86,10 @@ class CameraProcessor:
         self.cap: Any = None
         self.cascade: Any = None
         self.cv2: Any = None
+        self.detector_model_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "face_detection_yunet_2023mar.onnx")
+        self.use_yunet = False
+        self.face_detector: Any = None
+        self.detector_input_size: tuple[int, int] | None = None
         self.capture_thread: threading.Thread | None = None
         self.capture_stop = threading.Event()
         self.frame_condition = threading.Condition()
@@ -97,7 +101,6 @@ class CameraProcessor:
     def open(self) -> None:
         import cv2  # Imported here so schema/unit tests do not require OpenCV.
 
-        cascade_path = face_cascade_path(cv2)
         cap = cv2.VideoCapture(self.device, cv2.CAP_V4L2)
         if not cap.isOpened():
             cap.release()
@@ -108,10 +111,39 @@ class CameraProcessor:
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
         cap.set(cv2.CAP_PROP_FPS, max(self.fps, 15.0))
 
-        cascade = cv2.CascadeClassifier(cascade_path)
-        if cascade.empty():
+        cascade = None
+        try:
+            cascade = cv2.CascadeClassifier(face_cascade_path(cv2))
+            if cascade.empty():
+                cascade = None
+        except (RuntimeError, cv2.error):
+            cascade = None
+
+        self.use_yunet = False
+        self.face_detector = None
+        self.detector_input_size = None
+        if os.path.exists(self.detector_model_path) and hasattr(cv2, "FaceDetectorYN_create"):
+            try:
+                import numpy as np
+
+                input_size = (320, 240)
+                detector = cv2.FaceDetectorYN_create(
+                    self.detector_model_path,
+                    "",
+                    input_size,
+                    score_threshold=0.6,
+                )
+                detector.setInputSize(input_size)
+                detector.detect(np.zeros((input_size[1], input_size[0], 3), dtype=np.uint8))
+                self.face_detector = detector
+                self.detector_input_size = input_size
+                self.use_yunet = True
+            except Exception:
+                LOG.warning("YuNet detector is unavailable in this OpenCV build; falling back to Haar", exc_info=True)
+
+        if not self.use_yunet and cascade is None:
             cap.release()
-            raise RuntimeError("could not load OpenCV frontal-face cascade")
+            raise RuntimeError("could not load YuNet or OpenCV frontal-face cascade")
 
         self.cv2 = cv2
         self.cap = cap
@@ -126,7 +158,7 @@ class CameraProcessor:
         self.last_processed_sequence = 0
         self.capture_thread = threading.Thread(target=self.capture_frames, args=(cap,), name="face-frame-capture", daemon=True)
         self.capture_thread.start()
-        LOG.info("camera opened: %sx%s at %.2f fps requested mode %sx%s", actual_width, actual_height, actual_fps, self.width, self.height)
+        LOG.info("camera opened: %sx%s at %.2f fps requested mode %sx%s detector=%s", actual_width, actual_height, actual_fps, self.width, self.height, "yunet" if self.use_yunet else "haar")
 
     def capture_frames(self, cap: Any) -> None:
         read_failures = 0
@@ -162,6 +194,8 @@ class CameraProcessor:
                 LOG.warning("camera capture thread did not stop; leaving capture handle open")
             self.cap = None
             self.cascade = None
+            self.face_detector = None
+            self.detector_input_size = None
             with self.frame_condition:
                 self.latest_frame = None
                 self.frame_sequence = 0
@@ -169,7 +203,7 @@ class CameraProcessor:
             LOG.info("camera closed")
 
     def process_frame(self) -> str | None:
-        if self.cap is None or self.cascade is None or self.cv2 is None:
+        if self.cap is None or self.cv2 is None or (not self.use_yunet and self.cascade is None):
             raise RuntimeError("camera is not open")
 
         with self.frame_condition:
@@ -191,32 +225,63 @@ class CameraProcessor:
         scale = detection_width / frame_width
         if scale < 1.0:
             detection_height = max(1, round(frame_height * scale))
-            detect_image = cv2.resize(gray, (detection_width, detection_height), interpolation=cv2.INTER_AREA)
+            detect_color = cv2.resize(frame, (detection_width, detection_height), interpolation=cv2.INTER_AREA)
+            detect_image = cv2.cvtColor(detect_color, cv2.COLOR_BGR2GRAY)
         else:
+            detect_color = frame
             detect_image = gray
 
         weights = None
-        try:
-            detections, _, weights = self.cascade.detectMultiScale3(
-                detect_image,
-                scaleFactor=1.1,
-                minNeighbors=4,
-                minSize=(24, 24),
-                outputRejectLevels=True,
-            )
-        except Exception:
-            detections = self.cascade.detectMultiScale(
-                detect_image,
-                scaleFactor=1.1,
-                minNeighbors=4,
-                minSize=(24, 24),
-            )
+        detections = None
+        if self.use_yunet:
+            input_size = (int(detect_color.shape[1]), int(detect_color.shape[0]))
+            try:
+                if self.face_detector is None or self.detector_input_size != input_size:
+                    self.face_detector = cv2.FaceDetectorYN_create(
+                        self.detector_model_path,
+                        "",
+                        input_size,
+                        score_threshold=0.6,
+                    )
+                    self.face_detector.setInputSize(input_size)
+                    self.detector_input_size = input_size
+                _, detections = self.face_detector.detect(detect_color)
+            except Exception:
+                if self.cascade is None:
+                    raise
+                LOG.warning("YuNet detection failed; falling back to Haar", exc_info=True)
+                self.use_yunet = False
+                self.face_detector = None
+                self.detector_input_size = None
+
+        if self.use_yunet:
+            if detections is None:
+                detections = []
+        else:
+            try:
+                detections, _, weights = self.cascade.detectMultiScale3(
+                    detect_image,
+                    scaleFactor=1.1,
+                    minNeighbors=4,
+                    minSize=(24, 24),
+                    outputRejectLevels=True,
+                )
+            except Exception:
+                detections = self.cascade.detectMultiScale(
+                    detect_image,
+                    scaleFactor=1.1,
+                    minNeighbors=4,
+                    minSize=(24, 24),
+                )
 
         faces: list[dict[str, float]] = []
         inverse = 1.0 / scale
         for index, detection in enumerate(detections):
-            x, y, width, height = [float(value) * inverse for value in detection]
-            score = haar_score(weights[index]) if weights is not None and len(weights) > index else 0.5
+            x, y, width, height = [float(value) * inverse for value in detection[:4]]
+            if self.use_yunet:
+                score = clamp(float(detection[-1]))
+            else:
+                score = haar_score(weights[index]) if weights is not None and len(weights) > index else 0.5
             faces.append(normalized_box(x, y, width, height, frame_width, frame_height, score))
 
         faces.sort(key=lambda face: face["w"] * face["h"], reverse=True)
