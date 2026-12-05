@@ -65,6 +65,26 @@ class FaceTrackerFormatTest(unittest.TestCase):
         lamp = {"x": 60.0, "y": 270.0, "w": 95.0, "h": 130.0, "score": 0.65}
         self.assertEqual(face_tracker.update_face_tracks(tracks, [lamp]), [])
 
+
+    def test_matching_prefers_continuing_two_faces_over_best_single_pair(self) -> None:
+        track_a = {"x": 0.0, "y": 0.0, "w": 10.0, "h": 10.0, "score": 0.9, "name": "a"}
+        track_b = {"x": 20.0, "y": 0.0, "w": 10.0, "h": 10.0, "score": 0.9, "name": "b"}
+        first = {"x": 1.0, "y": 0.0, "w": 10.0, "h": 10.0, "score": 0.5, "name": "first"}
+        second = {"x": 2.0, "y": 0.0, "w": 10.0, "h": 10.0, "score": 0.5, "name": "second"}
+        tracks = [track_a, track_b]
+        compatible = {("first", "a"), ("first", "b"), ("second", "a")}
+        costs = {("first", "a"): 0.0, ("first", "b"): 0.1, ("second", "a"): 0.05}
+        original_same_face = face_tracker.same_face
+        original_match_cost = face_tracker.match_cost
+        try:
+            face_tracker.same_face = lambda detection, track: (detection["name"], track["name"]) in compatible
+            face_tracker.match_cost = lambda detection, track: costs[(detection["name"], track["name"])]
+            output = face_tracker.update_face_tracks(tracks, [first, second])
+        finally:
+            face_tracker.same_face = original_same_face
+            face_tracker.match_cost = original_match_cost
+        self.assertEqual(output, [first, second])
+
     def test_missed_frame_is_empty_and_later_detection_can_reacquire_track(self) -> None:
         tracks = []
         face = {"x": 300.0, "y": 150.0, "w": 90.0, "h": 120.0, "score": 0.82}

@@ -138,14 +138,32 @@ def update_face_tracks(
         for detection_index, detection in enumerate(candidates):
             if same_face(detection, track):
                 pairs.append((match_cost(detection, track), track_index, detection_index))
-    pairs.sort()
+    adjacency: list[list[tuple[float, int]]] = [[] for _ in tracks]
+    for cost, track_index, detection_index in pairs:
+        adjacency[track_index].append((cost, detection_index))
+    for track_pairs in adjacency:
+        track_pairs.sort()
+
+    detection_to_track: dict[int, int] = {}
+
+    def augment(track_index: int, seen: set[int]) -> bool:
+        for _, detection_index in adjacency[track_index]:
+            if detection_index in seen:
+                continue
+            seen.add(detection_index)
+            other_track = detection_to_track.get(detection_index)
+            if other_track is None or augment(other_track, seen):
+                detection_to_track[detection_index] = track_index
+                return True
+        return False
+
+    for track_index in sorted(range(len(tracks)), key=lambda index: len(adjacency[index])):
+        augment(track_index, set())
 
     matched_tracks: set[int] = set()
     matched_detections: set[int] = set()
     output: list[dict[str, float]] = []
-    for _, track_index, detection_index in pairs:
-        if track_index in matched_tracks or detection_index in matched_detections:
-            continue
+    for detection_index, track_index in detection_to_track.items():
         matched_tracks.add(track_index)
         matched_detections.add(detection_index)
         detection = candidates[detection_index]
