@@ -38,6 +38,41 @@ class FaceTrackerFormatTest(unittest.TestCase):
         self.assertEqual(face_tracker.haar_score(None), 0.0)
         self.assertEqual(face_tracker.haar_score(0.0), 0.0)
 
+    def test_low_confidence_unmatched_detection_is_suppressed(self) -> None:
+        tracks = []
+        lamp = {"x": 60.0, "y": 270.0, "w": 95.0, "h": 130.0, "score": 0.65}
+        self.assertEqual(face_tracker.update_face_tracks(tracks, [lamp]), [])
+        self.assertEqual(tracks, [])
+
+    def test_high_confidence_detection_acquires_track(self) -> None:
+        tracks = []
+        face = {"x": 300.0, "y": 150.0, "w": 90.0, "h": 120.0, "score": 0.82}
+        self.assertEqual(face_tracker.update_face_tracks(tracks, [face]), [face])
+        self.assertEqual(len(tracks), 1)
+        self.assertEqual(tracks[0]["misses"], 0)
+
+    def test_low_confidence_detection_continues_nearby_track(self) -> None:
+        tracks = []
+        face = {"x": 300.0, "y": 150.0, "w": 90.0, "h": 120.0, "score": 0.82}
+        face_tracker.update_face_tracks(tracks, [face])
+        continued = {"x": 306.0, "y": 153.0, "w": 92.0, "h": 121.0, "score": 0.55}
+        self.assertEqual(face_tracker.update_face_tracks(tracks, [continued]), [continued])
+
+    def test_low_confidence_far_false_positive_does_not_continue_track(self) -> None:
+        tracks = []
+        face = {"x": 300.0, "y": 150.0, "w": 90.0, "h": 120.0, "score": 0.82}
+        face_tracker.update_face_tracks(tracks, [face])
+        lamp = {"x": 60.0, "y": 270.0, "w": 95.0, "h": 130.0, "score": 0.65}
+        self.assertEqual(face_tracker.update_face_tracks(tracks, [lamp]), [])
+
+    def test_missed_frame_is_empty_and_later_detection_can_reacquire_track(self) -> None:
+        tracks = []
+        face = {"x": 300.0, "y": 150.0, "w": 90.0, "h": 120.0, "score": 0.82}
+        face_tracker.update_face_tracks(tracks, [face])
+        self.assertEqual(face_tracker.update_face_tracks(tracks, []), [])
+        continued = {"x": 310.0, "y": 154.0, "w": 91.0, "h": 122.0, "score": 0.52}
+        self.assertEqual(face_tracker.update_face_tracks(tracks, [continued]), [continued])
+
 
 if __name__ == "__main__":
     unittest.main()
