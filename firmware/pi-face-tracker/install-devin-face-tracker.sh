@@ -69,8 +69,7 @@ fi
 
 echo "Writing Chromium loopback-network policy for $origin_url..."
 # Chromium 146+ treats localhost as the more-specific loopback network class.
-# The policy name is intentionally LoopbackNetworkAllowedForUrls, not the
-# broader LocalNetworkAccessAllowedForUrls policy used for LAN/RFC1918 targets.
+# The loopback policy is separate from the policy for LAN targets.
 policy_tmp="$(mktemp)"
 cat >"$policy_tmp" <<EOF
 {

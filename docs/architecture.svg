@@ -129,7 +129,7 @@
   <text x="354" y="420" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">Pi OS Desktop &amp; Kiosk Runtime</text>
   <text x="354" y="436" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="8.8">firmware/pi-kiosk/ · Chromium 156 · Tailscale</text>
   <text x="354" y="455" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">labwc autostart · wlr-randr 90° · 27 W USB-C</text>
-  <text x="354" y="470" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">LocalNetworkAccessAllowedForUrls policy for ws://localhost</text>
+  <text x="354" y="470" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">LoopbackNetworkAllowedForUrls policy for ws://localhost</text>
 
   <!-- Zone 3 Nodes -->
   <rect x="740" y="138" width="192" height="86" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>

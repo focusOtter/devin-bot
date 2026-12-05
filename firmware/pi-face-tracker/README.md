@@ -50,7 +50,7 @@ The kiosk's Chromium is version `156.0.8078.114`, newer than Chrome 146. Because
 {"LoopbackNetworkAllowedForUrls": ["https://devin-bot-one.vercel.app"]}
 ```
 
-This is intentionally not only `LocalNetworkAccessAllowedForUrls`: Chrome's Local Network Access model separates LAN/local-network access from loopback access, and loopback has its own policy starting in Chrome 146.
+Chrome has separate policies for LAN and loopback access starting in Chrome 146. On Chromium 156 on `focusotter5`, the loopback policy was confirmed to allow the production page to connect without a prompt.
 
 ## Validation
 

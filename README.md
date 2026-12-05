@@ -66,16 +66,18 @@ largest box by area, and treats an empty face list or data at least 500 ms old
 as no face. It ignores malformed frames and backs off on reconnects.
 
 For the production HTTPS kiosk, allow the eyes origin to reach the local
-tracker without a Chromium Local Network Access prompt. Have the Pi
-administrator add this managed Chromium policy and confirm it is active at
-`chrome://policy` before testing a poke on the production URL:
+tracker without a Chromium Local Network Access prompt. The tracker installer
+writes the managed policy to `/etc/chromium/policies/managed/devin-bot.json`.
+Check that it is active at `chrome://policy` before testing a poke:
 
 ```json
-{"LocalNetworkAccessAllowedForUrls":["https://devin-bot-one.vercel.app"]}
+{"LoopbackNetworkAllowedForUrls":["https://devin-bot-one.vercel.app"]}
 ```
 
-This allowlist is for the kiosk origin only. Add your own trusted origin if you
-deploy to a different URL; don't grant access to every site.
+On Chromium 156 on `focusotter5`, this policy was confirmed to let the
+production page connect to `ws://localhost:8765/faces` without a prompt.
+This allowlist is for the kiosk origin only. Add your own trusted origin if
+you deploy to a different URL; don't grant access to every site.
 
 Tune `gazeCalibration` in [`app/face-tracking.ts`](app/face-tracking.ts) during
 on-device testing. The provisional field of view is 55° × 42°, based on a
@@ -116,7 +118,7 @@ Poking an eye starts ~20 seconds of face tracking, then relaxes back to idle:
 
 - **Pi camera:** Arkmicro USB2.0 PC Camera (`18ec:9186`, UVC) at `/dev/video0` on `focusotter5` (640×480 YUYV/MJPG, ~50–60° horizontal / 38–45° vertical provisional FOV, propped on the top edge of the shell ~9.5 cm above the eyes center).
 - **Pi face tracker service:** OpenCV Haar cascade face detection behind a swappable detector adapter. The camera opens only after a poke (when the eyes app connects), turns off ~10 seconds after losing a face / when the client closes, and never stores video (frames are discarded in memory after detection).
-- **WebSocket stream:** `ws://localhost:8765/faces` (overridable via `?faces=ws://host:port/path` or `?faces=mock`). On Chromium 156 (Debian 13), the installer adds `/etc/chromium/policies/managed/devin-bot.json` (`LocalNetworkAccessAllowedForUrls` for `https://devin-bot-one.vercel.app`) so the HTTPS kiosk page connects to localhost without prompting.
+- **WebSocket stream:** `ws://localhost:8765/faces` (overridable via `?faces=ws://host:port/path` or `?faces=mock`). On Chromium 156 (Debian 13), the installer adds `/etc/chromium/policies/managed/devin-bot.json` (`LoopbackNetworkAllowedForUrls` for `https://devin-bot-one.vercel.app`) so the HTTPS kiosk page connects to localhost without prompting.
 - **Frame payload (~10–15 Hz, sent even with no faces):**
   ```json
   {"v":1,"t":1796443322000,"frame":{"w":640,"h":480},"faces":[{"x":0.52,"y":0.41,"w":0.18,"h":0.24,"score":0.93}]}
