@@ -58,7 +58,7 @@ install -m 0755 "$script_dir/validate_face_tracker.py" "$install_dir/validate_fa
 if [[ $skip_apt -eq 0 ]]; then
   echo "Installing/checking camera and Python packages..."
   sudo apt update
-  sudo DEBIAN_FRONTEND=noninteractive apt install -y python3-opencv python3-websockets v4l-utils
+  sudo DEBIAN_FRONTEND=noninteractive apt install -y python3-opencv opencv-data python3-websockets v4l-utils
 fi
 
 if ! groups "$USER" | tr ' ' '\n' | grep -qx video; then
@@ -108,7 +108,8 @@ rm -f "$unit_tmp"
 
 if [[ $no_service -eq 0 ]]; then
   sudo systemctl daemon-reload
-  sudo systemctl enable --now "$service_name"
+  sudo systemctl enable "$service_name"
+  sudo systemctl restart "$service_name"
 fi
 
 cat <<EOF

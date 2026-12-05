@@ -36,7 +36,7 @@ chmod +x install-devin-face-tracker.sh
 
 The installer:
 
-- installs `python3-opencv`, `python3-websockets`, and `v4l-utils`
+- installs `python3-opencv`, `opencv-data`, `python3-websockets`, and `v4l-utils`
 - copies the tracker and validator into `~/devin-bot-face-tracker`
 - ensures the kiosk user is in the `video` group
 - writes `/etc/chromium/policies/managed/devin-bot.json`

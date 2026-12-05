@@ -11,6 +11,7 @@ import argparse
 import asyncio
 import json
 import logging
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
@@ -40,6 +41,22 @@ def face_payload(frame_width: int, frame_height: int, faces: list[dict[str, floa
         "faces": faces,
     }
     return json.dumps(payload, separators=(",", ":"))
+
+
+def face_cascade_path(cv2: Any) -> str:
+    candidates = []
+    data = getattr(cv2, "data", None)
+    if data is not None and getattr(data, "haarcascades", None):
+        candidates.append(data.haarcascades + "haarcascade_frontalface_default.xml")
+    candidates.extend([
+        "/usr/share/opencv4/haarcascades/haarcascade_frontalface_default.xml",
+        "/usr/share/opencv/haarcascades/haarcascade_frontalface_default.xml",
+        "/usr/local/share/opencv4/haarcascades/haarcascade_frontalface_default.xml",
+    ])
+    for candidate in candidates:
+        if os.path.exists(candidate):
+            return candidate
+    raise RuntimeError("OpenCV frontal-face cascade not found; install the opencv-data package")
 
 
 def haar_score(weight: Any) -> float:
@@ -72,6 +89,7 @@ class CameraProcessor:
     def open(self) -> None:
         import cv2  # Imported here so schema/unit tests do not require OpenCV.
 
+        cascade_path = face_cascade_path(cv2)
         cap = cv2.VideoCapture(self.device, cv2.CAP_V4L2)
         if not cap.isOpened():
             cap.release()
@@ -81,8 +99,10 @@ class CameraProcessor:
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.width)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
         cap.set(cv2.CAP_PROP_FPS, max(self.fps, 15.0))
+        if hasattr(cv2, "CAP_PROP_BUFFERSIZE"):
+            cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
-        cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        cascade = cv2.CascadeClassifier(cascade_path)
         if cascade.empty():
             cap.release()
             raise RuntimeError("could not load OpenCV frontal-face cascade")
@@ -197,35 +217,45 @@ class FaceTrackerServer:
                 LOG.info("dropping slow or closed client: %s", result)
                 self.clients.discard(client)
 
-    async def capture_loop(self) -> None:
+    async def capture_once(self) -> None:
         loop = asyncio.get_running_loop()
+        await loop.run_in_executor(self.executor, self.camera.open)
         try:
-            await loop.run_in_executor(self.executor, self.camera.open)
             frame_interval = 1.0 / self.camera.fps
-            next_frame = loop.time()
+            read_failures = 0
             while self.clients:
+                frame_started = loop.time()
                 payload = await loop.run_in_executor(self.executor, self.camera.process_frame)
-                if payload is not None:
+                if payload is None:
+                    read_failures += 1
+                    if read_failures >= 5:
+                        raise RuntimeError("camera frame reads keep failing")
+                else:
+                    read_failures = 0
                     await self.broadcast(payload)
-                next_frame += frame_interval
-                delay = next_frame - loop.time()
-                if delay < -1.0:
-                    next_frame = loop.time()
-                    delay = 0.0
-                await asyncio.sleep(max(0.001, delay))
-        except asyncio.CancelledError:
-            raise
-        except Exception:
-            LOG.exception("capture loop failed")
+                elapsed = loop.time() - frame_started
+                await asyncio.sleep(max(0.001, frame_interval - elapsed))
         finally:
             try:
                 await loop.run_in_executor(self.executor, self.camera.close)
             except Exception:
                 LOG.exception("camera close failed")
-            self.capture_task = None
-            if self.clients:
-                LOG.info("restart requested because clients connected during shutdown")
-                self.capture_task = asyncio.create_task(self.capture_loop())
+
+    async def capture_loop(self) -> None:
+        retry_delay = 2.0
+        while self.clients:
+            try:
+                await self.capture_once()
+                return
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                LOG.exception("capture failed")
+                if not self.clients:
+                    return
+                LOG.info("retrying capture in %.1f seconds", retry_delay)
+                await asyncio.sleep(retry_delay)
+                retry_delay = min(30.0, retry_delay * 2)
 
 
 async def run(args: argparse.Namespace) -> None:
