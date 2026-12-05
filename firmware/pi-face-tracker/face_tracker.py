@@ -12,6 +12,7 @@ import asyncio
 import json
 import logging
 import os
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
@@ -85,6 +86,13 @@ class CameraProcessor:
         self.cap: Any = None
         self.cascade: Any = None
         self.cv2: Any = None
+        self.capture_thread: threading.Thread | None = None
+        self.capture_stop = threading.Event()
+        self.frame_condition = threading.Condition()
+        self.latest_frame: Any = None
+        self.frame_sequence = 0
+        self.last_processed_sequence = 0
+        self.capture_error: Exception | None = None
 
     def open(self) -> None:
         import cv2  # Imported here so schema/unit tests do not require OpenCV.
@@ -98,7 +106,7 @@ class CameraProcessor:
         cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))
         cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.width)
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.height)
-        cap.set(cv2.CAP_PROP_FPS, 30.0)
+        cap.set(cv2.CAP_PROP_FPS, max(self.fps, 15.0))
         if hasattr(cv2, "CAP_PROP_BUFFERSIZE"):
             cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
@@ -113,23 +121,57 @@ class CameraProcessor:
         actual_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
         actual_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
         actual_fps = cap.get(cv2.CAP_PROP_FPS)
+        self.capture_stop.clear()
+        self.capture_error = None
+        self.latest_frame = None
+        self.frame_sequence = 0
+        self.last_processed_sequence = 0
+        self.capture_thread = threading.Thread(target=self.capture_frames, name="face-frame-capture", daemon=True)
+        self.capture_thread.start()
         LOG.info("camera opened: %sx%s at %.2f fps requested mode %sx%s", actual_width, actual_height, actual_fps, self.width, self.height)
 
+    def capture_frames(self) -> None:
+        while not self.capture_stop.is_set():
+            ok, frame = self.cap.read()
+            with self.frame_condition:
+                if not ok or frame is None:
+                    self.capture_error = RuntimeError("camera frame read failed")
+                    self.frame_condition.notify_all()
+                    return
+                self.latest_frame = frame
+                self.frame_sequence += 1
+                self.capture_error = None
+                self.frame_condition.notify_all()
+
     def close(self) -> None:
+        self.capture_stop.set()
+        if self.capture_thread is not None:
+            self.capture_thread.join(timeout=1.0)
+            self.capture_thread = None
         if self.cap is not None:
             self.cap.release()
             self.cap = None
             self.cascade = None
+            with self.frame_condition:
+                self.latest_frame = None
+                self.frame_sequence = 0
+                self.last_processed_sequence = 0
             LOG.info("camera closed")
 
     def process_frame(self) -> str | None:
         if self.cap is None or self.cascade is None or self.cv2 is None:
             raise RuntimeError("camera is not open")
 
-        ok, frame = self.cap.read()
-        if not ok or frame is None:
-            LOG.warning("camera frame read failed")
-            return None
+        with self.frame_condition:
+            if self.frame_sequence <= self.last_processed_sequence:
+                self.frame_condition.wait(timeout=0.5)
+            if self.capture_error is not None:
+                raise self.capture_error
+            if self.frame_sequence <= self.last_processed_sequence or self.latest_frame is None:
+                LOG.warning("no new camera frame")
+                return None
+            frame = self.latest_frame
+            self.last_processed_sequence = self.frame_sequence
 
         cv2 = self.cv2
         frame_height, frame_width = frame.shape[:2]
