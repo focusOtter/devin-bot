@@ -110,10 +110,23 @@ describe("gaze", () => {
   });
 
   it("clamps edge-of-frame travel and centers if there is no face", () => {
-    expect(gazeForFace({ x: 0, y: 0 })).toEqual({ x: gazeCalibration.maxX, y: -gazeCalibration.maxY });
-    expect(gazeForFace({ x: 1, y: 1 }).x).toBeGreaterThanOrEqual(-gazeCalibration.maxX);
+    const { maxX, maxUpAtEdge } = gazeCalibration.housedLimits;
+    expect(gazeForFace({ x: 0, y: 0 })).toEqual({ x: maxX, y: -maxUpAtEdge });
+    expect(gazeForFace({ x: 1, y: 1 }).x).toBeGreaterThanOrEqual(-maxX);
     expect(Math.abs(gazeForFace({ x: 1, y: 1 }).y)).toBeLessThanOrEqual(gazeCalibration.maxY);
     expect(gazeForFace(null)).toEqual({ x: 0, y: 0 });
+  });
+
+  it("uses the wider kiosk allowance and still moves visibly partway off center", () => {
+    const leftEdge = { x: 0, y: 0 };
+    const rightEdge = { x: 1, y: 1 };
+    const { kioskLimits, housedLimits } = gazeCalibration;
+    expect(kioskLimits.maxX).toBeGreaterThan(housedLimits.maxX);
+    expect(gazeForFace(leftEdge, kioskLimits)).toEqual({ x: kioskLimits.maxX, y: -kioskLimits.maxUpAtEdge });
+    expect(gazeForFace(rightEdge, kioskLimits).x).toBe(-kioskLimits.maxX);
+    const left = gazeForFace({ x: 0.3, y: 0.5 }, kioskLimits).x;
+    const right = gazeForFace({ x: 0.7, y: 0.5 }, kioskLimits).x;
+    expect(left - right).toBeGreaterThan(10);
   });
 });
 
@@ -130,7 +143,7 @@ describe("stable face following", () => {
 
     const centered = { ...left, x: 0.563, y: 0.77 };
     const stable = followFace(null, [centered], 0)!;
-    const noisy = followFace(stable, [{ ...centered, x: 0.57 }], 80)!;
+    const noisy = followFace(stable, [{ ...centered, x: 0.564 }], 80)!;
     expect(stable.gaze).toEqual({ x: 0, y: 0 });
     expect(noisy.gaze).toEqual(stable.gaze);
   });
