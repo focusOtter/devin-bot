@@ -40,6 +40,50 @@ See [touch phases](docs/TOUCH.md) for the input and expression rules.
 
 Run `npm test`, `npm run lint`, and `npm run build` to check the app locally.
 
+### Touch-to-track
+
+A poke starts or extends 20 seconds of face following, alongside the usual
+expressions. The eyes move toward the nearest face, center when no face is
+visible, and return to their idle glances when the window ends.
+
+- Default: connect to the Pi's `ws://localhost:8765/faces` while tracking.
+- `?faces=<ws-url>`: override with a URL-encoded `ws://` or `wss://` endpoint. Use
+  `wss://` for remote services when the page is served over HTTPS.
+- `?faces=mock`: use a moving mock face with short gaps. To test the physical
+  layout without a Pi, open <http://localhost:3000/?housing=0&faces=mock>.
+- `?faces=off`: disable face following; pokes still change expression.
+
+The socket sends JSON text messages, one per frame:
+
+```json
+{"v":1,"t":1796443200000,"frame":{"w":640,"h":480},"faces":[{"x":0.52,"y":0.41,"w":0.18,"h":0.24,"score":0.93}]}
+```
+
+`t` is Unix time in milliseconds. Box centers (`x`, `y`) and sizes (`w`, `h`)
+are normalized to 0–1 in the raw, unmirrored camera image, with the origin at
+the top left. `score` is confidence from 0–1. The app mirrors X, uses the
+largest box by area, and treats an empty face list or data at least 500 ms old
+as no face. It ignores malformed frames and backs off on reconnects.
+
+For the production HTTPS kiosk, allow the eyes origin to reach the local
+tracker without a Chromium Local Network Access prompt. Have the Pi
+administrator add this managed Chromium policy and confirm it is active at
+`chrome://policy` before testing a poke on the production URL:
+
+```json
+{"LocalNetworkAccessAllowedForUrls":["https://devin-bot-one.vercel.app"]}
+```
+
+This allowlist is for the kiosk origin only. Add your own trusted origin if you
+deploy to a different URL; don't grant access to every site.
+
+Tune `gazeCalibration` in [`app/face-tracking.ts`](app/face-tracking.ts) during
+on-device testing. The provisional field of view is 55° × 42°, based on a
+low-confidence estimate of 50–60° horizontal and 38–45° vertical. The
+forward-facing camera is 3 cm to the viewer's right and 9.5 cm above the eye
+center line, with an assumed viewing distance of 60 cm. Gain and maximum eye
+travel (in layout units) are set there too.
+
 ### Deploy a preview
 
 Import `focusOtter/devin-bot` in Vercel and leave the root directory at the repo

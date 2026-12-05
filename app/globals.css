@@ -159,6 +159,12 @@ body {
   --glance-distance: calc(1.6 * var(--unit));
 }
 
+.eye-gaze {
+  display: block;
+  transform: translate(calc(var(--gaze-x) * var(--unit)), calc(var(--gaze-y) * var(--unit)));
+  transition: transform 260ms ease-out;
+}
+
 .eye-pair {
   display: flex;
   gap: var(--eye-gap);
@@ -266,7 +272,7 @@ body {
   animation: shake 100ms ease-in-out 4;
 }
 
-[data-expression="neutral"] .eye-motion {
+[data-expression="neutral"]:not([data-tracking]) .eye-motion {
   animation: glance 16s 8s infinite;
 }
 
@@ -299,7 +305,8 @@ body {
     animation: none;
   }
 
-  .eye {
+  .eye,
+  .eye-gaze {
     transition: none;
   }
 }
