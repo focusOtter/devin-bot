@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 536" width="960" height="536" role="img" aria-labelledby="arch-title arch-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 572" width="980" height="572" role="img" aria-labelledby="arch-title arch-desc">
   <title id="arch-title">Devin Bot System Architecture</title>
-  <desc id="arch-desc">Architecture of focusOtter/devin-bot: Next.js eyes web app on Vercel, Raspberry Pi 5 kiosk and USB camera face tracker streaming over WebSocket, and 3D-printed Bambu P1S housing with 7-inch Touch Display 2.</desc>
+  <desc id="arch-desc">Architecture of focusOtter/devin-bot: Next.js eyes web app on Vercel, Raspberry Pi 5 kiosk and USB camera face tracker (OpenCV Haar behind a swappable adapter, camera on only after a poke, off ~10 s after losing face, no video stored) streaming over ws://localhost:8765/faces, and 3D-printed Bambu P1S housing with 7-inch Touch Display 2.</desc>
 
   <defs>
     <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -18,129 +18,139 @@
   </defs>
 
   <!-- Background (paper) -->
-  <rect x="0" y="0" width="960" height="536" rx="12" fill="#f5f5f5"/>
-  <rect x="0.5" y="0.5" width="959" height="535" rx="12" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+  <rect x="0" y="0" width="980" height="572" rx="12" fill="#f5f5f5"/>
+  <rect x="0.5" y="0.5" width="979" height="571" rx="12" fill="none" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
 
   <!-- Editorial header -->
   <text x="28" y="30" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="500" letter-spacing="0.18em">ARCHITECTURE · SYSTEM OVERVIEW</text>
   <text x="28" y="58" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="28" font-weight="400">Devin Bot — Pi 5 Eyes, Camera Tracker &amp; Housing</text>
-  <text x="28" y="76" fill="#4f5d75" font-family="'Geist', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400">Next.js eyes app on Vercel · Raspberry Pi 5 kiosk &amp; USB face tracker · 3D-printed Bambu P1S enclosure</text>
-  <line x1="28" y1="88" x2="932" y2="88" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+  <text x="28" y="76" fill="#4f5d75" font-family="'Geist', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400">Next.js eyes app on Vercel · Pi 5 kiosk &amp; on-demand USB face tracker (no video stored) · 3D-printed Bambu P1S housing</text>
+  <line x1="28" y1="88" x2="952" y2="88" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
 
   <!-- ZONES (z-order: bg -> zones -> arrows -> nodes) -->
   <!-- Zone 1: Cloud & Build -->
-  <rect x="28" y="108" width="236" height="366" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.9"/>
+  <rect x="28" y="108" width="232" height="398" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.9"/>
   <rect x="40" y="102" width="112" height="13" rx="2" fill="#f5f5f5"/>
   <text x="96" y="111.5" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" font-weight="500" text-anchor="middle" letter-spacing="0.16em">CLOUD &amp; BUILD</text>
 
   <!-- Zone 2: Raspberry Pi 5 -->
-  <rect x="312" y="108" width="336" height="366" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.9"/>
-  <rect x="324" y="102" width="212" height="13" rx="2" fill="#f5f5f5"/>
-  <text x="430" y="111.5" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" font-weight="500" text-anchor="middle" letter-spacing="0.16em">RASPBERRY PI 5 · FOCUSOTTER5</text>
+  <rect x="308" y="108" width="364" height="398" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.9"/>
+  <rect x="320" y="102" width="212" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="426" y="111.5" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" font-weight="500" text-anchor="middle" letter-spacing="0.16em">RASPBERRY PI 5 · FOCUSOTTER5</text>
 
   <!-- Zone 3: Physical Hardware -->
-  <rect x="696" y="108" width="236" height="366" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.9"/>
-  <rect x="708" y="102" width="150" height="13" rx="2" fill="#f5f5f5"/>
-  <text x="783" y="111.5" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" font-weight="500" text-anchor="middle" letter-spacing="0.16em">PHYSICAL ENCLOSURE</text>
+  <rect x="720" y="108" width="232" height="398" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.12)" stroke-width="0.9"/>
+  <rect x="732" y="102" width="150" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="807" y="111.5" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" font-weight="500" text-anchor="middle" letter-spacing="0.16em">PHYSICAL ENCLOSURE</text>
 
   <!-- CONNECTORS (drawn before nodes; orthogonal with r=8 corners) -->
 
   <!-- 1. GitHub Repo -> Vercel Production (down) -->
-  <line x1="146" y1="214" x2="146" y2="256" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
-  <rect x="110" y="227" width="72" height="14" rx="2" fill="#f5f5f5"/>
-  <text x="146" y="237" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle" letter-spacing="0.04em">auto-deploy</text>
+  <line x1="144" y1="224" x2="144" y2="270" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow-muted)"/>
+  <rect x="108" y="239" width="72" height="14" rx="2" fill="#f5f5f5"/>
+  <text x="144" y="249" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle">auto-deploy</text>
 
   <!-- 2. Vercel Production -> Chromium Kiosk (right+up orthogonal elbow) -->
-  <path d="M 244,295 H 276 Q 284,295 284,287 V 185 Q 284,177 292,177 H 340" fill="none" stroke="#2e5aa8" stroke-width="1.35" marker-end="url(#arrow-link)"/>
-  <rect x="249" y="223" width="70" height="24" rx="2" fill="#f5f5f5"/>
-  <text x="284" y="233" fill="#2e5aa8" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle">HTTPS</text>
-  <text x="284" y="243" fill="#2e5aa8" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" text-anchor="middle">?housing=0</text>
+  <path d="M 240,310 H 272 Q 280,310 280,302 V 188 Q 280,180 288,180 H 336" fill="none" stroke="#2e5aa8" stroke-width="1.35" marker-end="url(#arrow-link)"/>
+  <rect x="245" y="232" width="70" height="24" rx="2" fill="#f5f5f5"/>
+  <text x="280" y="242" fill="#2e5aa8" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle">HTTPS</text>
+  <text x="280" y="252" fill="#2e5aa8" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" text-anchor="middle">?housing=0</text>
 
   <!-- 3. Chromium Kiosk -> Touch Display 2 (horizontal right) -->
-  <line x1="620" y1="177" x2="714" y2="177" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#arrow-muted)"/>
-  <rect x="633" y="159" width="68" height="14" rx="2" fill="#f5f5f5"/>
-  <text x="667" y="169" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle">DSI + touch</text>
+  <line x1="644" y1="180" x2="738" y2="180" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#arrow-muted)"/>
+  <rect x="657" y="162" width="68" height="14" rx="2" fill="#f5f5f5"/>
+  <text x="691" y="172" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle">DSI + touch</text>
 
   <!-- 4. USB UVC Camera -> Face Tracker Service (horizontal left) -->
-  <line x1="716" y1="295" x2="622" y2="295" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#arrow-muted)"/>
-  <rect x="635" y="277" width="66" height="14" rx="2" fill="#f5f5f5"/>
-  <text x="668" y="287" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle">UVC 640×480</text>
+  <line x1="740" y1="316" x2="646" y2="316" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#arrow-muted)"/>
+  <rect x="655" y="294" width="76" height="20" rx="2" fill="#f5f5f5"/>
+  <text x="693" y="303" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" text-anchor="middle">/dev/video0</text>
+  <text x="693" y="312" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7" text-anchor="middle">on-demand</text>
 
-  <!-- 5. Face Tracker Service -> Chromium Kiosk (vertical up, focal accent) -->
-  <line x1="480" y1="258" x2="480" y2="216" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
-  <rect x="394" y="228" width="172" height="16" rx="2" fill="#f5f5f5"/>
-  <text x="480" y="239" fill="#bf4520" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" font-weight="500" text-anchor="middle">WS /faces · 10–15 Hz JSON</text>
+  <!-- 5a. Eyes App -> Face Tracker (left lane down: poke opens WS for ~20 s) -->
+  <line x1="428" y1="226" x2="428" y2="270" stroke="#bf4520" stroke-width="1.35" marker-end="url(#arrow-accent)"/>
+  <rect x="352" y="239" width="140" height="15" rx="2" fill="#f5f5f5"/>
+  <text x="422" y="249.5" fill="#bf4520" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.8" font-weight="500" text-anchor="middle">poke → open WS (~20 s)</text>
+
+  <!-- 5b. Face Tracker -> Eyes App (right lane up: 10–15 Hz JSON face boxes) -->
+  <line x1="560" y1="272" x2="560" y2="228" stroke="#bf4520" stroke-width="1.35" marker-end="url(#arrow-accent)"/>
+  <rect x="498" y="239" width="136" height="15" rx="2" fill="#f5f5f5"/>
+  <text x="566" y="249.5" fill="#bf4520" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.8" font-weight="500" text-anchor="middle">WS /faces · 10–15 Hz</text>
 
   <!-- 6. Pi OS & Autostart -> Chromium Kiosk (dashed L-path along left side of Zone 2) -->
-  <path d="M 342,414 H 330 Q 322,414 322,406 V 196 Q 322,188 330,188 H 340" fill="none" stroke="#5a6580" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
-  <rect x="303" y="346" width="52" height="14" rx="2" fill="#f5f5f5"/>
-  <text x="329" y="356" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" text-anchor="middle">labwc</text>
+  <path d="M 338,442 H 326 Q 318,442 318,434 V 202 Q 318,194 326,194 H 336" fill="none" stroke="#5a6580" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+  <rect x="297" y="366" width="54" height="22" rx="2" fill="#f5f5f5"/>
+  <text x="324" y="376" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.5" text-anchor="middle">labwc +</text>
+  <text x="324" y="385" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="7.2" text-anchor="middle">LNA policy</text>
 
   <!-- 7. CadQuery + Bambu P1S -> 3D-Printed Blue Shell (bottom orthogonal bus, dashed) -->
-  <path d="M 146,450 V 490 Q 146,498 154,498 H 806 Q 814,498 814,490 V 452" fill="none" stroke="#5a6580" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
-  <rect x="372" y="490" width="216" height="16" rx="2" fill="#f5f5f5"/>
-  <text x="480" y="501" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle">6 sliced Bambu P1S .3mf plates (PLA)</text>
+  <path d="M 144,484 V 524 Q 144,532 152,532 H 828 Q 836,532 836,524 V 486" fill="none" stroke="#5a6580" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#arrow-soft)"/>
+  <rect x="382" y="524" width="216" height="16" rx="2" fill="#f5f5f5"/>
+  <text x="490" y="535" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="middle">6 sliced Bambu P1S .3mf plates (PLA)</text>
 
   <!-- NODES -->
 
   <!-- Zone 1 Nodes -->
-  <!-- GitHub Repo -->
-  <rect x="48" y="140" width="196" height="74" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
-  <text x="62" y="162" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">GitHub Monorepo</text>
-  <text x="62" y="178" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">focusOtter/devin-bot</text>
-  <text x="62" y="196" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">app/ · firmware/ · hardware/</text>
+  <rect x="48" y="138" width="192" height="86" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
+  <text x="62" y="160" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">GitHub Monorepo</text>
+  <text x="62" y="176" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">focusOtter/devin-bot</text>
+  <text x="62" y="195" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">app/ · firmware/ · hardware/</text>
+  <text x="62" y="210" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">Issues #29, #30 · Project #5</text>
 
-  <!-- Vercel Production -->
-  <rect x="48" y="258" width="196" height="74" rx="6" fill="#f5f5f5" stroke="#2e5aa8" stroke-width="1.2"/>
-  <text x="62" y="280" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">Vercel Production</text>
-  <text x="62" y="296" fill="#2e5aa8" font-family="'Geist Mono', ui-monospace, monospace" font-size="8.8">devin-bot-one.vercel.app</text>
-  <text x="62" y="314" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Next.js 16 · React 19 · Vitest</text>
+  <rect x="48" y="272" width="192" height="86" rx="6" fill="#f5f5f5" stroke="#2e5aa8" stroke-width="1.2"/>
+  <text x="62" y="294" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">Vercel Production</text>
+  <text x="62" y="310" fill="#2e5aa8" font-family="'Geist Mono', ui-monospace, monospace" font-size="8.6">devin-bot-one.vercel.app</text>
+  <text x="62" y="329" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Next.js 16 · React 19 · Vitest</text>
+  <text x="62" y="344" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">?faces=mock for off-Pi QA</text>
 
-  <!-- CadQuery + Bambu Studio -->
-  <rect x="48" y="376" width="196" height="74" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
-  <text x="62" y="398" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">CadQuery + Bambu P1S</text>
-  <text x="62" y="414" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">hardware/head_housing/</text>
-  <text x="62" y="432" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Parametric CAD → STEP/STL/.3mf</text>
+  <rect x="48" y="398" width="192" height="86" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
+  <text x="62" y="420" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">CadQuery + Bambu P1S</text>
+  <text x="62" y="436" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">hardware/head_housing/</text>
+  <text x="62" y="455" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Parametric CAD → STEP/STL/.3mf</text>
+  <text x="62" y="470" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">6 plates w/ embedded G-code</text>
 
   <!-- Zone 2 Nodes -->
   <!-- Focal Node 1: Chromium Kiosk / Eyes App -->
-  <rect x="342" y="140" width="278" height="74" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
-  <text x="358" y="162" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12.5" font-weight="600">Chromium Kiosk · Eyes Web App</text>
-  <text x="358" y="178" fill="#bf4520" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">1280×720 landscape · ?housing=0</text>
-  <text x="358" y="196" fill="#4f5d75" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Poke escalation + 20 s touch-to-track gaze</text>
+  <rect x="338" y="138" width="306" height="88" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
+  <text x="354" y="160" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12.5" font-weight="600">Chromium Kiosk · Eyes Web App</text>
+  <text x="354" y="176" fill="#bf4520" font-family="'Geist Mono', ui-monospace, monospace" font-size="8.8">1280×720 landscape · ?housing=0</text>
+  <text x="354" y="195" fill="#4f5d75" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Poke starts ~20 s tracking; nearest (largest) face</text>
+  <text x="354" y="211" fill="#4f5d75" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Closes WS when idle; upset shake takes priority</text>
 
   <!-- Focal Node 2: Face Tracker Service -->
-  <rect x="342" y="258" width="278" height="74" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
-  <text x="358" y="280" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12.5" font-weight="600">Pi Face Tracker Service</text>
-  <text x="358" y="296" fill="#bf4520" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">ws://localhost:8765/faces</text>
-  <text x="358" y="314" fill="#4f5d75" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Normalized 0..1 boxes · nearest face selection</text>
+  <rect x="338" y="272" width="306" height="94" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.5"/>
+  <text x="354" y="294" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12.5" font-weight="600">Pi Face Tracker Service</text>
+  <text x="354" y="310" fill="#bf4520" font-family="'Geist Mono', ui-monospace, monospace" font-size="8.8">ws://localhost:8765/faces · OpenCV Haar adapter</text>
+  <text x="354" y="329" fill="#4f5d75" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Swappable detector · camera on only after poke</text>
+  <text x="354" y="345" fill="#4f5d75" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Off ~10 s after losing face / client close · no video stored</text>
 
   <!-- Pi OS & Autostart -->
-  <rect x="342" y="376" width="278" height="74" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
-  <text x="358" y="398" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">Pi OS Desktop &amp; Kiosk Runtime</text>
-  <text x="358" y="414" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">firmware/pi-kiosk/ · Tailscale SSH</text>
-  <text x="358" y="432" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">labwc autostart · wlr-randr 90° · 27 W USB-C</text>
+  <rect x="338" y="398" width="306" height="86" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
+  <text x="354" y="420" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">Pi OS Desktop &amp; Kiosk Runtime</text>
+  <text x="354" y="436" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="8.8">firmware/pi-kiosk/ · Chromium 156 · Tailscale</text>
+  <text x="354" y="455" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">labwc autostart · wlr-randr 90° · 27 W USB-C</text>
+  <text x="354" y="470" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">LocalNetworkAccessAllowedForUrls policy for ws://localhost</text>
 
   <!-- Zone 3 Nodes -->
-  <!-- 7-inch Touch Display 2 -->
-  <rect x="716" y="140" width="196" height="74" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
-  <text x="730" y="162" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">7" Touch Display 2</text>
-  <text x="730" y="178" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">22-to-15 DSI FFC + GPIO 5V</text>
-  <text x="730" y="196" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">154×71 mm eye pill · 74×12 status</text>
+  <rect x="740" y="138" width="192" height="86" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
+  <text x="754" y="160" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">7" Touch Display 2</text>
+  <text x="754" y="176" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="8.8">22-to-15 DSI FFC + GPIO 5V</text>
+  <text x="754" y="195" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">154×71 mm eye pill (R30)</text>
+  <text x="754" y="210" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">74×12 mm status slot (display-only)</text>
 
-  <!-- USB UVC Camera -->
-  <rect x="716" y="258" width="196" height="74" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
-  <text x="730" y="280" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">USB UVC Camera</text>
-  <text x="730" y="296" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">/dev/video0 · Arkmicro</text>
-  <text x="730" y="314" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Raw unmirrored frames to Pi 5</text>
+  <rect x="740" y="272" width="192" height="86" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
+  <text x="754" y="294" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">USB UVC Camera</text>
+  <text x="754" y="310" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="8.8">/dev/video0 · Arkmicro</text>
+  <text x="754" y="329" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">640×480 YUYV/MJPG · 50–60° FOV</text>
+  <text x="754" y="344" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">Top edge of shell (~9.5 cm above)</text>
 
-  <!-- 3D-Printed Housing -->
-  <rect x="716" y="376" width="196" height="74" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
-  <text x="730" y="398" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">3D-Printed Blue Shell</text>
-  <text x="730" y="414" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">Blue Glow + Black PLA</text>
-  <text x="730" y="432" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Front shell, bezel, frame, Pi 5 rear</text>
+  <rect x="740" y="398" width="192" height="86" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.1"/>
+  <text x="754" y="420" fill="#2d3142" font-family="'Geist', system-ui, sans-serif" font-size="12" font-weight="600">3D-Printed Blue Shell</text>
+  <text x="754" y="436" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, monospace" font-size="9">Blue Glow + Black PLA</text>
+  <text x="754" y="455" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9.5">Front shell, bezel, frame, Pi 5 rear</text>
+  <text x="754" y="470" fill="#5a6580" font-family="'Geist', system-ui, sans-serif" font-size="9">23×16 mm USB-C notch + vents</text>
 
   <!-- Footer legend -->
-  <text x="28" y="523" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="8">FOCAL INTEGRATION: EYES APP ↔ PI FACE TRACKER (ISSUES #29, #30)</text>
-  <text x="932" y="523" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="end">tag: app-devin-bot</text>
+  <text x="28" y="558" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="8">PRIVACY: CAMERA IDLE UNTIL POKE · FRAMES DISCARDED IN RAM (NO VIDEO STORED)</text>
+  <text x="952" y="558" fill="#5a6580" font-family="'Geist Mono', ui-monospace, monospace" font-size="8" text-anchor="end">tag: app-devin-bot</text>
 </svg>
