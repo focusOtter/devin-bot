@@ -4,6 +4,7 @@ import {
   FACE_MAX_AGE_MS,
   TRACKING_DURATION_MS,
   faceFreshnessRemaining,
+  followFace,
   gazeCalibration,
   gazeForFace,
   idleTracking,
@@ -98,7 +99,7 @@ describe("gaze", () => {
 
   it("mirrors x, keeps y downward, and accounts for the camera being above and right of the screen center", () => {
     const topRight = gazeForFace({ x: 0.75, y: 0.25 });
-    const bottomLeft = gazeForFace({ x: 0.25, y: 0.75 });
+    const bottomLeft = gazeForFace({ x: 0.25, y: 0.85 });
     expect(topRight.x).toBeLessThan(0);
     expect(topRight.y).toBeLessThan(0);
     expect(bottomLeft.x).toBeGreaterThan(0);
@@ -113,6 +114,47 @@ describe("gaze", () => {
     expect(gazeForFace({ x: 1, y: 1 }).x).toBeGreaterThanOrEqual(-gazeCalibration.maxX);
     expect(Math.abs(gazeForFace({ x: 1, y: 1 }).y)).toBeLessThanOrEqual(gazeCalibration.maxY);
     expect(gazeForFace(null)).toEqual({ x: 0, y: 0 });
+  });
+});
+
+describe("stable face following", () => {
+  const left = { ...detection, x: 0.25, w: 0.3 };
+  const right = { ...left, x: 0.75 };
+
+  it("eases toward a new gaze and filters small jitter", () => {
+    const before = followFace(null, [left], 0)!;
+    const next = followFace(before, [left], 80)!;
+    expect(before.gaze.x).toBeGreaterThan(0);
+    expect(next.gaze.x).toBeGreaterThan(before.gaze.x);
+    expect(next.gaze.x).toBeLessThan(gazeForFace(left).x);
+
+    const centered = { ...left, x: 0.563, y: 0.77 };
+    const stable = followFace(null, [centered], 0)!;
+    const noisy = followFace(stable, [{ ...centered, x: 0.57 }], 80)!;
+    expect(stable.gaze).toEqual({ x: 0, y: 0 });
+    expect(noisy.gaze).toEqual(stable.gaze);
+  });
+
+  it("skips easing for reduced motion while still suppressing tiny shifts", () => {
+    const reduced = followFace(null, [left], 0, true)!;
+    expect(reduced.gaze.x).toBeCloseTo(gazeForFace(left).x - gazeCalibration.deadband);
+    expect(reduced.gaze.x).toBeGreaterThan(followFace(null, [left], 0)!.gaze.x);
+  });
+
+  it("keeps a face through brief empty frames and lets go when the hold expires", () => {
+    const followed = followFace(null, [left], 100)!;
+    expect(followFace(followed, [], followed.holdUntil - 1)).toBe(followed);
+    expect(followFace(followed, [], followed.holdUntil)).toBeNull();
+  });
+
+  it("keeps a matched face through close area changes and switches to a clearly larger one", () => {
+    const followed = followFace(null, [left, { ...right, w: 0.2 }], 0)!;
+    const moved = { ...left, x: 0.28 };
+    expect(followFace(followed, [{ ...right, w: 0.33 }, moved], 80)?.face).toBe(moved);
+    const closer = { ...right, w: 0.39 };
+    expect(followFace(followed, [moved, closer], 80)?.face).toBe(closer);
+    expect(followFace(followed, [right], 80)).toBe(followed);
+    expect(followFace(followed, [right], followed.holdUntil)?.face).toBe(right);
   });
 });
 
