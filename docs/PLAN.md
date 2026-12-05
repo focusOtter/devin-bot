@@ -52,9 +52,16 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
   autologin, screen blanking disabled, and labwc autostart launching Chromium
   in kiosk mode. Implementation lives in `firmware/pi-kiosk/`.
 - USB camera face-tracking service (#30): reads the Arkmicro USB2.0 PC Camera
-  (UVC, `/dev/video0`) on `focusotter5` and broadcasts normalized face boxes
-  over WebSocket at `ws://localhost:8765/faces` (~10–15 Hz, no handshake, allows
-  any Origin, sends empty `faces: []` when no face is present).
+  (`18ec:9186`, UVC, `/dev/video0`, 640×480) on `focusotter5` using OpenCV Haar
+  face detection behind a swappable detector adapter, and broadcasts normalized
+  face boxes over WebSocket at `ws://localhost:8765/faces` (~10–15 Hz, no
+  handshake, allows any Origin, sends empty `faces: []` when no face is
+  present). Camera opens only after a poke (on client connect), turns off ~10 s
+  after losing the face / on client close, and never stores video. Installer
+  configures Chromium 156 managed policy
+  `/etc/chromium/policies/managed/devin-bot.json`
+  (`LocalNetworkAccessAllowedForUrls`) so the HTTPS kiosk page opens
+  `ws://localhost:8765/faces` without a prompt.
 - Boot-to-eyes: device powers on without keyboard/mouse into the full-screen
   app; the kiosk can boot into a local black/cyan display/touch test pattern
   before Michael switches it to the production eyes URL.

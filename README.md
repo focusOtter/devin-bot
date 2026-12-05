@@ -70,13 +70,14 @@ eyes, and status light on black and restricts pokes to the exposed eye opening.
 
 Poking an eye starts ~20 seconds of face tracking, then relaxes back to idle:
 
-- **Pi camera:** Arkmicro USB2.0 PC Camera (UVC) at `/dev/video0` on `focusotter5`.
-- **WebSocket stream:** `ws://localhost:8765/faces` (overridable via `?faces=ws://host:port/path` or `?faces=mock`).
+- **Pi camera:** Arkmicro USB2.0 PC Camera (`18ec:9186`, UVC) at `/dev/video0` on `focusotter5` (640×480 YUYV/MJPG, ~50–60° horizontal / 38–45° vertical provisional FOV, propped on the top edge of the shell ~9.5 cm above the eyes center).
+- **Pi face tracker service:** OpenCV Haar cascade face detection behind a swappable detector adapter. The camera opens only after a poke (when the eyes app connects), turns off ~10 seconds after losing a face / when the client closes, and never stores video (frames are discarded in memory after detection).
+- **WebSocket stream:** `ws://localhost:8765/faces` (overridable via `?faces=ws://host:port/path` or `?faces=mock`). On Chromium 156 (Debian 13), the installer adds `/etc/chromium/policies/managed/devin-bot.json` (`LocalNetworkAccessAllowedForUrls` for `https://devin-bot-one.vercel.app`) so the HTTPS kiosk page connects to localhost without prompting.
 - **Frame payload (~10–15 Hz, sent even with no faces):**
   ```json
   {"v":1,"t":1796443322000,"frame":{"w":640,"h":480},"faces":[{"x":0.52,"y":0.41,"w":0.18,"h":0.24,"score":0.93}]}
   ```
-- Coordinates are normalized `0..1` in raw (unmirrored) camera space (`x, y` box center, `y = 0` at top); the web app selects the largest face as nearest.
+- Coordinates are normalized `0..1` in raw (unmirrored) camera space (`x, y` box center, `y = 0` at top); the eyes app selects the largest face as nearest, opens the socket only while tracking (~20 s from last poke), and closes it when idle.
 
 Hardware and kiosk guides:
 
