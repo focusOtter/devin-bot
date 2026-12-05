@@ -60,7 +60,7 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
   after losing the face / on client close, and never stores video. Installer
   configures Chromium 156 managed policy
   `/etc/chromium/policies/managed/devin-bot.json`
-  (`LocalNetworkAccessAllowedForUrls`) so the HTTPS kiosk page opens
+  (`LoopbackNetworkAllowedForUrls`) so the HTTPS kiosk page opens
   `ws://localhost:8765/faces` without a prompt.
 - Boot-to-eyes: device powers on without keyboard/mouse into the full-screen
   app; the kiosk can boot into a local black/cyan display/touch test pattern
