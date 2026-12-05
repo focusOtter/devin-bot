@@ -65,7 +65,9 @@ def haar_score(weight: Any) -> float:
 
     These weights are not calibrated probabilities. The eyes app only needs a
     rough relative value, so keep weak positive detections near the middle and
-    avoid surprising negative or over-1 values.
+    avoid surprising negative or over-1 values. Return zero when OpenCV does
+    not provide a usable weight so downstream code can treat the detection as
+    unscored instead of mistaking a placeholder for confidence.
     """
     try:
         value = float(weight)
@@ -73,7 +75,9 @@ def haar_score(weight: Any) -> float:
         try:
             value = float(weight[0])
         except (TypeError, ValueError, IndexError):
-            value = 0.0
+            return 0.0
+    if value <= 0.0:
+        return 0.0
     return clamp(0.5 + value / 10.0, 0.05, 0.99)
 
 
@@ -281,7 +285,7 @@ class CameraProcessor:
             if self.use_yunet:
                 score = clamp(float(detection[-1]))
             else:
-                score = haar_score(weights[index]) if weights is not None and len(weights) > index else 0.5
+                score = haar_score(weights[index]) if weights is not None and len(weights) > index else 0.0
             faces.append(normalized_box(x, y, width, height, frame_width, frame_height, score))
 
         faces.sort(key=lambda face: face["w"] * face["h"], reverse=True)

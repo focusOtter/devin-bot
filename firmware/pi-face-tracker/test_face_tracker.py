@@ -31,6 +31,13 @@ class FaceTrackerFormatTest(unittest.TestCase):
         self.assertGreaterEqual(face_tracker.haar_score(-100), 0.0)
         self.assertLessEqual(face_tracker.haar_score(100), 1.0)
 
+    def test_haar_score_uses_level_weight(self) -> None:
+        self.assertAlmostEqual(face_tracker.haar_score(2.0), 0.7)
+
+    def test_haar_score_marks_missing_weight_unscored(self) -> None:
+        self.assertEqual(face_tracker.haar_score(None), 0.0)
+        self.assertEqual(face_tracker.haar_score(0.0), 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
