@@ -13,6 +13,9 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
 - A poke changes the expression; repeated pokes escalate until the eyes turn
   red and upset.
 - Runs full screen on a Raspberry Pi 5 + official Touch Display 2.
+- Touch-to-track face following: poking an eye activates ~20 seconds of pupil
+  tracking against the nearest face seen by the Pi 5 USB camera (`/dev/video0`),
+  then relaxes back to idle (#29, #30).
 - A printed housing (blue glow PLA preferred, black PLA acceptable) that frames
   the display and mounting holes shown in the reference.
 - No sound and no microphone in this iteration.
@@ -38,12 +41,20 @@ Project tag: `app-devin-bot`. Lead: Devin Bot Lead.
   current production eyes URL for the physical kiosk:
   https://devin-bot-one.vercel.app/?housing=0 (`housing=0` hides the
   web-drawn housing because the printed shell supplies the exterior).
+- Touch-to-track face following (#29): subscribes to the Pi face-tracker
+  WebSocket (`ws://localhost:8765/faces`, overridable via `?faces=` or
+  `?faces=mock`), picks the largest detected face box as nearest, tracks for
+  ~20 seconds after a poke, and relaxes smoothly back to idle.
 
 ### Firmware / on-device (`firmware`)
 
-- Raspberry Pi 5 setup: current Raspberry Pi OS (64-bit) with desktop, desktop
+- Raspberry Pi 5 (`focusotter5`) setup: current Raspberry Pi OS (64-bit) with desktop, desktop
   autologin, screen blanking disabled, and labwc autostart launching Chromium
   in kiosk mode. Implementation lives in `firmware/pi-kiosk/`.
+- USB camera face-tracking service (#30): reads the Arkmicro USB2.0 PC Camera
+  (UVC, `/dev/video0`) on `focusotter5` and broadcasts normalized face boxes
+  over WebSocket at `ws://localhost:8765/faces` (~10–15 Hz, no handshake, allows
+  any Origin, sends empty `faces: []` when no face is present).
 - Boot-to-eyes: device powers on without keyboard/mouse into the full-screen
   app; the kiosk can boot into a local black/cyan display/touch test pattern
   before Michael switches it to the production eyes URL.
@@ -216,8 +227,21 @@ published dimensions are approximate.
    mounted inside.
 4. **Assembled bot** — everything together, pokes register through the housing
    on the touch display, expressions escalate correctly.
+5. **Touch-to-track camera following (#29, #30)** — Pi 5 USB camera tracker
+   streams face boxes over `ws://localhost:8765/faces`; poking an eye tracks
+   the nearest face for ~20 s and relaxes back to idle.
 
 ## Interfaces between parts
+
+- **firmware → web (face stream, #29 / #30)**: local WebSocket at
+  `ws://localhost:8765/faces` (overridable via `?faces=` in the eyes app URL;
+  `?faces=mock` for off-Pi testing). One JSON text frame per processed camera
+  frame (~10–15 Hz, sent even with no faces):
+  `{"v":1,"t":<epoch ms>,"frame":{"w":640,"h":480},"faces":[{"x":0.52,"y":0.41,"w":0.18,"h":0.24,"score":0.93}]}`
+  where `x, y` is box center and `w, h` is box size, all normalized `0..1` in
+  raw (unmirrored) camera coordinates with `y = 0` at top. No handshake; allow
+  any Origin; the web app selects the largest box as nearest and reconnects on
+  drop.
 
 - **web → firmware**: the Pi kiosk only needs an HTTPS URL and full-screen
   touch input; the production kiosk URL must include `?housing=0`, and the web

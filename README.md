@@ -1,5 +1,25 @@
 # devin-bot
-Blue Devin bot: poke-able eyes web app for a Pi 3 touch display, plus its printed housing.
+
+Blue Devin bot: a glowing, poke-able eyes web app on Vercel, running full screen on a Raspberry Pi 5 (`focusotter5`) with a 7-inch Touch Display 2 and USB camera face tracking, inside a parametric 3D-printed Bambu P1S housing.
+
+- **Live eyes app:** <https://devin-bot-one.vercel.app> (kiosk mode: [`?housing=0`](https://devin-bot-one.vercel.app/?housing=0))
+- **Project plan:** [`docs/PLAN.md`](docs/PLAN.md)
+- **Project board:** [GitHub Project #5](https://github.com/users/mtliendo/projects/5) (Todo · Doing · Review · Done)
+- **Active tracking:** [Issues](https://github.com/focusOtter/devin-bot/issues) (touch-to-track: [#29](https://github.com/focusOtter/devin-bot/issues/29) web app · [#30](https://github.com/focusOtter/devin-bot/issues/30) Pi camera service)
+
+## Architecture
+
+![Devin Bot System Architecture](docs/architecture.svg)
+
+## Repository map
+
+| Path | What lives here |
+| --- | --- |
+| [`app/`](app/) | Next.js 16 + React 19 eyes web app, poke state machine, kiosk geometry, and Vitest suite |
+| [`firmware/pi-kiosk/`](firmware/pi-kiosk/) | Raspberry Pi 5 kiosk installer, labwc autostart, display rotation, and validation scripts |
+| [`hardware/head_housing/`](hardware/head_housing/) | Parametric CadQuery source (`head_housing.py`), STEP/STL exports, 6 sliced Bambu P1S `.3mf` plates, and renders |
+| [`hardware/bom.md`](hardware/bom.md) | Bill of materials and wiring docs ([`pi3-touch-display-wiring.md`](hardware/pi3-touch-display-wiring.md)) |
+| [`docs/`](docs/) | [`PLAN.md`](docs/PLAN.md), [`TOUCH.md`](docs/TOUCH.md), and [`architecture.svg`](docs/architecture.svg) |
 
 ## Eyes web app
 
@@ -32,28 +52,40 @@ in `app/globals.css` for the default drawn face. The drawn shell uses the
 236 × 164 mm outline, 38 mm corner cuts, and 6 mm corner radius from the
 printed-shell design; see [`app/faceplate-outline.ts`](app/faceplate-outline.ts).
 
-## Pi 3 kiosk hardware
+## Raspberry Pi 5 kiosk & camera face tracking
 
-Set the Pi Touch Display 2 to landscape (1280×720) and verify that the touch
-mapping follows the rotation in Raspberry Pi OS. From the desktop session run
-Chromium with the preview or stable deployment URL:
+The physical bot runs on Raspberry Pi 5 (`focusotter5`) with the official 7-inch
+Touch Display 2 rotated to landscape (1280 × 720) in Raspberry Pi OS desktop
+(`labwc`) so touch mapping follows automatically. From the desktop session,
+Chromium launches fullscreen against the production URL:
 
 ```sh
-chromium --kiosk 'https://YOUR-DEVIN-BOT-URL/?housing=0'
+chromium --kiosk 'https://devin-bot-one.vercel.app/?housing=0'
 ```
 
-Use `chromium-browser` if that is the binary name on the installed OS. Disable
-display blanking if the face should stay on, and use a URL that does not require
-Vercel sign-in for an unattended kiosk. The default URL shows the rendered cyan
-faceplate; `?housing=0` shows only the visor, eyes, and status light on black and
-limits pokes to the exposed eye opening.
+The default URL renders the cyan faceplate; `?housing=0` shows only the visor,
+eyes, and status light on black and restricts pokes to the exposed eye opening.
+
+### Touch-to-track camera contract ([#29](https://github.com/focusOtter/devin-bot/issues/29), [#30](https://github.com/focusOtter/devin-bot/issues/30))
+
+Poking an eye starts ~20 seconds of face tracking, then relaxes back to idle:
+
+- **Pi camera:** Arkmicro USB2.0 PC Camera (UVC) at `/dev/video0` on `focusotter5`.
+- **WebSocket stream:** `ws://localhost:8765/faces` (overridable via `?faces=ws://host:port/path` or `?faces=mock`).
+- **Frame payload (~10–15 Hz, sent even with no faces):**
+  ```json
+  {"v":1,"t":1796443322000,"frame":{"w":640,"h":480},"faces":[{"x":0.52,"y":0.41,"w":0.18,"h":0.24,"score":0.93}]}
+  ```
+- Coordinates are normalized `0..1` in raw (unmirrored) camera space (`x, y` box center, `y = 0` at top); the web app selects the largest face as nearest.
+
+Hardware and kiosk guides:
 
 - [End-to-end kiosk software setup](firmware/pi-kiosk/README.md)
 - [Touch Display 2 wiring and power](hardware/pi3-touch-display-wiring.md)
 - [BOM and parts status](hardware/bom.md)
 - [Integration plan](docs/PLAN.md)
 
-#### Printed-faceplate calibration
+### Printed-faceplate calibration
 
 [`app/kiosk-geometry.ts`](app/kiosk-geometry.ts) owns the kiosk calibration and uses the 7-inch active area from
 [housing PR #14](https://github.com/focusOtter/devin-bot/pull/14): 154.56 × 86.94 mm
@@ -73,5 +105,17 @@ Both openings sit entirely over active pixels. The status window leaves
 a 3 mm horizontal and 1 mm vertical margin per side around the light.
 Neither the window nor the light responds to pokes. The two 55.2 mm eyes
 and 3.68 mm gap span 114.08 mm (74.1% of the pill width). Eye size and gap
-are independent of the pill's touch boundary. Check the aperture and touch
-alignment on the assembled unit.
+are independent of the pill's touch boundary.
+
+## 3D-printed housing & Bambu P1S plates
+
+![Assembled Devin Bot Housing Render](hardware/head_housing/renders/assembled-three-quarter.png)
+
+All parametric CAD, STEP/STL exports, and ready-to-print Bambu Studio P1S plates live under [`hardware/head_housing/`](hardware/head_housing/README.md):
+
+- **Parametric CAD:** [`hardware/head_housing/head_housing.py`](hardware/head_housing/head_housing.py) (CadQuery)
+- **Sliced Bambu P1S `.3mf` plates (6 plates):** [`hardware/head_housing/print/plates/`](hardware/head_housing/print/plates/)
+  - `00-test-fit-coupon-black.3mf` · `01-front-shell-blue.3mf` · `02-blackout-bezel-black.3mf`
+  - `03-retention-frame-black.3mf` · `04-rear-cover-blue.3mf` (Pi 5 USB-C notch + vents) · `05-screw-cap-black-x4.3mf`
+- **Print-oriented STLs & STEP solids:** [`print/print_oriented/`](hardware/head_housing/print/print_oriented/) and [`step/`](hardware/head_housing/step/)
+- **Slicer profiles & settings:** [`print_settings.json`](hardware/head_housing/print_settings.json) and [`print/profiles/`](hardware/head_housing/print/profiles/)
