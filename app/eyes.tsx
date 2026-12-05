@@ -6,6 +6,7 @@ import { faceReducer, neutralFace, RESET_AFTER_MS, UPSET_HOLD_MS } from "./expre
 import { Faceplate } from "./faceplate";
 import { showsHousing } from "./housing";
 import { isKioskPoke, kioskGeometryStyle } from "./kiosk-geometry";
+import { useFaceTracking } from "./use-face-tracking";
 
 function subscribeToLocation(onChange: () => void) {
   window.addEventListener("popstate", onChange);
@@ -27,6 +28,7 @@ function squashPressedEye(target: EventTarget) {
 
 export function Eyes() {
   const [face, dispatch] = useReducer(faceReducer, neutralFace);
+  const { active, gaze, startTracking } = useFaceTracking();
   const stage = useRef<HTMLSpanElement>(null);
   const housing = useSyncExternalStore(
     subscribeToLocation,
@@ -35,7 +37,9 @@ export function Eyes() {
   );
 
   function poke() {
-    dispatch({ type: "poke", now: performance.now() });
+    const now = performance.now();
+    dispatch({ type: "poke", now });
+    startTracking(now);
   }
 
   useEffect(() => {
@@ -57,6 +61,7 @@ export function Eyes() {
       type="button"
       aria-label="Poke Devin"
       data-expression={face.expression}
+      data-tracking={active ? "" : undefined}
       onPointerDown={(event) => {
         if (!event.isPrimary || event.button !== 0) return;
         if (!housing) {
@@ -80,9 +85,11 @@ export function Eyes() {
           <span className="status-slot"><span className="status-bar" /></span>
           <span className="visor">
             <span className="eye-motion">
-              <span className="eye-pair">
-                <span className="eye-press"><span className="eye eye-left" /></span>
-                <span className="eye-press"><span className="eye eye-right" /></span>
+              <span className="eye-gaze" style={{ "--gaze-x": gaze.x, "--gaze-y": gaze.y } as CSSProperties}>
+                <span className="eye-pair">
+                  <span className="eye-press"><span className="eye eye-left" /></span>
+                  <span className="eye-press"><span className="eye eye-right" /></span>
+                </span>
               </span>
             </span>
           </span>
