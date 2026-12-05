@@ -135,7 +135,7 @@ class CameraProcessor:
         frame_height, frame_width = frame.shape[:2]
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
-        detection_width = min(320, frame_width)
+        detection_width = min(240, frame_width)
         scale = detection_width / frame_width
         if scale < 1.0:
             detection_height = max(1, round(frame_height * scale))
